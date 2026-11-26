@@ -27,16 +27,22 @@ import type { Popularity } from './data/name-ranks.js';
 export interface NamingInput {
   birth: BirthInput; region?: string; gender?: string; birthOrder?: string;
   surname: { hangul: string; hanja: string; bongwan?: string };
-  dolim?: Dolim; parents?: string[]; siblings?: string[];
+  dolim?: Dolim; parents?: string[]; elders?: string[]; siblings?: string[];
   avoid: AvoidName[]; candidates: CandidateInput[];
   narratives?: { candidateId: string; text: string }[];
   meaningNotes?: { candidateId: string; text: string }[];
-  options?: { eum?: EumOptions; excludePopular?: { recentYears: number; maxRank: number }; excludeSimilar?: boolean; excludeNames?: string[]; excludeWords?: boolean };
+  /** 작명가 LLM 이름다움 등급(scripts/llm-naturalness.ts 결과). 키는 성을 뺀 한글 이름 */
+  namerGrades?: Record<string, NamerGrade>;
+  options?: { eum?: EumOptions; excludePopular?: { recentYears: number; maxRank: number }; excludeSimilar?: boolean; excludeNames?: string[]; excludeWords?: boolean;
+    /** filter: '하' 제외 / bonus: '하' 제외 + 등급별 가산점을 순위 점수에 더함 */
+    namer?: { mode: 'filter' | 'bonus'; bonus?: { 상: number; 중: number } } };
 }
+export interface NamerGrade { grade: '상' | '중' | '하'; reason: string; model?: string }
 export interface CandidateResult {
   id: string; input: CandidateInput; check: CheckResult; pronunciation: string;
   jawon: Jawon[]; eum: Record<Element, number>; criteriaA: CriteriaA | null; scores: BScore[];
-  rank?: { position: number; key: number; mean: number; followsSet: string }; narrative?: string;
+  rank?: { position: number; key: number; mean: number; followsSet: string; bonus?: number }; narrative?: string;
+  namer?: NamerGrade;
   meanings: { char: string; meaning: string }[]; meaningNote?: string;
   popularity?: Popularity;
 }

@@ -1,4 +1,5 @@
 import type { CandidateResult, NamingInput, Note, PipelineResult } from './types.js';
+import type { AvoidName } from './name/checks.js';
 import { computePillars, toStrings } from './saju/pillars.js';
 import { deriveYongsin } from './saju/yongsin.js';
 import { detectHapChung } from './saju/hapchung.js';
@@ -21,7 +22,21 @@ export function stableStringify(v: unknown): string {
 
 export const sexOf = (g?: string): Sex | null => (!g ? null : /^(여|여자|여아|F|female)$/i.test(g) ? 'F' : /^(남|남자|남아|M|male)$/i.test(g) ? 'M' : null);
 
+const PERSON = /^([가-힣]+)(?:\(([^)]+)\))?$/;
+/** 신청서의 부모·웃어른 칸("한글(한자)", 한자 생략 가능)을 웃어른 피할 이름으로 바꿔 avoid에 더한다 */
+export function effectiveAvoid(input: NamingInput): AvoidName[] {
+  const out = [...input.avoid];
+  for (const s of [...(input.parents ?? []), ...(input.elders ?? [])]) {
+    const m = s.trim().match(PERSON);
+    if (!m) throw new Error(`입력 오류: 부모·웃어른 이름은 '한글(한자)' 또는 '한글' 형식이어야 함: '${s}'`);
+    if (out.some(a => a.hangul === m[1])) continue;
+    out.push(m[2] ? { hangul: m[1], hanja: m[2], relation: 'elder' } : { hangul: m[1], relation: 'elder' });
+  }
+  return out;
+}
+
 export function validateInput(input: NamingInput): void {
+  effectiveAvoid(input);
   const ex = input.options?.excludePopular;
   if (ex && (ex.maxRank < 1 || ex.maxRank > 20 || ex.recentYears < 1 || ex.recentYears > statYears().length))
     throw new Error(`입력 오류: excludePopular.maxRank는 1~20(통계가 상위 20개만 공개), recentYears는 1~${statYears().length}이어야 함`);
@@ -40,6 +55,7 @@ export function runPipeline(input: NamingInput): PipelineResult {
   const urgent = y.quant.stage === '신약' || y.quant.stage === '신강' || y.johu.satisfied === false;
   const goodBranches = y.johu.satisfied === false ? y.johu.goodBranches : [];
   const inmyeong = loadInmyeong();
+  const avoid = effectiveAvoid(input);
   const sur = [...input.surname.hanja];
   const eumOpt = input.options?.eum ?? DEFAULT_EUM;
 
@@ -49,7 +65,7 @@ export function runPipeline(input: NamingInput): PipelineResult {
 
   const cands: CandidateResult[] = input.candidates.map(ci => {
     const id = `${ci.hangul}/${ci.hanja}`;
-    const check = checkCandidate(ci, { surname: input.surname, dolim: input.dolim, avoid: input.avoid, inmyeong });
+    const check = checkCandidate(ci, { surname: input.surname, dolim: input.dolim, avoid, inmyeong });
     const full = input.surname.hangul + ci.hangul;
     const given = [...ci.hanja];
     const jawon = given.map(jawonOf);
@@ -73,12 +89,20 @@ export function runPipeline(input: NamingInput): PipelineResult {
       check.warnings.push(...wc.warnings.filter(w => w.code !== 'DICT_UNCHECKED' || input.options?.excludeWords));
       if (wc.exclude && input.options?.excludeWords) { check.eliminated = true; check.reasons.push({ code: 'WORD_EXCLUDED', message: wc.exclude, source: wc.warnings[0].source }); }
     }
+    const namer = input.namerGrades?.[ci.hangul];
+    const nOpt = input.options?.namer;
+    if (!check.eliminated && nOpt) {
+      if (!namer) check.warnings.push({ code: 'NAMER_UNRATED', message: `'${ci.hangul}'는 작명가 등급이 없음` });
+      else if (namer.grade === '하') { check.eliminated = true; check.reasons.push({ code: 'NAMER_LOW', message: `작명가 평가 '하'(이름으로 어색함): ${namer.reason}`, source: 'AI 판단 (prompts/namer/naturalness.md)' }); }
+    }
     const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
-    return { id, input: ci, check, pronunciation: pronounce(full), jawon, meanings, popularity, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
+    return { id, input: ci, check, ...(namer ? { namer } : {}), pronunciation: pronounce(full), jawon, meanings, popularity, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
   });
-  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length }))).forEach((r, i) => {
+  const nb = input.options?.namer?.mode === 'bonus' ? input.options.namer.bonus ?? { 상: 10, 중: 0 } : null;
+  const bonusOf = (c: CandidateResult) => (nb && c.namer && c.namer.grade !== '하' ? nb[c.namer.grade] : 0);
+  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length, bonus: bonusOf(c) }))).forEach((r, i) => {
     const c = cands.find(x => x.id === r.id)!;
-    c.rank = { position: i + 1, key: r.key, mean: r.mean, followsSet: r.followsSet };
+    c.rank = { position: i + 1, key: r.key, mean: r.mean, followsSet: r.followsSet, ...(bonusOf(c) ? { bonus: bonusOf(c) } : {}) };
   });
   cands.sort((a, b) => (a.rank?.position ?? 1e9) - (b.rank?.position ?? 1e9) || (a.id < b.id ? -1 : 1));
   const result: PipelineResult = {

@@ -36,11 +36,12 @@ export function scoreB(fullHangul: string, surnameHanja: string[], givenHanja: s
   return { setId: set.id, eum: r2(eum), ja: r2(ja), bae: r2(bae), total: r2(0.4 * eum + 0.4 * ja + 0.2 * bae) };
 }
 
-export function rank(cands: { id: string; scores: BScore[]; warnCount?: number }[]): { id: string; key: number; mean: number; followsSet: string }[] {
+export function rank(cands: { id: string; scores: BScore[]; warnCount?: number; bonus?: number }[]): { id: string; key: number; mean: number; followsSet: string }[] {
   return cands.map(c => {
     const t = c.scores.map(s => s.total);
     const best = c.scores.reduce((a, b) => (b.total > a.total ? b : a));
-    return { id: c.id, key: Math.min(...t), mean: r2(t.reduce((a, b) => a + b, 0) / t.length), followsSet: best.setId, warn: c.warnCount ?? 0 };
+    const b = c.bonus ?? 0;
+    return { id: c.id, key: Math.min(...t) + b, mean: r2(t.reduce((a, b) => a + b, 0) / t.length + b), followsSet: best.setId, warn: c.warnCount ?? 0 };
   }).sort((a, b) => b.key - a.key || b.mean - a.mean || a.warn - b.warn || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     .map(({ warn: _w, ...x }) => x);
 }

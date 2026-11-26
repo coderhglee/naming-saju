@@ -1,0 +1,63 @@
+/*
+ * 신청서 하나로 이름 후보 생성 → 사전 조회 → 한자 배정 → 작명가 심사 → 채점·리포트를 한 번에 실행한다.
+ * usage: tsx scripts/make-report.ts <신청서.json> <출력폴더> --picks <hanja-picks.json>
+ *          [--limit 0(전체)] [--namer off|filter|bonus] [--bonus-sang 10] [--bonus-jung 0] [--model opus] [--prompt prompts/namer/naturalness.md]
+ * - 성별·성·출생 연도는 신청서에서 읽는다. 부모·웃어른 칸은 파이프라인이 피할 이름으로 바꾼다.
+ * - 생각해 둔 이름은 신청서 candidates에 mine: true로 넣어 두면 그대로 함께 채점한다.
+ * - 한자 배정(③)은 아직 picks 파일을 쓴다. 없는 음절이 있으면 멈추고 목록을 보여 준다.
+ */
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { comboCandidates } from '../src/data/syllable-combos.js';
+import { sexOf } from '../src/pipeline.js';
+import type { NamingInput } from '../src/types.js';
+
+const argv = process.argv.slice(2);
+const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
+const picks = flag('--picks', ''), limit = Number(flag('--limit', '0')), namer = flag('--namer', 'bonus');
+const bonus = { 상: Number(flag('--bonus-sang', '10')), 중: Number(flag('--bonus-jung', '0')) };
+const model = flag('--model', 'opus'), prompt = flag('--prompt', 'prompts/namer/naturalness.md');
+const [inPath, outDir] = argv;
+if (!inPath || !outDir || !picks) throw new Error('usage: <신청서.json> <출력폴더> --picks <hanja-picks.json> [...]');
+mkdirSync(outDir, { recursive: true });
+const input = JSON.parse(readFileSync(inPath, 'utf8')) as NamingInput;
+const sex = sexOf(input.gender);
+if (!sex) throw new Error('신청서에 성별(남/여)이 필요함');
+const p = (f: string) => join(outDir, f);
+const tsx = (...a: string[]) => execFileSync('npx', ['tsx', ...a], { stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();
+
+// ① 후보
+const list = comboCandidates(sex, { limit: limit || undefined });
+const mine = input.candidates.filter(c => c.mine);
+const names = [...new Set(list.map(c => c.name))];
+writeFileSync(p('names.txt'), names.join('\n') + '\n');
+writeFileSync(p('sources.json'), JSON.stringify(Object.fromEntries(list.map(c => [c.name,
+  `음절 조합: '${c.first}'(이름 첫 글자 ${c.firstCount.toLocaleString('ko-KR')}건) + '${c.last}'(끝 글자 ${c.lastCount.toLocaleString('ko-KR')}건). 전국·시도별 상위 20위 기록 없음`])), null, 1));
+console.log(`① 후보 ${names.length}개 (+ 생각해 둔 이름 ${mine.length}개)`);
+
+// ② 사전
+if (input.options?.excludeWords) console.log('② ' + tsx('scripts/fetch-dict.ts', p('names.txt'), input.surname.hangul));
+
+// ③ 한자
+const pk = JSON.parse(readFileSync(picks, 'utf8')) as Record<string, string[]>;
+const missing = [...new Set(names.flatMap(n => [...n]))].filter(s => !pk[s]?.length);
+if (missing.length) { console.error(`③ 한자 선택이 없는 음절: ${missing.join(' ')} — picks 파일에 추가 필요`); process.exit(2); }
+const base = { ...input, candidates: [] };
+writeFileSync(p('input-base.json'), JSON.stringify(base, null, 1));
+console.log('③ ' + tsx('scripts/suggest-hanja.ts', p('input-base.json'), p('names.txt'), p('input-scored.json'), '2', picks, p('sources.json')));
+const scored = JSON.parse(readFileSync(p('input-scored.json'), 'utf8')) as NamingInput;
+scored.candidates = [...mine, ...scored.candidates];
+
+// ⑤ 작명가 심사
+if (namer !== 'off') {
+  console.log('⑤ ' + tsx('scripts/llm-naturalness.ts', p('names.txt'), input.surname.hangul, sex, String(input.birth.year), p('namer.json'), '--model', model, '--prompt', prompt));
+  scored.namerGrades = JSON.parse(readFileSync(p('namer.json'), 'utf8'));
+  scored.options = { ...scored.options, namer: namer === 'filter' ? { mode: 'filter' } : { mode: 'bonus', bonus } };
+}
+delete (scored as any)._generated;
+writeFileSync(p('input-final.json'), JSON.stringify(scored, null, 1));
+
+// ④⑥ 채점·리포트
+console.log('④⑥ ' + tsx('src/cli.ts', p('input-final.json'), p('report.html'), '--json', p('result.json'), '--simple', p('이름풀이.html')));
+if (!existsSync(p('이름풀이.html'))) process.exit(1);

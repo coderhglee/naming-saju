@@ -102,6 +102,13 @@ function regionHtml(c: CandidateResult): string {
   return `<p class="pop">${esc(head + main + home)} <span class="src">대법원 출생신고 통계(시도별 상위 20개)</span></p>`;
 }
 
+function dictHtml(c: CandidateResult): string {
+  const ws = c.check.warnings.filter(w => w.code === 'DICT_WORD' || w.code === 'DICT_FULLNAME');
+  if (!ws.length) return '';
+  const body = ws.map(w => (w.code === 'DICT_FULLNAME' ? `성 포함 '${w.message.match(/'([^']+)'/)?.[1]}': ` : '') + w.message.slice(w.message.indexOf(': ') + 2)).join(' / ');
+  return `<p class="pop">같은 소리의 단어: ${esc(body)} <span class="src">국립국어원 우리말샘</span></p>`;
+}
+
 function popularityHtml(c: CandidateResult): string {
   const p = c.popularity;
   if (!p) return '';
@@ -182,6 +189,8 @@ function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no:
     <div class="fit"><span>어울림 점수</span>${meter(c.rank!.key)}<b>${c.rank!.key}</b></div>
     <div class="sound"><span>부를 때 소리</span>${bar(c.eum, 0, 'bar thin')}<b></b></div>
     ${popularityHtml(c)}
+    ${dictHtml(c)}
+    ${c.namer ? `<p class="pop">작명가 평가: ${esc(c.namer.grade)} — ${esc(c.namer.reason)}${c.rank?.bonus ? ` (순위 가산 +${c.rank.bonus})` : ''} <span class="src">AI 판단</span></p>` : ''}
     ${overlayHtml(c, r)}
     <p class="h">항목별 평가</p>
     <table class="grades"><tbody>${axisGrades(c, r).map(g => `<tr><th>${esc(g.axis)}</th><td class="g g-${g.grade === '좋음' ? 'good' : g.grade === '보통' ? 'mid' : 'low'}">${esc(g.grade)}</td><td>${esc(g.note)}</td></tr>`).join('')}</tbody></table>
