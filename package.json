@@ -1,0 +1,26 @@
+{
+  "name": "naming-report",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build:unihan": "tsx scripts/build-unihan.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fullstackfamily/manseryeok": "1.3.0",
+    "manseryeok": "2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "type": "module"
+}
