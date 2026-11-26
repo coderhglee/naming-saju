@@ -2,17 +2,17 @@ import { test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { computePillars, toStrings } from '../../src/saju/pillars.js';
 
-const L19 = JSON.parse(readFileSync('data/lee2019_test_cases.json', 'utf8'));
-const JG = JSON.parse(readFileSync('data/lee2018_jonggyeok_cases.json', 'utf8'));
+const L19 = JSON.parse(readFileSync('data/lee2019_test_cases.json', 'utf8')) as Record<string, any>[];
+const JG = JSON.parse(readFileSync('data/lee2018_jonggyeok_cases.json', 'utf8')) as Record<string, any>[];
 const BR_MID: Record<string, number> = { 子: 0, 丑: 2, 寅: 4, 卯: 6, 辰: 8, 巳: 10, 午: 12, 未: 14, 申: 16, 酉: 18, 戌: 20, 亥: 22 };
 
-test.each(L19)('이재승 2019 $id 간지', (c: any) => {
+test.each(L19)('이재승 2019 $id 간지', (c) => {
   const [d, t] = (c.solar_datetime_corrected ?? c.solar_datetime).split(' ');
   const [y, m, day] = d.split('-').map(Number);
   const r = computePillars({ calendar: 'solar', year: y, month: m, day, hour: parseInt(t), minute: 0 });
   expect(toStrings(r.pillars)).toEqual(c.pillars_ymdh);
 });
-test.each(JG)('종격 2018 $id 간지 (시는 지지 중앙 + 30분)', (c: any) => {
+test.each(JG)('종격 2018 $id 간지 (시는 지지 중앙 + 30분)', (c) => {
   const birth = c.birth_corrected ?? c.birth;
   const lunar = birth.startsWith('음력');
   const [y, m, day] = birth.split(' ')[1].split('-').map(Number);

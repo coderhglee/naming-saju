@@ -1,0 +1,17 @@
+{
+  "birth": { "calendar": "solar", "year": 2024, "month": 5, "day": 1, "hour": 9, "minute": 0 },
+  "gender": "남", "birthOrder": "첫째",
+  "surname": { "hangul": "김", "hanja": "金", "bongwan": "김해" },
+  "parents": ["김철수", "이영희"],
+  "avoid": [
+    { "hangul": "김영수", "hanja": "金永洙", "relation": "elder" },
+    { "hangul": "민준", "relation": "peer" }
+  ],
+  "candidates": [
+    { "hangul": "서준", "hanja": "瑞俊" },
+    { "hangul": "민준", "hanja": "敏俊" },
+    { "hangul": "하윤", "hanja": "夏昀" },
+    { "hangul": "수민", "hanja": "洙旼" },
+    { "hangul": "도윤", "hanja": "道潤" }
+  ]
+}

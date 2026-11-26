@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { quantify } from '../../src/saju/quantify.js';
 import { fromStrings } from '../../src/saju/pillars.js';
 
-const L19 = JSON.parse(readFileSync('data/lee2019_test_cases.json', 'utf8'));
-test.each(L19)('이재승 2019 $id 계량', (c: any) => {
+const L19 = JSON.parse(readFileSync('data/lee2019_test_cases.json', 'utf8')) as Record<string, any>[];
+test.each(L19)('이재승 2019 $id 계량', (c) => {
   const q = quantify(fromStrings(c.pillars_ymdh));
   expect(q.support).toBe(c.recomputed.합);
   expect(q.stage).toBe(c.recomputed.단계);

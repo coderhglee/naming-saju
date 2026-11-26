@@ -7,10 +7,10 @@ import { quantify } from '../../src/saju/quantify.js';
 import { fromStrings } from '../../src/saju/pillars.js';
 import type { Element, Role } from '../../src/types.js';
 
-const JG = JSON.parse(readFileSync('data/lee2018_jonggyeok_cases.json', 'utf8'));
-const detectable = JG.filter((c: any) => c.expect_signal && c.id !== '예7');
+const JG = JSON.parse(readFileSync('data/lee2018_jonggyeok_cases.json', 'utf8')) as Record<string, any>[];
+const detectable = JG.filter((c) => c.expect_signal && c.id !== '예7');
 
-test.each(detectable)('종격 $id: 신호와 참고 용신', (c: any) => {
+test.each(detectable)('종격 $id: 신호와 참고 용신', (c) => {
   const p = fromStrings(c.pillars_ymdh);
   const r = jonggyeokSignals(p, quantify(p));
   expect(r.signals.length).toBeGreaterThan(0);
