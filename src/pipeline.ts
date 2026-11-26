@@ -35,6 +35,9 @@ export function effectiveAvoid(input: NamingInput): AvoidName[] {
   return out;
 }
 
+/** 작명가 점수. 등급만 있으면 대표 점수(상 80, 중 55, 하 25) */
+export const namerScore = (n: { grade: '상' | '중' | '하'; score?: number }) => n.score ?? { 상: 80, 중: 55, 하: 25 }[n.grade];
+
 export function validateInput(input: NamingInput): void {
   effectiveAvoid(input);
   const ex = input.options?.excludePopular;
@@ -93,14 +96,21 @@ export function runPipeline(input: NamingInput): PipelineResult {
     const nOpt = input.options?.namer;
     if (!check.eliminated && nOpt) {
       if (!namer) check.warnings.push({ code: 'NAMER_UNRATED', message: `'${ci.hangul}'는 작명가 등급이 없음` });
-      else if (namer.grade === '하') { check.eliminated = true; check.reasons.push({ code: 'NAMER_LOW', message: `작명가 평가 '하'(이름으로 어색함): ${namer.reason}`, source: 'AI 판단 (prompts/namer/naturalness.md)' }); }
+      else if (nOpt.mode === 'blend' ? namerScore(namer) < nOpt.minScore : namer.grade === '하') {
+        check.eliminated = true;
+        check.reasons.push({ code: 'NAMER_LOW', message: `작명가 평가 ${nOpt.mode === 'blend' ? `${namerScore(namer)}점(기준 ${nOpt.minScore}점 미만)` : "'하'"}: ${namer.reason}`, source: 'AI 판단 (prompts/namer)' });
+      }
     }
     const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
     return { id, input: ci, check, ...(namer ? { namer } : {}), pronunciation: pronounce(full), jawon, meanings, popularity, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
   });
-  const nb = input.options?.namer?.mode === 'bonus' ? input.options.namer.bonus ?? { 상: 10, 중: 0 } : null;
-  const bonusOf = (c: CandidateResult) => (nb && c.namer && c.namer.grade !== '하' ? nb[c.namer.grade] : 0);
-  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length, bonus: bonusOf(c) }))).forEach((r, i) => {
+  const no = input.options?.namer;
+  const bonusOf = (c: CandidateResult) => {
+    if (!no || !c.namer) return 0;
+    if (no.mode === 'bonus' && c.namer.grade !== '하') return (no.bonus ?? { 상: 10, 중: 0 })[c.namer.grade];
+    return 0;
+  };
+  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length, bonus: bonusOf(c), ...(no?.mode === 'blend' && c.namer ? { blend: { weight: no.weight, score: namerScore(c.namer) } } : {}) }))).forEach((r, i) => {
     const c = cands.find(x => x.id === r.id)!;
     c.rank = { position: i + 1, key: r.key, mean: r.mean, followsSet: r.followsSet, ...(bonusOf(c) ? { bonus: bonusOf(c) } : {}) };
   });

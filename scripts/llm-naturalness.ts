@@ -21,14 +21,16 @@ const input = { surname, sex, birthYear: Number(birthYear), names };
 const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + tag).digest('hex').slice(0, 12);
 const runPath = `private/llm-runs/naturalness-${hash}.json`;
 
-type Rating = { name: string; grade: '상' | '중' | '하'; reason: string };
+type Rating = { name: string; grade?: '상' | '중' | '하'; score?: number; reason: string };
+/** 점수형(v3) 응답은 등급으로도 바꿔 둔다: 70 이상 상, 40~69 중, 40 미만 하 */
+export const gradeOf = (s: number): '상' | '중' | '하' => (s >= 70 ? '상' : s >= 40 ? '중' : '하');
 function validate(out: any): string[] {
   const p: string[] = [];
   if (!out || !Array.isArray(out.ratings)) return ['ratings 배열 없음'];
   const got = new Set<string>();
   for (const r of out.ratings) {
     if (!names.includes(r.name)) p.push(`입력에 없는 이름: ${r.name}`);
-    if (!['상', '중', '하'].includes(r.grade)) p.push(`등급 오류: ${r.name} ${r.grade}`);
+    if (r.score !== undefined ? !(Number.isInteger(r.score) && r.score >= 0 && r.score <= 100) : !['상', '중', '하'].includes(r.grade)) p.push(`등급·점수 오류: ${r.name} ${r.grade ?? r.score}`);
     if (typeof r.reason !== 'string' || !r.reason.trim()) p.push(`이유 없음: ${r.name}`);
     if (got.has(r.name)) p.push(`중복: ${r.name}`);
     got.add(r.name);
@@ -62,8 +64,8 @@ for (let i = 0; i < 2 && run.problems.length && run.problems.every((x: string) =
   writeFileSync(runPath, JSON.stringify(run, null, 1));
 }
 if (run.problems.length) { console.error('검증 실패:', run.problems.slice(0, 10)); process.exit(1); }
-const ratings = Object.fromEntries((run.output.ratings as Rating[]).map(r => [r.name, { grade: r.grade, reason: r.reason, model: String(run.model) }]));
+const ratings = Object.fromEntries((run.output.ratings as Rating[]).map(r => [r.name, { grade: r.grade ?? gradeOf(r.score!), ...(r.score !== undefined ? { score: r.score } : {}), reason: r.reason, model: String(run.model) }]));
 writeFileSync(outPath, JSON.stringify(ratings, null, 1));
 const c = { 상: 0, 중: 0, 하: 0 } as Record<string, number>;
-for (const r of run.output.ratings as Rating[]) c[r.grade]++;
+for (const r of run.output.ratings as Rating[]) c[r.grade ?? gradeOf(r.score!)]++;
 console.log(`${names.length} names rated (run ${hash}, model ${run.model}):`, c);

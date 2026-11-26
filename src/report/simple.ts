@@ -190,7 +190,7 @@ function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no:
     <div class="sound"><span>부를 때 소리</span>${bar(c.eum, 0, 'bar thin')}<b></b></div>
     ${popularityHtml(c)}
     ${dictHtml(c)}
-    ${c.namer ? `<p class="pop">작명가 평가: ${esc(c.namer.grade)} — ${esc(c.namer.reason)}${c.rank?.bonus ? ` (순위 가산 +${c.rank.bonus})` : ''} <span class="src">AI 판단</span></p>` : ''}
+    ${c.namer ? `<p class="pop">작명가 평가: ${c.namer.score !== undefined ? `${c.namer.score}점` : esc(c.namer.grade)} — ${esc(c.namer.reason)}${c.rank?.bonus ? ` (순위 가산 +${c.rank.bonus})` : ''} <span class="src">AI 판단</span></p>` : ''}
     ${overlayHtml(c, r)}
     <p class="h">항목별 평가</p>
     <table class="grades"><tbody>${axisGrades(c, r).map(g => `<tr><th>${esc(g.axis)}</th><td class="g g-${g.grade === '좋음' ? 'good' : g.grade === '보통' ? 'mid' : 'low'}">${esc(g.grade)}</td><td>${esc(g.note)}</td></tr>`).join('')}</tbody></table>

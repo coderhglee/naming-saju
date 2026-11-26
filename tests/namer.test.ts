@@ -39,3 +39,28 @@ describe('작명가 등급', () => {
     expect(html).toContain('AI 판단');
   });
 });
+
+describe('작명가 점수 혼합(blend)', () => {
+  const scored: NamingInput = { ...base, namerGrades: {
+    수유: { grade: '중', score: 45, reason: '단어로 들린다' }, 서린: { grade: '상', score: 90, reason: '부르기 편하다' }, 아슬: { grade: '하', score: 20, reason: '아슬아슬이 떠오른다' } } };
+  test('minScore 미만은 제외', () => {
+    const r = runPipeline({ ...scored, options: { namer: { mode: 'blend', weight: 0, minScore: 40 } } });
+    expect(reasons(r, '아슬').map(x => x.code)).toEqual(['NAMER_LOW']);
+    expect(order(r)).toEqual(['수유', '서린']);
+  });
+  test('weight 1이면 작명가 점수 순, 순위 점수(mean)는 작명가 점수와 같다', () => {
+    const r = runPipeline({ ...scored, options: { namer: { mode: 'blend', weight: 1, minScore: 0 } } });
+    expect(order(r)).toEqual(['서린', '수유', '아슬']);
+    expect(r.candidates.find(c => c.input.hangul === '서린')!.rank!.mean).toBeCloseTo(90, 1);
+  });
+  test('weight w면 순위 점수 = (1-w)·사주 점수 + w·작명가 점수', () => {
+    const r0 = runPipeline({ ...scored, options: { namer: { mode: 'blend', weight: 0, minScore: 0 } } });
+    const r = runPipeline({ ...scored, options: { namer: { mode: 'blend', weight: 0.4, minScore: 0 } } });
+    const m0 = r0.candidates.find(c => c.input.hangul === '수유')!.rank!.mean;
+    expect(r.candidates.find(c => c.input.hangul === '수유')!.rank!.mean).toBeCloseTo(0.6 * m0 + 0.4 * 45, 1);
+  });
+  test('점수가 없는 등급만 있으면 등급별 대표 점수(상 80, 중 55, 하 25)를 쓴다', () => {
+    const r = runPipeline({ ...base, options: { namer: { mode: 'blend', weight: 1, minScore: 0 } } });
+    expect(r.candidates.find(c => c.input.hangul === '서린')!.rank!.mean).toBeCloseTo(80, 1);
+  });
+});
