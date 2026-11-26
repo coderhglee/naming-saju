@@ -10,6 +10,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { gradeOf } from '../src/llm/namer.js';
 
 const argv = process.argv.slice(2);
 const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
@@ -22,8 +23,7 @@ const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model 
 const runPath = `private/llm-runs/naturalness-${hash}.json`;
 
 type Rating = { name: string; grade?: '상' | '중' | '하'; score?: number; reason: string };
-/** 점수형(v3) 응답은 등급으로도 바꿔 둔다: 70 이상 상, 40~69 중, 40 미만 하 */
-export const gradeOf = (s: number): '상' | '중' | '하' => (s >= 70 ? '상' : s >= 40 ? '중' : '하');
+
 function validate(out: any): string[] {
   const p: string[] = [];
   if (!out || !Array.isArray(out.ratings)) return ['ratings 배열 없음'];

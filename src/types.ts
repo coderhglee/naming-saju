@@ -37,7 +37,7 @@ export interface NamingInput {
     /** filter: '하' 제외 / bonus: '하' 제외 + 등급별 가산점 / blend: minScore 미만 제외 + 순위 점수 = (1-weight)·사주 점수 + weight·작명가 점수 */
     namer?: { mode: 'filter' | 'bonus'; bonus?: { 상: number; 중: number } } | { mode: 'blend'; weight: number; minScore: number } };
 }
-export interface NamerGrade { grade: '상' | '중' | '하'; score?: number; reason: string; model?: string }
+export interface NamerGrade { grade: '상' | '중' | '하'; score?: number; reason: string; model?: string; runs?: number }
 export interface CandidateResult {
   id: string; input: CandidateInput; check: CheckResult; pronunciation: string;
   jawon: Jawon[]; eum: Record<Element, number>; criteriaA: CriteriaA | null; scores: BScore[];
