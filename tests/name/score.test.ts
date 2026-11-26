@@ -28,3 +28,8 @@ test('조후 길한 지지 글자 가점', () => {
   const plain = scoreB('김진', ['金'], ['辰'], S1, ctx).ja; // 土 구신 −0.5 → +0.4 = −0.1 (상한 1.0 미만)
   expect(scoreB('김진', ['金'], ['辰'], S1, { urgent: false, goodBranches: ['辰'] }).ja).toBeCloseTo(plain + 40, 5);
 });
+test('동점이면 경고가 적은 후보가 위', () => {
+  const s = (t: number) => [{ setId: 'S1', eum: 0, ja: 0, bae: 0, total: t }];
+  const r = rank([{ id: 'A/珢', scores: s(10), warnCount: 2 }, { id: 'B/銀', scores: s(10), warnCount: 1 }]);
+  expect(r.map(x => x.id)).toEqual(['B/銀', 'A/珢']);
+});

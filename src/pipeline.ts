@@ -49,7 +49,7 @@ export function runPipeline(input: NamingInput): PipelineResult {
     const meanings = given.map(ch => ({ char: ch, meaning: meaningOf(ch) }));
     return { id, input: ci, check, pronunciation: pronounce(full), jawon, meanings, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
   });
-  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores }))).forEach((r, i) => {
+  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length }))).forEach((r, i) => {
     const c = cands.find(x => x.id === r.id)!;
     c.rank = { position: i + 1, key: r.key, mean: r.mean, followsSet: r.followsSet };
   });

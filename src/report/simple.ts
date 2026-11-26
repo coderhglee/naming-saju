@@ -1,0 +1,213 @@
+import type { CandidateResult, Element, PipelineResult } from '../types.js';
+import { ELEMENTS } from '../types.js';
+import { jawonOf } from '../name/jawon.js';
+import { relation } from '../saju/elements.js';
+
+/** 일반인용 해석 리포트. 모든 문장은 결과 데이터에서 템플릿으로 만들고, AI가 쓴 뜻 풀이에만 표시를 붙인다. */
+
+const KO: Record<Element, string> = { 木: '나무', 火: '불', 土: '흙', 金: '쇠', 水: '물' };
+const lab = (e: Element) => `${KO[e]}(${e})`;
+const labs = (es: Element[]) => es.map(lab).join(', ');
+const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const josa = (w: string, a: string, b: string) => { const c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b; };
+
+/** 모든 해석에서 용신·희신인 오행(common), 한 해석에서만 용신인 오행(some), 모든 해석에서 기신인 오행(avoid) */
+export function neededElements(r: PipelineResult): { common: Element[]; some: Element[]; avoid: Element[] } {
+  const good = (role: string) => role === '용신' || role === '희신';
+  const common = ELEMENTS.filter(e => r.sets.length > 0 && r.sets.every(s => good(s.roles[e])));
+  const some = ELEMENTS.filter(e => !common.includes(e) && r.sets.some(s => s.roles[e] === '용신'));
+  const avoid = ELEMENTS.filter(e => r.sets.length > 0 && r.sets.every(s => s.roles[e] === '기신'));
+  return { common, some, avoid };
+}
+
+export function plainPros(c: CandidateResult, r: PipelineResult): string[] {
+  const n = neededElements(r);
+  const goodEls = n.common.length ? n.common : n.some;
+  const out: string[] = [];
+  const total = ELEMENTS.reduce((a, e) => a + c.eum[e], 0);
+  const share = total ? Math.round(goodEls.reduce((a, e) => a + c.eum[e], 0) / total * 100) : 0;
+  if (share >= 30) out.push(`부를 때 소리의 ${share}%가 ${labs(goodEls)} 기운입니다.`);
+  for (const e of goodEls) {
+    const chars = c.jawon.filter(j => j.el === e && j.weight >= 0.4).map(j => j.char);
+    if (chars.length) out.push(`${chars.join(', ')} 한자가 ${lab(e)} 기운입니다.`);
+  }
+  if (c.criteriaA?.good) out.push('획수 풀이(81수리)에서도 좋게 나옵니다.');
+  const followed = c.scores.find(s => s.setId === c.rank?.followsSet);
+  if (followed && followed.bae >= 50) out.push('성과 이름 한자의 기운이 차례로 서로 돕습니다.');
+  return out;
+}
+
+export function plainCons(c: CandidateResult, r: PipelineResult): string[] {
+  const n = neededElements(r);
+  const out: string[] = [];
+  for (const w of c.check.warnings) {
+    const q = w.message.match(/'([^']+)'/)?.[1] ?? '';
+    const ch = w.message.split(':')[0];
+    if (w.code === 'PEER_SIMILAR') out.push(`주변 이름 '${q}'${josa(q, '과', '와')} 소리가 비슷합니다.`);
+    else if (w.code === 'ELDER_OVERLAP') out.push(`웃어른 '${q}'${josa(q, '과', '와')} 같은 글자가 들어갑니다.`);
+    else if (w.code === 'MEANING_NEGATIVE') out.push(`${ch} 한자의 사전 풀이에 좋지 않은 뜻의 표현(${w.message.match(/있음\(([^)]+)\)/)?.[1] ?? ''})이 함께 있습니다.`);
+    else if (w.code === 'COURT_NONSTANDARD') out.push(`${ch} 한자는 출생신고 전산 입력이 되는지 미리 확인해야 합니다.`);
+    else if (w.code === 'BAD_CHAR') out.push(`${ch} 한자는 뜻이 좋지 않습니다.`);
+  }
+  for (const j of c.jawon) {
+    if (j.weight < 0.4) out.push(`${j.char} 한자는 어떤 기운인지 뚜렷하지 않습니다.`);
+    else if (j.el && n.avoid.includes(j.el)) out.push(`${j.char} 한자는 피하면 좋은 ${lab(j.el)} 기운입니다.`);
+  }
+  const sur = [...r.input.surname.hanja], given = c.jawon.map(j => j.char);
+  const chars = [...sur, ...given];
+  const els = [...sur.map(h => jawonOf(h).el), ...c.jawon.map(j => j.el)];
+  for (let i = 0; i + 1 < els.length; i++) {
+    const [a, b] = [els[i], els[i + 1]];
+    if (a && b && relation(a, b) === 'ctl') out.push(`${chars[i]}(${KO[a]})${josa(KO[a], '과', '와')} ${chars[i + 1]}(${KO[b]})의 기운이 서로 부딪칩니다.`);
+  }
+  if (c.criteriaA && !c.criteriaA.allGil) out.push('획수 풀이(81수리)는 일부 나쁘게 나옵니다. 참고용입니다.');
+  return out;
+}
+
+const bar = (vals: Record<Element, number>, max: number, cls = 'bar') => {
+  const sum = ELEMENTS.reduce((a, e) => a + vals[e], 0) || 1;
+  return `<div class="${cls}" role="img" aria-label="${ELEMENTS.map(e => `${KO[e]} ${vals[e]}`).join(', ')}">${ELEMENTS.filter(e => vals[e] > 0).map(e => `<span class="seg e-${e}" style="width:${(vals[e] / (max || sum) * 100).toFixed(2)}%"></span>`).join('')}</div>`;
+};
+const meter = (v: number) => `<div class="meter"><span style="width:${Math.max(0, Math.min(100, v))}%"></span></div>`;
+
+function nameRow(c: CandidateResult, r: PipelineResult): string {
+  const s = r.input.surname;
+  const pros = plainPros(c, r), cons = plainCons(c, r);
+  const full = s.hangul + c.input.hangul;
+  return `<li class="name">
+  <div class="rank">${c.rank!.position}</div>
+  <div class="who">
+    <p class="hanja">${esc(s.hanja + c.input.hanja)}</p>
+    <p class="hangul">${esc(full)}${c.pronunciation !== full ? ` <span class="say">[${esc(c.pronunciation)}]</span>` : ''}</p>
+  </div>
+  <div class="what">
+    <ul class="meanings">${c.meanings.map(m => `<li><span class="ch e-${esc(c.jawon.find(j => j.char === m.char)?.el ?? 'none')}">${esc(m.char)}</span> ${esc(m.meaning)}</li>`).join('')}</ul>
+    ${c.meaningNote ? `<p class="note">${esc(c.meaningNote)} <span class="ai">AI 작성</span></p>` : ''}
+    <div class="fit"><span>어울림 점수</span>${meter(c.rank!.key)}<b>${c.rank!.key}</b></div>
+    <div class="sound"><span>부를 때 소리</span>${bar(c.eum, 0, 'bar thin')}<b></b></div>
+    ${pros.length ? `<p class="h">좋은 점</p><ul class="pros">${pros.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${cons.length ? `<p class="h">살펴볼 점</p><ul class="cons">${cons.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  </div>
+</li>`;
+}
+
+export function renderSimple(r: PipelineResult): string {
+  const i = r.input, q = r.saju.quant, b = i.birth;
+  const ranked = r.candidates.filter(c => c.rank);
+  const out = r.candidates.filter(c => c.check.eliminated);
+  const n = neededElements(r);
+  const sorted = [...ELEMENTS].sort((a, z) => q.byElement[z] - q.byElement[a]);
+  const many = sorted.filter(e => q.byElement[e] >= 30), none = ELEMENTS.filter(e => q.byElement[e] === 0);
+  const needLine = n.common.length
+    ? (r.sets.length > 1 ? `풀이 방법 ${r.sets.length}가지 모두에서 ${labs(n.common)} 기운을 보태라고 나옵니다.` : `${labs(n.common)} 기운을 보태는 이름이 좋다고 봅니다.`)
+    : `풀이 방법에 따라 ${labs(n.some)} 기운이 필요하다고 나옵니다.`;
+  const mine = [...new Set(i.candidates.filter(c => c.mine).map(c => c.hangul))];
+  const mineHtml = mine.map(h => {
+    const vs = ranked.filter(c => c.input.hangul === h);
+    const best = vs[0];
+    if (!best) return `<li><b>${esc(h)}</b>: 검사를 통과한 한자 조합이 없습니다.</li>`;
+    return `<li><b>${esc(i.surname.hangul + h)}</b>: 넣어 본 한자 조합 ${vs.length}개 중 가장 높은 것은 ${esc(i.surname.hanja + best.input.hanja)}이고, 전체 ${ranked.length}개 중 ${best.rank!.position}위입니다.${plainCons(best, r).length ? ` 살펴볼 점: ${esc(plainCons(best, r)[0])}` : ''}</li>`;
+  }).join('');
+  const top = ranked.slice(0, 5);
+  const multi = r.sets.length > 1;
+
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(i.surname.hangul)}씨 아이 이름 풀이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f5f7;--ink:#1d2731;--mute:#5b6773;--rule:#d5dbe1;--panel:#ffffff;
+--e-木:#2f7d68;--e-火:#c2463b;--e-土:#c8962b;--e-金:#9aa4ae;--e-水:#25344f;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#151a1f;--ink:#e6eaee;--mute:#9aa6b2;--rule:#2c353e;--panel:#1c232a;
+--e-木:#4fae93;--e-火:#e2685c;--e-土:#ddb04c;--e-金:#c3ccd5;--e-水:#6f8ab8;}}
+:root[data-theme="dark"]{--paper:#151a1f;--ink:#e6eaee;--mute:#9aa6b2;--rule:#2c353e;--panel:#1c232a;--e-木:#4fae93;--e-火:#e2685c;--e-土:#ddb04c;--e-金:#c3ccd5;--e-水:#6f8ab8;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
+h1,h2,.hanja,.rank{font-family:"Noto Serif KR",serif}
+h1{font-size:30px;line-height:1.3;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 40px}
+h2{font-size:21px;margin:56px 0 14px}
+p{margin:0 0 10px}
+.bar{display:flex;height:36px;border-radius:6px;overflow:hidden;background:var(--rule)}
+.bar.thin{height:10px;border-radius:5px;flex:1}
+.seg{display:block;height:100%}
+${ELEMENTS.map(e => `.e-${e}{background:var(--e-${e})}`).join('')}
+.e-none{background:var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .zero{color:var(--mute)}.small-legend{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.need{background:var(--panel);border-left:6px solid var(--need);padding:18px 20px;margin:28px 0 0;border-radius:0 8px 8px 0}
+.need p:last-child{margin:0}
+.need b{font-size:19px}
+ol.names{list-style:none;padding:0;margin:0}
+.name{display:grid;grid-template-columns:40px 150px 1fr;gap:0 20px;padding:26px 0;border-top:1px solid var(--rule)}
+.rank{font-size:26px;color:var(--mute);line-height:1.2}
+.hanja{font-size:34px;font-weight:700;line-height:1.15;margin:0;letter-spacing:.04em}
+.hangul{font-size:17px;margin:4px 0 0}
+.say{color:var(--mute);font-size:14px}
+.meanings{list-style:none;padding:0;margin:0 0 8px}
+.meanings li{margin:2px 0}
+.ch{display:inline-block;min-width:28px;text-align:center;color:#fff;border-radius:4px;font-family:"Noto Serif KR",serif;margin-right:6px}
+.ch.e-金{color:#1d2731}
+.note{color:var(--mute)}
+.ai{font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:0 5px;white-space:nowrap}
+.fit,.sound{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);margin:8px 0}
+.fit>span,.sound>span{width:84px;flex:none}.fit>b,.sound>b{width:44px;flex:none;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter{flex:1;height:10px;background:var(--rule);border-radius:5px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--ink)}
+.h{font-weight:600;margin:14px 0 2px}
+.pros,.cons{margin:0;padding-left:20px}
+.cons li::marker{color:var(--e-火)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--mute)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:12px 0;border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--e-水);outline-offset:3px}
+.small{font-size:14px;color:var(--mute)}
+@media (max-width:620px){.name{grid-template-columns:36px 1fr}.what{grid-column:2}.hanja{font-size:28px}.fit>span,.sound>span{width:76px}}
+@media print{body{background:#fff}.name{break-inside:avoid}details{display:block}}
+</style></head><body><main>
+<h1>${esc(i.surname.hangul)}씨 아이 이름 풀이</h1>
+<p class="sub">${b.calendar === 'lunar' ? '음력' : '양력'} ${b.year}년 ${b.month}월 ${b.day}일 ${b.hour}시 ${String(b.minute).padStart(2, '0')}분 출생 기준</p>
+
+<h2>사주에 담긴 기운</h2>
+<p>태어난 때를 다섯 가지 기운으로 나눠 양을 잰 것입니다.</p>
+${bar(q.byElement, 120)}
+<ul class="legend">${sorted.map(e => `<li class="${q.byElement[e] ? '' : 'zero'}"><i class="e-${e}"></i>${lab(e)} ${q.byElement[e]}</li>`).join('')}</ul>
+<p style="margin-top:14px">${many.length ? `${labs(many)} 기운은 넉넉하고` : '기운이 고르게 나뉘어 있고'}${none.length ? `, ${labs(none)} 기운은 전혀 없습니다.` : ', 비어 있는 기운은 없습니다.'}</p>
+
+<div class="need" style="--need:var(--e-${(n.common[0] ?? n.some[0] ?? '金')})"><p><b>그래서 필요한 기운: ${labs(n.common.length ? n.common : n.some)}</b></p>
+<p>${needLine}${n.avoid.length ? ` 반대로 ${labs(n.avoid)} 기운은 줄이는 편이 좋습니다.` : ''}</p>
+${multi ? `<p class="small">이 사주는 풀이 방법에 따라 필요한 기운이 조금 다르게 나옵니다. 어느 풀이로 봐도 무리가 없는 이름을 위에 두었습니다.</p>` : ''}</div>
+
+<h2>추천 이름</h2>
+${top.length ? `<p class="small">이름 소리, 한자의 기운, 성과의 어울림을 합쳐 매긴 순서입니다. 점수는 100점 만점이 아니라 후보끼리 비교하는 값입니다.</p><ul class="legend small-legend">${ELEMENTS.map(e => `<li><i class="e-${e}"></i>${lab(e)}</li>`).join('')}</ul><ol class="names">${top.map(c => nameRow(c, r)).join('')}</ol>` : '<p>검사를 통과한 이름이 없습니다. 아래 탈락 이유를 보고 한자나 이름을 바꿔 다시 넣어 주세요.</p>'}
+
+${mine.length ? `<h2>생각해 두신 이름</h2><ul>${mineHtml}</ul>` : ''}
+
+${ranked.length > top.length ? `<h2>전체 순위</h2><table><thead><tr><th>순위</th><th>이름</th><th class="num">점수</th><th>살펴볼 점</th></tr></thead><tbody>${ranked.map(c => `<tr><td>${c.rank!.position}</td><td>${esc(i.surname.hangul + c.input.hangul)} ${esc(i.surname.hanja + c.input.hanja)}</td><td class="num">${c.rank!.key}</td><td>${plainCons(c, r).length}개</td></tr>`).join('')}</tbody></table>` : ''}
+
+${out.length ? `<h2>쓸 수 없는 이름</h2><ul>${out.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
+
+<h2>계산 방법과 한계</h2>
+<details><summary>어떻게 계산했나</summary>
+<ul>
+<li>사주 기운의 양은 이재승(2019)의 위치별 가중치로 쟀습니다. 태어난 달(월지)이 가장 큰 비중입니다.</li>
+<li>필요한 기운은 같은 논문의 방법을 따랐습니다. 사주가 약하면 돕는 기운, 강하면 덜어 주는 기운입니다. 계절이 너무 춥거나 더우면 그것을 먼저 맞춥니다.</li>
+<li>이름 점수는 부를 때 소리 40%, 한자가 가진 기운 40%, 성과 이름 한자의 어울림 20%로 합쳤습니다. 이 비율은 논문에 없어 이 도구가 정한 값입니다.</li>
+<li>한자 기운은 이재승(2024)의 한자 부수 214개 분류를 따랐습니다.</li>
+<li>쓸 수 있는 한자인지는 대법원 인명용 한자표(2024년 6월 시행)로 확인했습니다.</li>
+<li>획수 풀이(81수리)는 작명소에서 흔히 쓰지만 학계에서는 근거를 인정하지 않아 순위에 넣지 않았습니다.</li>
+</ul></details>
+<details><summary>알아 둘 점</summary>
+<ul>
+<li>이 풀이는 특정 학설을 그대로 계산한 결과입니다. 이름이 삶에 영향을 준다는 과학적 근거는 없습니다.</li>
+<li>출생 시각이 바뀌면 사주 기운과 순위가 달라질 수 있습니다.</li>
+<li>한자 뜻은 대법원 인명용 한자 사전의 풀이입니다. "AI 작성"이 붙은 문장만 AI가 썼습니다.</li>
+<li>근거와 계산 과정 전체는 함께 만든 상세 리포트에 있습니다.</li>
+</ul></details>
+</main></body></html>`;
+}

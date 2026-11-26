@@ -3,3 +3,4 @@ data/raw/
 out/
 .superpowers/
 private/
+.claude/
