@@ -180,7 +180,8 @@ function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no:
 export function renderSimple(r: PipelineResult, opts: { showAll?: boolean } = {}): string {
   const i = r.input, q = r.saju.quant, b = i.birth;
   const ranked = r.candidates.filter(c => c.rank);
-  const isPop = (c: CandidateResult) => c.check.reasons.some(x => x.code === 'POPULAR_EXCLUDED');
+  const SETTING = ['POPULAR_EXCLUDED', 'SIMILAR_EXCLUDED', 'USER_EXCLUDED'];
+  const isPop = (c: CandidateResult) => c.check.reasons.some(x => SETTING.includes(x.code));
   const out = r.candidates.filter(c => c.check.eliminated && !isPop(c));
   const popOut = r.candidates.filter(c => c.check.eliminated && isPop(c));
   const n = neededElements(r);
@@ -305,7 +306,7 @@ ${mine.length ? `<h2>생각해 두신 이름</h2><ul>${mineHtml}</ul>` : ''}
 
 ${opts.showAll && ranked.length > picks.length ? `<section class="all"><h2>넣어 본 이름 전체</h2><table><thead><tr><th>순위</th><th>이름</th><th class="num">점수</th><th>살펴볼 점</th></tr></thead><tbody>${ranked.map(c => `<tr><td>${c.rank!.position}</td><td>${esc(i.surname.hangul + c.input.hangul)} ${esc(i.surname.hanja + c.input.hanja)}</td><td class="num">${c.rank!.key}</td><td>${cautionTags(c, r).map(esc).join(', ') || '없음'}</td></tr>`).join('')}</tbody></table></section>` : ''}
 
-${popOut.length ? `<h2>흔한 이름이라 뺀 이름</h2><p class="small">설정에 따라 최근 유행한 이름을 뺐습니다. 법적으로 쓸 수 없는 이름은 아닙니다.</p><ul>${popOut.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.filter(x => x.code === 'POPULAR_EXCLUDED').map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
+${popOut.length ? `<h2>설정으로 뺀 이름</h2><p class="small">입력에서 정한 설정(흔한 이름, 비슷한 이름, 빼기로 한 이름)에 따라 뺐습니다. 법적으로 쓸 수 없는 이름은 아닙니다. 같은 이름의 한자 조합은 하나로 묶었습니다.</p><ul>${[...new Map(popOut.map(c => [c.input.hangul, c])).values()].map(c => `<li><b>${esc(c.input.hangul)}</b>: ${c.check.reasons.filter(x => SETTING.includes(x.code)).map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
 
 ${out.length ? `<h2>쓸 수 없는 이름</h2><ul>${out.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
 

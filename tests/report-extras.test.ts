@@ -73,5 +73,5 @@ test('제외 설정 범위 검사: 20위 초과는 입력 오류', () => {
 });
 test('리포트에서 흔한 이름 제외는 법적 탈락과 구분', () => {
   const rr = runPipeline({ ...sample, gender: '여', options: { excludePopular: { recentYears: 3, maxRank: 20 } }, candidates: [{ hangul: '서아', hanja: '瑞娥' }, { hangul: '세은', hanja: '世銀' }] });
-  expect(renderSimple(rr)).toContain('흔한 이름이라 뺀 이름');
+  expect(renderSimple(rr)).toContain('설정으로 뺀 이름');
 });

@@ -60,6 +60,13 @@ export function runPipeline(input: NamingInput): PipelineResult {
       const hit = isPopular(ci.hangul, sex, ex.recentYears, ex.maxRank);
       if (hit.popular) { check.eliminated = true; check.reasons.push({ code: 'POPULAR_EXCLUDED', message: `최근 ${ex.recentYears}년 안에 상위 ${ex.maxRank}위에 든 흔한 이름이라 제외함(${hit.hit!.year}년 ${hit.hit!.rank}위)`, source: '대법원 상위 출생신고 이름 현황, 사용자 설정' }); }
     }
+    if (!check.eliminated && input.options?.excludeNames?.includes(ci.hangul)) {
+      check.eliminated = true; check.reasons.push({ code: 'USER_EXCLUDED', message: '빼기로 한 이름(사용자 설정)', source: '사용자 설정' });
+    }
+    if (!check.eliminated && input.options?.excludeSimilar) {
+      const sim = check.warnings.filter(w => w.code === 'PEER_SIMILAR');
+      if (sim.length) { check.eliminated = true; check.reasons.push({ code: 'SIMILAR_EXCLUDED', message: `피할 이름과 발음이 비슷해 제외함: ${sim.map(w => w.message.match(/'([^']+)'/)?.[1]).join(', ')}`, source: '사용자 설정' }); }
+    }
     const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
     return { id, input: ci, check, pronunciation: pronounce(full), jawon, meanings, popularity, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
   });
