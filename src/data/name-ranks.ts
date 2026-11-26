@@ -10,6 +10,7 @@ export interface Popularity {
   best: { year: number; rank: number } | null;
   inTop20: boolean;
   genderShare: { M: number; F: number } | null;
+  region?: RegionPopularity | null;
 }
 
 let cache: Map<string, Row[]> | undefined; let years: number[] = [];
@@ -47,4 +48,39 @@ export function isPopular(name: string, sex: Sex, recentYears: number, maxRank: 
     if (x && x.rank <= maxRank) return { popular: true, hit: { year: y, rank: x.rank } };
   }
   return { popular: false };
+}
+
+/** 시도별 상위 20개 (data/name_ranks_region.json, 2017년 이후). 없으면 null. */
+export interface RegionPopularity {
+  years: [number, number];
+  hits: number;
+  sidoCount: number;
+  best: { year: number; sido: string; rank: number; count: number } | null;
+  home?: { sido: string; ranks: { year: number; rank: number | null }[] };
+}
+interface RegionRaw { regions: Record<string, string>; results: { year: number; gender: '1' | '2'; sido: string; rows: Row[] | null }[] }
+export const MIN_REGION_TOTAL = 500;
+let regionCache: RegionRaw | null | undefined;
+function loadRegion(): RegionRaw | null {
+  if (regionCache !== undefined) return regionCache;
+  try { regionCache = JSON.parse(readFileSync(dataPath('name_ranks_region.json'), 'utf8')) as RegionRaw; } catch { regionCache = null; }
+  return regionCache;
+}
+
+export function regionPopularity(name: string, sex: Sex, home?: string): RegionPopularity | null {
+  const d = loadRegion();
+  if (!d) return null;
+  const g = sex === 'M' ? '1' : '2';
+  // 집계가 MIN_REGION_TOTAL건 미만인 결과(행정구역 개편 직후 옛 코드로 남은 잔여분 등)는 순위가 의미 없어 뺀다
+  const res = d.results.filter(r => r.gender === g && (r.rows ?? []).reduce((s, x) => s + x.count, 0) >= MIN_REGION_TOTAL);
+  const ys = res.map(r => r.year);
+  const hits = res.flatMap(r => (r.rows ?? []).filter(x => x.name === name).map(x => ({ year: r.year, sido: d.regions[r.sido], rank: x.rank, count: x.count })));
+  const best = hits.length ? hits.reduce((a, b) => (b.rank < a.rank || (b.rank === a.rank && b.year > a.year) ? b : a)) : null;
+  const out: RegionPopularity = { years: [Math.min(...ys), Math.max(...ys)], hits: hits.length, sidoCount: new Set(hits.map(h => h.sido)).size, best };
+  const code = home ? Object.keys(d.regions).find(c => !d.regions[c].includes('(구)') && d.regions[c].startsWith(home)) : undefined;
+  if (code) {
+    const yrs = [...new Set(res.filter(r => r.sido === code).map(r => r.year))].sort((a, b) => a - b);
+    out.home = { sido: d.regions[code], ranks: yrs.map(y => ({ year: y, rank: res.find(r => r.sido === code && r.year === y)?.rows?.find(x => x.name === name)?.rank ?? null })) };
+  }
+  return out;
 }

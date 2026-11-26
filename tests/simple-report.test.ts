@@ -80,3 +80,14 @@ test('전체 후보 표는 기본으로 빼고, 옵션으로만 보임', () => {
   expect(manyHtml).not.toContain('넣어 본 이름 전체');
   expect(renderSimple(many, { showAll: true })).toContain('넣어 본 이름 전체');
 });
+test('후보 출처를 리포트에 표시', () => {
+  const rr = runPipeline({ ...sample, candidates: [{ hangul: '세인', hanja: '世璘', source: '대법원 통계: 2026년 제주특별자치도 4위' }] });
+  expect(renderSimple(rr)).toContain('대법원 통계: 2026년 제주특별자치도 4위');
+});
+test('시도별 순위 근거를 인기도에 표시', () => {
+  const rr = runPipeline({ ...sample, gender: '여', region: '서울', candidates: [{ hangul: '이솔', hanja: '利率' }] });
+  const html = renderSimple(rr);
+  expect(html).toContain('18개 시도에서 상위 20위에 30번');
+  expect(html).toContain('2026년 제주특별자치도 4위');
+  expect(html).toContain('서울특별시');
+});

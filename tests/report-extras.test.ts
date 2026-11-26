@@ -50,7 +50,7 @@ test('개선 제안: 발음 유사는 소리를 바꿔야 함', () => {
 });
 test('리포트에 인기도·기운 보완·등급·개선 제안', () => {
   const h = renderSimple(r);
-  expect(h).toContain('최근 순위');
+  expect(h).toContain('전국 순위');
   expect(h).toContain('이름을 더하면');
   expect(h).toContain('항목별 평가');
   expect(h).toContain('고치려면');

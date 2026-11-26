@@ -89,13 +89,24 @@ export function cautionTags(c: CandidateResult, r: PipelineResult): string[] {
   return [...new Set(tags)];
 }
 
+function regionHtml(c: CandidateResult): string {
+  const g = c.popularity?.region;
+  if (!g) return '';
+  const head = `시도별 순위(${g.years[0]}–${g.years[1]}): `;
+  const main = g.hits ? `${g.sidoCount}개 시도에서 상위 20위에 ${g.hits}번 들었고, 가장 높았던 기록은 ${g.best!.year}년 ${g.best!.sido} ${g.best!.rank}위(${g.best!.count.toLocaleString('ko-KR')}건)입니다.` : '어느 시도에서도 상위 20위에 든 적 없습니다.';
+  const h = g.home;
+  const homeIn = h?.ranks.filter(x => x.rank !== null) ?? [];
+  const home = !h ? '' : homeIn.length ? ` ${h.sido}: ${homeIn.map(x => `${x.year}년 ${x.rank}위`).join(', ')}.` : ` ${h.sido}에서는 상위 20위에 든 적 없습니다.`;
+  return `<p class="pop">${esc(head + main + home)} <span class="src">대법원 출생신고 통계(시도별 상위 20개)</span></p>`;
+}
+
 function popularityHtml(c: CandidateResult): string {
   const p = c.popularity;
   if (!p) return '';
-  if (!p.inTop20) return `<p class="pop">최근 순위: 2008년 이후 상위 20위에 든 적 없음 <span class="src">(대법원 통계는 연도별 상위 20개만 공개)</span></p>`;
+  if (!p.inTop20) return `<p class="pop">전국 순위: 2008년 이후 상위 20위에 든 적 없음 <span class="src">(대법원 통계는 연도별 상위 20개만 공개)</span></p>${regionHtml(c)}`;
   const yrs = p.recent.map(x => `${x.year} ${x.rank ? `${x.rank}위(${x.count!.toLocaleString('ko-KR')}건)` : '20위 밖'}`).join(', ');
   const share = p.genderShare ? ` 남녀 비율(상위 20위 기록 기준): 여 ${Math.round(p.genderShare.F * 100)}%, 남 ${Math.round(p.genderShare.M * 100)}%.` : '';
-  return `<p class="pop">최근 순위: ${esc(yrs)}.${esc(share)} <span class="src">대법원 출생신고 통계</span></p>`;
+  return `<p class="pop">전국 순위: ${esc(yrs)}.${esc(share)} <span class="src">대법원 출생신고 통계</span></p>${regionHtml(c)}`;
 }
 
 function overlayHtml(c: CandidateResult, r: PipelineResult): string {
@@ -160,6 +171,7 @@ function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no:
     <p class="hanja">${esc(s.hanja + c.input.hanja)}</p>
     <p class="hangul">${esc(full)}${c.pronunciation !== full ? ` <span class="say">[${esc(c.pronunciation)}]</span>` : ''}</p>
     <p class="overall">전체 ${c.rank!.position}위</p>
+    ${c.input.mine ? '<p class="overall">생각해 둔 이름</p>' : c.input.source ? `<p class="overall">${esc(c.input.source)}</p>` : ''}
   </div>
   <div class="what">
     <ul class="meanings">${c.meanings.map(m => `<li><span class="ch e-${esc(c.jawon.find(j => j.char === m.char)?.el ?? 'none')}">${esc(m.char)}</span> ${esc(m.meaning)}</li>`).join('')}</ul>

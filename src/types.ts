@@ -25,7 +25,7 @@ import type { HapChung } from './saju/hapchung.js';
 import type { Popularity } from './data/name-ranks.js';
 
 export interface NamingInput {
-  birth: BirthInput; gender?: string; birthOrder?: string;
+  birth: BirthInput; region?: string; gender?: string; birthOrder?: string;
   surname: { hangul: string; hanja: string; bongwan?: string };
   dolim?: Dolim; parents?: string[]; siblings?: string[];
   avoid: AvoidName[]; candidates: CandidateInput[];

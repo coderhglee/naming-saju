@@ -17,7 +17,8 @@ import { ROLE_W } from '../src/name/score.js';
 import { syllables } from '../src/name/hangul.js';
 import type { NamingInput } from '../src/types.js';
 
-const [inPath, namesPath, outPath, kArg, picksPath] = process.argv.slice(2);
+const [inPath, namesPath, outPath, kArg, picksPath, sourcesPath] = process.argv.slice(2);
+const sources = sourcesPath ? JSON.parse(readFileSync(sourcesPath, 'utf8')) as Record<string, string> : {};
 const picks = picksPath ? JSON.parse(readFileSync(picksPath, 'utf8')) as Record<string, string[]> : null;
 const K = Number(kArg ?? 2);
 const input = JSON.parse(readFileSync(inPath, 'utf8')) as NamingInput;
@@ -55,13 +56,13 @@ function pick(syl: string): string[] {
   return cands;
 }
 
-const out: { hangul: string; hanja: string }[] = [];
+const out: { hangul: string; hanja: string; source?: string; mine?: boolean }[] = [];
 for (const n of names) {
   const parts = syllables(n).map(pick);
   if (parts.some(p => !p.length)) { console.error(`한자 없음: ${n}`); continue; }
   let combos = [''];
   for (const p of parts) combos = combos.flatMap(c => p.map(ch => c + ch));
-  for (const h of combos) out.push({ hangul: n, hanja: h });
+  for (const h of combos) out.push({ hangul: n, hanja: h, ...(sources[n] ? { source: sources[n] } : {}) });
 }
 writeFileSync(outPath, JSON.stringify({ ...input, candidates: out, _generated: `names ${names.length}, k=${K}, KS X 1001 only, no meaning warnings` }, null, 1));
 console.log(`${names.length} names → ${out.length} candidates`);

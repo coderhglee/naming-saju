@@ -9,7 +9,7 @@ import { jawonOf } from './name/jawon.js';
 import { eumScore, DEFAULT_EUM } from './name/eumohaeng.js';
 import { criteriaA, dolimFeasible, wonhoek } from './name/strokes.js';
 import { syllables } from './name/hangul.js';
-import { isPopular, namePopularity, statYears, type Sex } from './data/name-ranks.js';
+import { isPopular, namePopularity, regionPopularity, statYears, type Sex } from './data/name-ranks.js';
 import { rank, scoreB } from './name/score.js';
 import { validateNarrative } from './llm/boundary.js';
 import { meaningOf } from './name/meaning.js';
@@ -54,7 +54,7 @@ export function runPipeline(input: NamingInput): PipelineResult {
     const jawon = given.map(jawonOf);
     const meanings = given.map(ch => ({ char: ch, meaning: meaningOf(ch) }));
     const sex = sexOf(input.gender);
-    const popularity = sex ? namePopularity(ci.hangul, sex) : undefined;
+    const popularity = sex ? { ...namePopularity(ci.hangul, sex), region: regionPopularity(ci.hangul, sex, input.region) } : undefined;
     const ex = input.options?.excludePopular;
     if (ex && sex && !check.eliminated) {
       const hit = isPopular(ci.hangul, sex, ex.recentYears, ex.maxRank);
