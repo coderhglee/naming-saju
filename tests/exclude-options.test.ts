@@ -23,8 +23,18 @@ test('excludeNames: 빼고 싶은 이름은 한자와 관계없이 제외', () =
   expect(codes(r, '예서')).toEqual(['USER_EXCLUDED']);
 });
 test('리포트: 설정으로 뺀 이름은 이유와 함께 따로', () => {
-  const h = renderSimple(runPipeline({ ...base, options: { excludeSimilar: true, excludeNames: ['예서'] } }));
+  const h = renderSimple(runPipeline({ ...base, options: { excludeSimilar: true, excludeNames: ['예서'] } }), { showAll: true });
   expect(h).toContain('설정으로 뺀 이름');
   expect(h).toContain('발음이 비슷');
   expect(h).toContain('빼기로 한 이름');
+});
+test('기본 리포트에는 뺀 이름 구역이 없고, 생각해 둔 이름이 빠졌으면 이유를 적음', () => {
+  const r = runPipeline({ ...base, options: { excludeSimilar: true }, candidates: [{ hangul: '세은', hanja: '世銀', mine: true }, { hangul: '세인', hanja: '世璘' }, { hangul: '가나', hanja: '𠀀𠀀' }] });
+  const h = renderSimple(r);
+  expect(h).not.toContain('설정으로 뺀 이름');
+  expect(h).not.toContain('쓸 수 없는 이름');
+  expect(h).toContain('발음이 비슷해 제외함');
+  const all = renderSimple(r, { showAll: true });
+  expect(all).toContain('설정으로 뺀 이름');
+  expect(all).toContain('쓸 수 없는 이름');
 });

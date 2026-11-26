@@ -194,7 +194,7 @@ export function renderSimple(r: PipelineResult, opts: { showAll?: boolean } = {}
   const mineHtml = mine.map(h => {
     const vs = ranked.filter(c => c.input.hangul === h);
     const best = vs[0];
-    if (!best) return `<li><b>${esc(h)}</b>: 검사를 통과한 한자 조합이 없습니다.</li>`;
+    if (!best) { const why = i.candidates.length ? r.candidates.find(c => c.input.hangul === h)?.check.reasons[0]?.message : undefined; return `<li><b>${esc(i.surname.hangul + h)}</b>: 추천에서 빠졌습니다.${why ? ` 이유: ${esc(why)}` : ''}</li>`; }
     return `<li><b>${esc(i.surname.hangul + h)}</b>: 넣어 본 한자 조합 ${vs.length}개 중 가장 높은 것은 ${esc(i.surname.hanja + best.input.hanja)}이고, 전체 ${ranked.length}개 중 ${best.rank!.position}위입니다.${plainCons(best, r).length ? ` 살펴볼 점: ${esc(plainCons(best, r)[0])}` : ''}</li>`;
   }).join('');
   const picks = shortlist(r);
@@ -306,9 +306,9 @@ ${mine.length ? `<h2>생각해 두신 이름</h2><ul>${mineHtml}</ul>` : ''}
 
 ${opts.showAll && ranked.length > picks.length ? `<section class="all"><h2>넣어 본 이름 전체</h2><table><thead><tr><th>순위</th><th>이름</th><th class="num">점수</th><th>살펴볼 점</th></tr></thead><tbody>${ranked.map(c => `<tr><td>${c.rank!.position}</td><td>${esc(i.surname.hangul + c.input.hangul)} ${esc(i.surname.hanja + c.input.hanja)}</td><td class="num">${c.rank!.key}</td><td>${cautionTags(c, r).map(esc).join(', ') || '없음'}</td></tr>`).join('')}</tbody></table></section>` : ''}
 
-${popOut.length ? `<h2>설정으로 뺀 이름</h2><p class="small">입력에서 정한 설정(흔한 이름, 비슷한 이름, 빼기로 한 이름)에 따라 뺐습니다. 법적으로 쓸 수 없는 이름은 아닙니다. 같은 이름의 한자 조합은 하나로 묶었습니다.</p><ul>${[...new Map(popOut.map(c => [c.input.hangul, c])).values()].map(c => `<li><b>${esc(c.input.hangul)}</b>: ${c.check.reasons.filter(x => SETTING.includes(x.code)).map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
+${opts.showAll && popOut.length ? `<h2>설정으로 뺀 이름</h2><p class="small">입력에서 정한 설정(흔한 이름, 비슷한 이름, 빼기로 한 이름)에 따라 뺐습니다. 법적으로 쓸 수 없는 이름은 아닙니다. 같은 이름의 한자 조합은 하나로 묶었습니다.</p><ul>${[...new Map(popOut.map(c => [c.input.hangul, c])).values()].map(c => `<li><b>${esc(c.input.hangul)}</b>: ${c.check.reasons.filter(x => SETTING.includes(x.code)).map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
 
-${out.length ? `<h2>쓸 수 없는 이름</h2><ul>${out.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
+${opts.showAll && out.length ? `<h2>쓸 수 없는 이름</h2><ul>${out.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
 
 <section class="method"><h2>계산 방법과 한계</h2>
 <h3>어떻게 계산했나</h3>
