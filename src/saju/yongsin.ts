@@ -5,6 +5,8 @@ import { quantify, type Quant } from './quantify.js';
 import { judgeJohu, type JohuResult } from './johu.js';
 import { checkNaegyeok } from './naegyeok.js';
 import { judgeGyeok, gyeokYongsin } from './gyeokguk.js';
+import { sensitivity } from './hapchung.js';
+import { jonggyeokSignals } from './jonggyeok.js';
 
 const SRC = '이재승 2019 p.120–124';
 
@@ -51,7 +53,7 @@ function tonggwan(q: Quant): Element | null {
 
 export interface YongsinResult { quant: Quant; johu: JohuResult; naegyeok: boolean; sets: YongsinSet[]; notes: Note[] }
 
-export function deriveYongsin(p: Pillars, opts: { quant?: Quant } = {}): YongsinResult {
+export function deriveYongsin(p: Pillars, opts: { quant?: Quant; base?: boolean } = {}): YongsinResult {
   const q = opts.quant ?? quantify(p);
   const johu = judgeJohu(p, q);
   const ng = checkNaegyeok(p, q);
@@ -75,6 +77,16 @@ export function deriveYongsin(p: Pillars, opts: { quant?: Quant } = {}): Yongsin
   if (tg) {
     for (const s of sets) if (s.roles[tg] !== '용신' && s.roles[tg] !== '희신') s.roles[tg] = '길신';
     notes.push({ code: 'TONGGWAN', message: `통관: 상극하는 두 오행이 비등하게 강함 → ${tg}`, source: '이재승 2019 p.128 (기준: 각 40 이상, 차이 10 이하)', interpretive: true });
+  }
+  if (!opts.base) {
+    const sv = sensitivity(p);
+    if (sv.changed && sv.altQuant) {
+      const alt = deriveYongsin(p, { quant: sv.altQuant, base: true });
+      for (const s of alt.sets) sets.push({ ...s, id: `hapchung-${s.id}`, label: `합충 반영 시 ${s.label}` });
+      notes.push({ code: 'HAPCHUNG_SENSITIVE', message: `삼합·방합(${sv.guk})을 반영하면 강약 단계가 ${q.stage} → ${sv.altQuant.stage}로 바뀜: 용신이 달라질 수 있음`, source: '설계 7.3 (이재승 2019 p.129 한계)', interpretive: true });
+    }
+    const jg = jonggyeokSignals(p, q);
+    if (jg.refSet) { sets.push(jg.refSet); notes.push(...jg.notes); }
   }
   return { quant: q, johu, naegyeok: ng.naegyeok, sets, notes };
 }
