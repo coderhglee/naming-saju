@@ -11,3 +11,35 @@ export interface InmyeongEntry { hanja: string; readings: string[]; status: 'ok'
 export interface RadicalEntry { no: number; ohaeng: Element[]; strength: string; status: string }
 export interface UnihanEntry { radical: number; residual: number; total: number }
 export const ELEMENTS: Element[] = ['木', '火', '土', '金', '水'];
+
+// ── 파이프라인 결과 (Task 12에서 정의, Task 13이 채움) ──
+import type { BirthInput } from './saju/pillars.js';
+import type { AvoidName, CandidateInput, CheckResult, Dolim } from './name/checks.js';
+import type { EumOptions } from './name/eumohaeng.js';
+import type { Jawon } from './name/jawon.js';
+import type { CriteriaA } from './name/strokes.js';
+import type { BScore } from './name/score.js';
+import type { Quant } from './saju/quantify.js';
+import type { JohuResult } from './saju/johu.js';
+import type { HapChung } from './saju/hapchung.js';
+
+export interface NamingInput {
+  birth: BirthInput; gender?: string; birthOrder?: string;
+  surname: { hangul: string; hanja: string; bongwan?: string };
+  dolim?: Dolim; parents?: string[]; siblings?: string[];
+  avoid: AvoidName[]; candidates: CandidateInput[];
+  narratives?: { candidateId: string; text: string }[];
+  options?: { eum?: EumOptions };
+}
+export interface CandidateResult {
+  id: string; input: CandidateInput; check: CheckResult; pronunciation: string;
+  jawon: Jawon[]; eum: Record<Element, number>; criteriaA: CriteriaA | null; scores: BScore[];
+  rank?: { position: number; key: number; mean: number; followsSet: string }; narrative?: string;
+}
+export interface PipelineResult {
+  input: NamingInput;
+  saju: { pillars: string[]; correctedTime: { hour: number; minute: number }; quant: Quant; johu: JohuResult; naegyeok: boolean; hapchung: HapChung; notes: Note[] };
+  sets: YongsinSet[];
+  candidates: CandidateResult[];
+  notes: Note[];
+}

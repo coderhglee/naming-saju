@@ -1,0 +1,11 @@
+{
+  "input": { "birth": { "calendar": "solar", "year": 2024, "month": 5, "day": 1, "hour": 9, "minute": 0 }, "surname": { "hangul": "김", "hanja": "金" },
+    "parents": ["김철수"], "avoid": [{ "hangul": "영수", "relation": "elder" }], "candidates": [{ "hangul": "수민", "hanja": "洙旼" }] },
+  "saju": { "pillars": ["甲辰", "戊辰", "甲辰", "己巳"], "correctedTime": { "hour": 8, "minute": 30 }, "quant": { "support": 50, "stage": "중화신약", "byElement": {}, "byGroup": {}, "positions": [], "dayEl": "木" },
+    "johu": { "target": null, "satisfied": null, "yongsin": [], "goodBranches": [], "notes": [] }, "naegyeok": true, "hapchung": { "cheonganHap": [], "samhap": [], "banghap": [], "yukhap": [], "chung": [] }, "notes": [] },
+  "sets": [{ "id": "eokbu", "label": "억부용신", "roles": { "木": "용신", "水": "희신", "火": "길신", "金": "기신", "土": "구신" }, "basis": [] }],
+  "candidates": [{ "id": "수민/洙旼", "input": { "hangul": "수민", "hanja": "洙旼" }, "check": { "eliminated": false, "reasons": [], "warnings": [] }, "pronunciation": "김수민",
+    "jawon": [], "eum": { "木": 40, "火": 70, "土": 70, "金": 60, "水": 60 }, "criteriaA": null,
+    "scores": [{ "setId": "eokbu", "eum": -15, "ja": 55, "bae": 0, "total": 16 }], "rank": { "position": 1, "key": 16, "mean": 16, "followsSet": "eokbu" } }],
+  "notes": []
+}
