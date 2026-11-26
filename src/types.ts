@@ -31,7 +31,7 @@ export interface NamingInput {
   avoid: AvoidName[]; candidates: CandidateInput[];
   narratives?: { candidateId: string; text: string }[];
   meaningNotes?: { candidateId: string; text: string }[];
-  options?: { eum?: EumOptions; excludePopular?: { recentYears: number; maxRank: number }; excludeSimilar?: boolean; excludeNames?: string[] };
+  options?: { eum?: EumOptions; excludePopular?: { recentYears: number; maxRank: number }; excludeSimilar?: boolean; excludeNames?: string[]; excludeWords?: boolean };
 }
 export interface CandidateResult {
   id: string; input: CandidateInput; check: CheckResult; pronunciation: string;

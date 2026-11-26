@@ -13,6 +13,7 @@ import { isPopular, namePopularity, regionPopularity, statYears, type Sex } from
 import { rank, scoreB } from './name/score.js';
 import { validateNarrative } from './llm/boundary.js';
 import { meaningOf } from './name/meaning.js';
+import { wordCheck } from './name/dict.js';
 
 export function stableStringify(v: unknown): string {
   return JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, x[k]])) : x), 2);
@@ -66,6 +67,11 @@ export function runPipeline(input: NamingInput): PipelineResult {
     if (!check.eliminated && input.options?.excludeSimilar) {
       const sim = check.warnings.filter(w => w.code === 'PEER_SIMILAR');
       if (sim.length) { check.eliminated = true; check.reasons.push({ code: 'SIMILAR_EXCLUDED', message: `피할 이름과 발음이 비슷해 제외함: ${sim.map(w => w.message.match(/'([^']+)'/)?.[1]).join(', ')}`, source: '사용자 설정' }); }
+    }
+    if (!check.eliminated) {
+      const wc = wordCheck(ci.hangul, full);
+      check.warnings.push(...wc.warnings.filter(w => w.code !== 'DICT_UNCHECKED' || input.options?.excludeWords));
+      if (wc.exclude && input.options?.excludeWords) { check.eliminated = true; check.reasons.push({ code: 'WORD_EXCLUDED', message: wc.exclude, source: wc.warnings[0].source }); }
     }
     const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
     return { id, input: ci, check, pronunciation: pronounce(full), jawon, meanings, popularity, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
