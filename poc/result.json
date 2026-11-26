@@ -1,0 +1,1575 @@
+{
+  "candidates": [
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": false,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 17,
+          "i": 14,
+          "jeong": 23,
+          "won": 15
+        },
+        "strokes": {
+          "given": [
+            9,
+            6
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "金",
+          "i": "火",
+          "jeong": "火",
+          "won": "土"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 70,
+        "水": 90,
+        "火": 70,
+        "金": 0
+      },
+      "id": "현우/炫宇",
+      "input": {
+        "hangul": "현우",
+        "hanja": "炫宇"
+      },
+      "jawon": [
+        {
+          "char": "炫",
+          "el": "火",
+          "notes": [],
+          "radical": 86,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "宇",
+          "el": "木",
+          "notes": [],
+          "radical": 40,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "narrative": "억부 해석에서는 木이 용신인데 宇가 木 자원오행이라 이를 보완하고, 炫은 종격 가정 해석에서 쓰이는 火 글자라 두 해석 모두에서 37.07점, 36.67점으로 고르게 높습니다. 다만 기준 A의 수리는 흉으로 나옵니다.",
+      "pronunciation": "김혀누",
+      "rank": {
+        "followsSet": "eokbu",
+        "key": 36.67,
+        "mean": 36.87,
+        "position": 1
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": 32.67,
+          "ja": 35,
+          "setId": "eokbu",
+          "total": 37.07
+        },
+        {
+          "bae": 50,
+          "eum": 16.67,
+          "ja": 50,
+          "setId": "jonggyeok",
+          "total": 36.67
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": [
+          {
+            "code": "ELDER_OVERLAP",
+            "message": "웃어른 '김영수'과 글자 겹침(영): 피휘 관습",
+            "source": "장유승 2021 p.16·34"
+          }
+        ]
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": false,
+          "i": true,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 22,
+          "i": 17,
+          "jeong": 31,
+          "won": 23
+        },
+        "strokes": {
+          "given": [
+            14,
+            9
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "木",
+          "i": "金",
+          "jeong": "木",
+          "won": "火"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 70,
+        "水": 60,
+        "火": 70,
+        "金": 30
+      },
+      "id": "영준/榮俊",
+      "input": {
+        "hangul": "영준",
+        "hanja": "榮俊"
+      },
+      "jawon": [
+        {
+          "char": "榮",
+          "el": "木",
+          "notes": [],
+          "radical": 75,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "俊",
+          "el": "火",
+          "notes": [],
+          "radical": 9,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "narrative": "榮이 용신 木을 강하게 보완하지만, 웃어른 이름과 글자가 겹쳐 피휘 경고가 붙었습니다.",
+      "pronunciation": "기명준",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 36.27,
+        "mean": 37.47,
+        "position": 2
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": 15.67,
+          "ja": 50,
+          "setId": "eokbu",
+          "total": 36.27
+        },
+        {
+          "bae": 50,
+          "eum": 36.67,
+          "ja": 35,
+          "setId": "jonggyeok",
+          "total": 38.67
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": [
+          {
+            "code": "ELDER_OVERLAP",
+            "message": "웃어른 '김영수'과 글자 겹침(영): 피휘 관습",
+            "source": "장유승 2021 p.16·34"
+          }
+        ]
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": false,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 17,
+          "i": 22,
+          "jeong": 31,
+          "won": 23
+        },
+        "strokes": {
+          "given": [
+            9,
+            14
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "金",
+          "i": "木",
+          "jeong": "木",
+          "won": "火"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 70,
+        "水": 60,
+        "火": 70,
+        "金": 30
+      },
+      "id": "준영/俊榮",
+      "input": {
+        "hangul": "준영",
+        "hanja": "俊榮"
+      },
+      "jawon": [
+        {
+          "char": "俊",
+          "el": "火",
+          "notes": [],
+          "radical": 9,
+          "via": "radical",
+          "weight": 0.7
+        },
+        {
+          "char": "榮",
+          "el": "木",
+          "notes": [],
+          "radical": 75,
+          "via": "radical",
+          "weight": 1
+        }
+      ],
+      "pronunciation": "김주녕",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 36.27,
+        "mean": 37.47,
+        "position": 3
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": 15.67,
+          "ja": 50,
+          "setId": "eokbu",
+          "total": 36.27
+        },
+        {
+          "bae": 50,
+          "eum": 36.67,
+          "ja": 35,
+          "setId": "jonggyeok",
+          "total": 38.67
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": true,
+        "choseong": "길",
+        "gil": {
+          "hyeong": true,
+          "i": true,
+          "jeong": true,
+          "won": true
+        },
+        "good": true,
+        "sagyeok": {
+          "hyeong": 16,
+          "i": 17,
+          "jeong": 25,
+          "won": 17
+        },
+        "strokes": {
+          "given": [
+            8,
+            9
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "土",
+          "i": "金",
+          "jeong": "土",
+          "won": "金"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 70,
+        "水": 100,
+        "火": 60,
+        "金": 0
+      },
+      "id": "동현/東炫",
+      "input": {
+        "hangul": "동현",
+        "hanja": "東炫"
+      },
+      "jawon": [
+        {
+          "char": "東",
+          "el": "木",
+          "notes": [],
+          "radical": 75,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "炫",
+          "el": "火",
+          "notes": [],
+          "radical": 86,
+          "via": "radical",
+          "weight": 1
+        }
+      ],
+      "narrative": "東(木)에서 炫(火)으로 상생이 이어지고, 기준 A에서도 4격이 모두 길수이며 초성 배열이 길격이라 기준 A와 B가 모두 양호한 후보입니다. 억부 해석 44점, 종격 가정 해석 34점입니다.",
+      "pronunciation": "김동현",
+      "rank": {
+        "followsSet": "eokbu",
+        "key": 34,
+        "mean": 39,
+        "position": 4
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": 35,
+          "ja": 50,
+          "setId": "eokbu",
+          "total": 44
+        },
+        {
+          "bae": 50,
+          "eum": 10,
+          "ja": 50,
+          "setId": "jonggyeok",
+          "total": 34
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": false,
+          "jeong": false,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 15,
+          "i": 12,
+          "jeong": 19,
+          "won": 11
+        },
+        "strokes": {
+          "given": [
+            7,
+            4
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "土",
+          "i": "木",
+          "jeong": "水",
+          "won": "木"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 70,
+        "水": 30,
+        "火": 50,
+        "金": 80
+      },
+      "id": "재원/材元",
+      "input": {
+        "hangul": "재원",
+        "hanja": "材元"
+      },
+      "jawon": [
+        {
+          "char": "材",
+          "el": "木",
+          "notes": [],
+          "radical": 75,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "元",
+          "el": "火",
+          "notes": [],
+          "radical": 10,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "pronunciation": "김재원",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 26.8,
+        "mean": 36.74,
+        "position": 5
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": -8,
+          "ja": 50,
+          "setId": "eokbu",
+          "total": 26.8
+        },
+        {
+          "bae": 50,
+          "eum": 56.67,
+          "ja": 35,
+          "setId": "jonggyeok",
+          "total": 46.67
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": false,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 17,
+          "i": 12,
+          "jeong": 21,
+          "won": 13
+        },
+        "strokes": {
+          "given": [
+            9,
+            4
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "金",
+          "i": "木",
+          "jeong": "木",
+          "won": "火"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 30,
+        "水": 30,
+        "火": 90,
+        "金": 80
+      },
+      "id": "주원/柱元",
+      "input": {
+        "hangul": "주원",
+        "hanja": "柱元"
+      },
+      "jawon": [
+        {
+          "char": "柱",
+          "el": "木",
+          "notes": [],
+          "radical": 75,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "元",
+          "el": "火",
+          "notes": [],
+          "radical": 10,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "pronunciation": "김주원",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 21.47,
+        "mean": 36.74,
+        "position": 6
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": -21.33,
+          "ja": 50,
+          "setId": "eokbu",
+          "total": 21.47
+        },
+        {
+          "bae": 50,
+          "eum": 70,
+          "ja": 35,
+          "setId": "jonggyeok",
+          "total": 52
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": false,
+          "i": true,
+          "jeong": false,
+          "won": false
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 14,
+          "i": 16,
+          "jeong": 22,
+          "won": 14
+        },
+        "strokes": {
+          "given": [
+            6,
+            8
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "火",
+          "i": "土",
+          "jeong": "木",
+          "won": "火"
+        }
+      },
+      "eum": {
+        "土": 140,
+        "木": 30,
+        "水": 60,
+        "火": 70,
+        "金": 0
+      },
+      "id": "우림/宇林",
+      "input": {
+        "hangul": "우림",
+        "hanja": "宇林"
+      },
+      "jawon": [
+        {
+          "char": "宇",
+          "el": "木",
+          "notes": [],
+          "radical": 40,
+          "via": "radical",
+          "weight": 0.7
+        },
+        {
+          "char": "林",
+          "el": "木",
+          "notes": [],
+          "radical": 75,
+          "via": "radical",
+          "weight": 1
+        }
+      ],
+      "pronunciation": "기무림",
+      "rank": {
+        "followsSet": "eokbu",
+        "key": 20,
+        "mean": 27.14,
+        "position": 7
+      },
+      "scores": [
+        {
+          "bae": 0,
+          "eum": 0.67,
+          "ja": 85,
+          "setId": "eokbu",
+          "total": 34.27
+        },
+        {
+          "bae": 0,
+          "eum": 50,
+          "ja": 0,
+          "setId": "jonggyeok",
+          "total": 20
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": true,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": true,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 16,
+          "i": 17,
+          "jeong": 25,
+          "won": 17
+        },
+        "strokes": {
+          "given": [
+            8,
+            9
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "土",
+          "i": "金",
+          "jeong": "土",
+          "won": "金"
+        }
+      },
+      "eum": {
+        "土": 110,
+        "木": 70,
+        "水": 60,
+        "火": 30,
+        "金": 30
+      },
+      "id": "승현/承炫",
+      "input": {
+        "hangul": "승현",
+        "hanja": "承炫"
+      },
+      "jawon": [
+        {
+          "char": "承",
+          "el": "木",
+          "notes": [
+            {
+              "code": "JAWON_WEAK",
+              "interpretive": true,
+              "message": "承: 부수(64) 자원오행이 미약해 용신 보완 효과가 약하거나 없음",
+              "source": "이재승 2024 「인명 한자 214 부수의 자원에 의한 성명학적 오행 배속」"
+            }
+          ],
+          "radical": 64,
+          "via": "radical",
+          "weight": 0.2
+        },
+        {
+          "char": "炫",
+          "el": "火",
+          "notes": [],
+          "radical": 86,
+          "via": "radical",
+          "weight": 1
+        }
+      ],
+      "pronunciation": "김승현",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 17.6,
+        "mean": 31.14,
+        "position": 8
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": 9,
+          "ja": 10,
+          "setId": "eokbu",
+          "total": 17.6
+        },
+        {
+          "bae": 50,
+          "eum": 36.67,
+          "ja": 50,
+          "setId": "jonggyeok",
+          "total": 44.67
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": false,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 17,
+          "i": 14,
+          "jeong": 23,
+          "won": 15
+        },
+        "strokes": {
+          "given": [
+            9,
+            6
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "金",
+          "i": "火",
+          "jeong": "火",
+          "won": "土"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 60,
+        "水": 60,
+        "火": 70,
+        "金": 40
+      },
+      "id": "건우/建宇",
+      "input": {
+        "hangul": "건우",
+        "hanja": "建宇"
+      },
+      "jawon": [
+        {
+          "char": "建",
+          "el": "土",
+          "notes": [],
+          "radical": 54,
+          "via": "radical",
+          "weight": 0.7
+        },
+        {
+          "char": "宇",
+          "el": "木",
+          "notes": [],
+          "radical": 40,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "pronunciation": "김거누",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 10.6,
+        "mean": 20.3,
+        "position": 9
+      },
+      "scores": [
+        {
+          "bae": 0,
+          "eum": 9,
+          "ja": 17.5,
+          "setId": "eokbu",
+          "total": 10.6
+        },
+        {
+          "bae": 0,
+          "eum": 40,
+          "ja": 35,
+          "setId": "jonggyeok",
+          "total": 30
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": true,
+        "choseong": "길",
+        "gil": {
+          "hyeong": true,
+          "i": true,
+          "jeong": true,
+          "won": true
+        },
+        "good": true,
+        "sagyeok": {
+          "hyeong": 16,
+          "i": 17,
+          "jeong": 25,
+          "won": 17
+        },
+        "strokes": {
+          "given": [
+            8,
+            9
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "土",
+          "i": "金",
+          "jeong": "土",
+          "won": "金"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 60,
+        "水": 70,
+        "火": 60,
+        "金": 40
+      },
+      "id": "동건/東建",
+      "input": {
+        "hangul": "동건",
+        "hanja": "東建"
+      },
+      "jawon": [
+        {
+          "char": "東",
+          "el": "木",
+          "notes": [],
+          "radical": 75,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "建",
+          "el": "土",
+          "notes": [],
+          "radical": 54,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "pronunciation": "김동건",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 7.53,
+        "mean": 12.43,
+        "position": 10
+      },
+      "scores": [
+        {
+          "bae": -50,
+          "eum": 11.33,
+          "ja": 32.5,
+          "setId": "eokbu",
+          "total": 7.53
+        },
+        {
+          "bae": -50,
+          "eum": 33.33,
+          "ja": 35,
+          "setId": "jonggyeok",
+          "total": 17.33
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": false,
+          "jeong": false,
+          "won": false
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 16,
+          "i": 22,
+          "jeong": 30,
+          "won": 22
+        },
+        "strokes": {
+          "given": [
+            8,
+            14
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "土",
+          "i": "木",
+          "jeong": "水",
+          "won": "木"
+        }
+      },
+      "eum": {
+        "土": 140,
+        "木": 100,
+        "水": 30,
+        "火": 30,
+        "金": 0
+      },
+      "id": "민혁/旻赫",
+      "input": {
+        "hangul": "민혁",
+        "hanja": "旻赫"
+      },
+      "jawon": [
+        {
+          "char": "旻",
+          "el": "火",
+          "notes": [],
+          "radical": 72,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "赫",
+          "el": "火",
+          "notes": [],
+          "radical": 155,
+          "via": "radical",
+          "weight": 1
+        }
+      ],
+      "pronunciation": "김민혁",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": 6.8,
+        "mean": 32.74,
+        "position": 11
+      },
+      "scores": [
+        {
+          "bae": 0,
+          "eum": 17,
+          "ja": 0,
+          "setId": "eokbu",
+          "total": 6.8
+        },
+        {
+          "bae": 0,
+          "eum": 46.67,
+          "ja": 100,
+          "setId": "jonggyeok",
+          "total": 58.67
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "길",
+        "gil": {
+          "hyeong": true,
+          "i": true,
+          "jeong": false,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 24,
+          "i": 24,
+          "jeong": 40,
+          "won": 32
+        },
+        "strokes": {
+          "given": [
+            16,
+            16
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "火",
+          "i": "火",
+          "jeong": "水",
+          "won": "木"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 30,
+        "水": 110,
+        "火": 90,
+        "金": 0
+      },
+      "id": "도윤/道潤",
+      "input": {
+        "hangul": "도윤",
+        "hanja": "道潤"
+      },
+      "jawon": [
+        {
+          "char": "道",
+          "el": "土",
+          "notes": [],
+          "radical": 162,
+          "via": "radical",
+          "weight": 0.7
+        },
+        {
+          "char": "潤",
+          "el": "水",
+          "notes": [],
+          "radical": 85,
+          "via": "radical",
+          "weight": 1
+        }
+      ],
+      "pronunciation": "김도윤",
+      "rank": {
+        "followsSet": "eokbu",
+        "key": 0.67,
+        "mean": 8.64,
+        "position": 12
+      },
+      "scores": [
+        {
+          "bae": 0,
+          "eum": 24,
+          "ja": 17.5,
+          "setId": "eokbu",
+          "total": 16.6
+        },
+        {
+          "bae": 0,
+          "eum": 16.67,
+          "ja": -15,
+          "setId": "jonggyeok",
+          "total": 0.67
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": true,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": true,
+          "i": true,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 15,
+          "i": 25,
+          "jeong": 32,
+          "won": 24
+        },
+        "strokes": {
+          "given": [
+            7,
+            17
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "土",
+          "i": "土",
+          "jeong": "木",
+          "won": "火"
+        }
+      },
+      "eum": {
+        "土": 110,
+        "木": 30,
+        "水": 30,
+        "火": 50,
+        "金": 80
+      },
+      "id": "지원/志遠",
+      "input": {
+        "hangul": "지원",
+        "hanja": "志遠"
+      },
+      "jawon": [
+        {
+          "char": "志",
+          "el": "火",
+          "notes": [],
+          "radical": 61,
+          "via": "radical",
+          "weight": 0.7
+        },
+        {
+          "char": "遠",
+          "el": "土",
+          "notes": [],
+          "radical": 162,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "pronunciation": "김지원",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": -8.2,
+        "mean": 28.9,
+        "position": 13
+      },
+      "scores": [
+        {
+          "bae": 50,
+          "eum": -28,
+          "ja": -17.5,
+          "setId": "eokbu",
+          "total": -8.2
+        },
+        {
+          "bae": 50,
+          "eum": 70,
+          "ja": 70,
+          "setId": "jonggyeok",
+          "total": 66
+        }
+      ]
+    },
+    {
+      "check": {
+        "eliminated": false,
+        "reasons": [],
+        "warnings": []
+      },
+      "criteriaA": {
+        "allGil": false,
+        "choseong": "흉",
+        "gil": {
+          "hyeong": false,
+          "i": true,
+          "jeong": true,
+          "won": true
+        },
+        "good": false,
+        "sagyeok": {
+          "hyeong": 22,
+          "i": 17,
+          "jeong": 31,
+          "won": 23
+        },
+        "strokes": {
+          "given": [
+            14,
+            9
+          ],
+          "surname": [
+            8
+          ]
+        },
+        "suri": {
+          "hyeong": "木",
+          "i": "金",
+          "jeong": "木",
+          "won": "火"
+        }
+      },
+      "eum": {
+        "土": 70,
+        "木": 30,
+        "水": 0,
+        "火": 70,
+        "金": 130
+      },
+      "id": "서준/瑞俊",
+      "input": {
+        "hangul": "서준",
+        "hanja": "瑞俊"
+      },
+      "jawon": [
+        {
+          "char": "瑞",
+          "el": "金",
+          "notes": [],
+          "radical": 96,
+          "via": "radical",
+          "weight": 1
+        },
+        {
+          "char": "俊",
+          "el": "火",
+          "notes": [],
+          "radical": 9,
+          "via": "radical",
+          "weight": 0.7
+        }
+      ],
+      "pronunciation": "김서준",
+      "rank": {
+        "followsSet": "jonggyeok",
+        "key": -48,
+        "mean": 6,
+        "position": 14
+      },
+      "scores": [
+        {
+          "bae": -50,
+          "eum": -45,
+          "ja": -50,
+          "setId": "eokbu",
+          "total": -48
+        },
+        {
+          "bae": -50,
+          "eum": 90,
+          "ja": 85,
+          "setId": "jonggyeok",
+          "total": 60
+        }
+      ]
+    }
+  ],
+  "input": {
+    "_note": "PoC 입력: 가상 신청서 + 세션 LLM(Claude)이 제안한 후보 14개",
+    "avoid": [
+      {
+        "hangul": "김영수",
+        "hanja": "金永洙",
+        "relation": "elder"
+      },
+      {
+        "hangul": "민준",
+        "relation": "peer"
+      }
+    ],
+    "birth": {
+      "calendar": "solar",
+      "day": 1,
+      "hour": 9,
+      "minute": 0,
+      "month": 5,
+      "year": 2024
+    },
+    "birthOrder": "첫째",
+    "candidates": [
+      {
+        "hangul": "재원",
+        "hanja": "材元"
+      },
+      {
+        "hangul": "주원",
+        "hanja": "柱元"
+      },
+      {
+        "hangul": "동건",
+        "hanja": "東建"
+      },
+      {
+        "hangul": "우림",
+        "hanja": "宇林"
+      },
+      {
+        "hangul": "건우",
+        "hanja": "建宇"
+      },
+      {
+        "hangul": "준영",
+        "hanja": "俊榮"
+      },
+      {
+        "hangul": "현우",
+        "hanja": "炫宇"
+      },
+      {
+        "hangul": "동현",
+        "hanja": "東炫"
+      },
+      {
+        "hangul": "민혁",
+        "hanja": "旻赫"
+      },
+      {
+        "hangul": "지원",
+        "hanja": "志遠"
+      },
+      {
+        "hangul": "승현",
+        "hanja": "承炫"
+      },
+      {
+        "hangul": "도윤",
+        "hanja": "道潤"
+      },
+      {
+        "hangul": "서준",
+        "hanja": "瑞俊"
+      },
+      {
+        "hangul": "영준",
+        "hanja": "榮俊"
+      }
+    ],
+    "gender": "남",
+    "narratives": [
+      {
+        "candidateId": "현우/炫宇",
+        "text": "억부 해석에서는 木이 용신인데 宇가 木 자원오행이라 이를 보완하고, 炫은 종격 가정 해석에서 쓰이는 火 글자라 두 해석 모두에서 37.07점, 36.67점으로 고르게 높습니다. 다만 기준 A의 수리는 흉으로 나옵니다."
+      },
+      {
+        "candidateId": "동현/東炫",
+        "text": "東(木)에서 炫(火)으로 상생이 이어지고, 기준 A에서도 4격이 모두 길수이며 초성 배열이 길격이라 기준 A와 B가 모두 양호한 후보입니다. 억부 해석 44점, 종격 가정 해석 34점입니다."
+      },
+      {
+        "candidateId": "영준/榮俊",
+        "text": "榮이 용신 木을 강하게 보완하지만, 웃어른 이름과 글자가 겹쳐 피휘 경고가 붙었습니다."
+      },
+      {
+        "candidateId": "서준/瑞俊",
+        "text": "水가 용신이라 瑞俊은 아주 좋은 이름입니다. 총점 95점입니다."
+      }
+    ],
+    "parents": [
+      "김철수",
+      "이영희"
+    ],
+    "surname": {
+      "bongwan": "김해",
+      "hangul": "김",
+      "hanja": "金"
+    }
+  },
+  "notes": [
+    {
+      "code": "NAEGYEOK",
+      "message": "내격: 일간의 의지처 또는 설기처가 지지에 있음",
+      "source": "이재승 2019 p.103–104"
+    },
+    {
+      "code": "JONGGYEOK_SUSPECT",
+      "interpretive": true,
+      "message": "종격 가능(신호 c): 용신 판정 보류, 전문가 확인 권장",
+      "source": "이재승 2018 「현대 사회의 종격사주에 대한 고찰」 p.833–836"
+    },
+    {
+      "code": "NARRATIVE_REJECTED",
+      "message": "서준/瑞俊 서술 폐기: 결과에 없는 숫자: 95; 水는 어느 해석에서도 용신이 아님"
+    }
+  ],
+  "saju": {
+    "correctedTime": {
+      "hour": 8,
+      "minute": 31
+    },
+    "hapchung": {
+      "banghap": [],
+      "cheonganHap": [
+        [
+          "乙",
+          "庚",
+          "金"
+        ]
+      ],
+      "chung": [],
+      "samhap": [],
+      "yukhap": []
+    },
+    "johu": {
+      "goodBranches": [],
+      "notes": [],
+      "satisfied": null,
+      "target": null,
+      "yongsin": []
+    },
+    "naegyeok": true,
+    "notes": [],
+    "pillars": [
+      "甲辰",
+      "戊辰",
+      "乙丑",
+      "庚辰"
+    ],
+    "quant": {
+      "byElement": {
+        "土": 85,
+        "木": 25,
+        "水": 0,
+        "火": 0,
+        "金": 10
+      },
+      "byGroup": {
+        "관성": 10,
+        "비겁": 25,
+        "식상": 0,
+        "인성": 0,
+        "재성": 85
+      },
+      "dayEl": "木",
+      "positions": [
+        {
+          "el": "木",
+          "pos": "ys",
+          "weight": 5
+        },
+        {
+          "el": "土",
+          "pos": "yb",
+          "weight": 9
+        },
+        {
+          "el": "土",
+          "pos": "ms",
+          "weight": 10
+        },
+        {
+          "el": "土",
+          "pos": "mb",
+          "weight": 30
+        },
+        {
+          "el": "木",
+          "pos": "ds",
+          "weight": 20
+        },
+        {
+          "el": "土",
+          "pos": "db",
+          "weight": 21
+        },
+        {
+          "el": "金",
+          "pos": "hs",
+          "weight": 10
+        },
+        {
+          "el": "土",
+          "pos": "hb",
+          "weight": 15
+        }
+      ],
+      "stage": "신약",
+      "support": 25
+    }
+  },
+  "sets": [
+    {
+      "basis": [
+        {
+          "code": "EOKBU_WEAK",
+          "interpretive": true,
+          "message": "신약(25): 재성이 강해서 약함",
+          "source": "이재승 2019 p.120–124"
+        }
+      ],
+      "id": "eokbu",
+      "label": "억부용신",
+      "roles": {
+        "土": "구신",
+        "木": "용신",
+        "水": "희신",
+        "火": "한신",
+        "金": "기신"
+      }
+    },
+    {
+      "basis": [
+        {
+          "code": "JONGGYEOK_REF",
+          "interpretive": true,
+          "message": "종격이라면: 주된 오행 + 그것을 생하는 오행 + 그것이 생하는 오행 (종세격은 식상·재성·관성)",
+          "source": "이재승 2018 「현대 사회의 종격사주에 대한 고찰」 p.833–836"
+        }
+      ],
+      "id": "jonggyeok",
+      "label": "종격 가정 참고 용신(식재관)",
+      "roles": {
+        "土": "용신",
+        "木": "한신",
+        "水": "기신",
+        "火": "용신",
+        "金": "용신"
+      }
+    }
+  ]
+}
