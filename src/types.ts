@@ -22,6 +22,7 @@ import type { BScore } from './name/score.js';
 import type { Quant } from './saju/quantify.js';
 import type { JohuResult } from './saju/johu.js';
 import type { HapChung } from './saju/hapchung.js';
+import type { Popularity } from './data/name-ranks.js';
 
 export interface NamingInput {
   birth: BirthInput; gender?: string; birthOrder?: string;
@@ -30,13 +31,14 @@ export interface NamingInput {
   avoid: AvoidName[]; candidates: CandidateInput[];
   narratives?: { candidateId: string; text: string }[];
   meaningNotes?: { candidateId: string; text: string }[];
-  options?: { eum?: EumOptions };
+  options?: { eum?: EumOptions; excludePopular?: { recentYears: number; maxRank: number } };
 }
 export interface CandidateResult {
   id: string; input: CandidateInput; check: CheckResult; pronunciation: string;
   jawon: Jawon[]; eum: Record<Element, number>; criteriaA: CriteriaA | null; scores: BScore[];
   rank?: { position: number; key: number; mean: number; followsSet: string }; narrative?: string;
   meanings: { char: string; meaning: string }[]; meaningNote?: string;
+  popularity?: Popularity;
 }
 export interface PipelineResult {
   input: NamingInput;

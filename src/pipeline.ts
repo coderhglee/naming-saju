@@ -9,6 +9,7 @@ import { jawonOf } from './name/jawon.js';
 import { eumScore, DEFAULT_EUM } from './name/eumohaeng.js';
 import { criteriaA, dolimFeasible, wonhoek } from './name/strokes.js';
 import { syllables } from './name/hangul.js';
+import { isPopular, namePopularity, statYears, type Sex } from './data/name-ranks.js';
 import { rank, scoreB } from './name/score.js';
 import { validateNarrative } from './llm/boundary.js';
 import { meaningOf } from './name/meaning.js';
@@ -17,7 +18,13 @@ export function stableStringify(v: unknown): string {
   return JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, x[k]])) : x), 2);
 }
 
+export const sexOf = (g?: string): Sex | null => (!g ? null : /^(여|여자|여아|F|female)$/i.test(g) ? 'F' : /^(남|남자|남아|M|male)$/i.test(g) ? 'M' : null);
+
 export function validateInput(input: NamingInput): void {
+  const ex = input.options?.excludePopular;
+  if (ex && (ex.maxRank < 1 || ex.maxRank > 20 || ex.recentYears < 1 || ex.recentYears > statYears().length))
+    throw new Error(`입력 오류: excludePopular.maxRank는 1~20(통계가 상위 20개만 공개), recentYears는 1~${statYears().length}이어야 함`);
+  if (ex && !sexOf(input.gender)) throw new Error('입력 오류: 흔한 이름 제외 설정을 쓰려면 성별(남/여)이 필요함');
   const sh = syllables(input.surname.hangul), sj = [...input.surname.hanja];
   if (!sh.length || sh.length !== [...input.surname.hangul].length || sh.length !== sj.length)
     throw new Error(`입력 오류: 성 한글('${input.surname.hangul}')과 성 한자('${input.surname.hanja}')의 글자 수가 같아야 함`);
@@ -45,9 +52,16 @@ export function runPipeline(input: NamingInput): PipelineResult {
     const full = input.surname.hangul + ci.hangul;
     const given = [...ci.hanja];
     const jawon = given.map(jawonOf);
-    const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
     const meanings = given.map(ch => ({ char: ch, meaning: meaningOf(ch) }));
-    return { id, input: ci, check, pronunciation: pronounce(full), jawon, meanings, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
+    const sex = sexOf(input.gender);
+    const popularity = sex ? namePopularity(ci.hangul, sex) : undefined;
+    const ex = input.options?.excludePopular;
+    if (ex && sex && !check.eliminated) {
+      const hit = isPopular(ci.hangul, sex, ex.recentYears, ex.maxRank);
+      if (hit.popular) { check.eliminated = true; check.reasons.push({ code: 'POPULAR_EXCLUDED', message: `최근 ${ex.recentYears}년 안에 상위 ${ex.maxRank}위에 든 흔한 이름이라 제외함(${hit.hit!.year}년 ${hit.hit!.rank}위)`, source: '대법원 상위 출생신고 이름 현황, 사용자 설정' }); }
+    }
+    const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
+    return { id, input: ci, check, pronunciation: pronounce(full), jawon, meanings, popularity, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
   });
   rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length }))).forEach((r, i) => {
     const c = cands.find(x => x.id === r.id)!;

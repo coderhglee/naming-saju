@@ -2,6 +2,7 @@ import type { CandidateResult, Element, PipelineResult } from '../types.js';
 import { ELEMENTS } from '../types.js';
 import { jawonOf } from '../name/jawon.js';
 import { relation } from '../saju/elements.js';
+import { sajuWithName, axisGrades, fixSuggestions } from './extras.js';
 
 /** 일반인용 해석 리포트. 모든 문장은 결과 데이터에서 템플릿으로 만들고, AI가 쓴 뜻 풀이에만 표시를 붙인다. */
 
@@ -88,6 +89,28 @@ export function cautionTags(c: CandidateResult, r: PipelineResult): string[] {
   return [...new Set(tags)];
 }
 
+function popularityHtml(c: CandidateResult): string {
+  const p = c.popularity;
+  if (!p) return '';
+  if (!p.inTop20) return `<p class="pop">최근 순위: 2008년 이후 상위 20위에 든 적 없음 <span class="src">(대법원 통계는 연도별 상위 20개만 공개)</span></p>`;
+  const yrs = p.recent.map(x => `${x.year} ${x.rank ? `${x.rank}위(${x.count!.toLocaleString('ko-KR')}건)` : '20위 밖'}`).join(', ');
+  const share = p.genderShare ? ` 남녀 비율(상위 20위 기록 기준): 여 ${Math.round(p.genderShare.F * 100)}%, 남 ${Math.round(p.genderShare.M * 100)}%.` : '';
+  return `<p class="pop">최근 순위: ${esc(yrs)}.${esc(share)} <span class="src">대법원 출생신고 통계</span></p>`;
+}
+
+function overlayHtml(c: CandidateResult, r: PipelineResult): string {
+  const { saju, withName } = sajuWithName(c, r);
+  const n = neededElements(r); const need = n.common.length ? n.common : n.some;
+  const cells = (o: Record<Element, number>, extra?: Record<Element, number>) => ELEMENTS.flatMap(e => {
+    const base = Array.from({ length: o[e] }, () => `<i class="cell e-${e}" title="${lab(e)}"></i>`);
+    const add = extra ? Array.from({ length: extra[e] - o[e] }, () => `<i class="cell add e-${e}" title="${lab(e)} (이름)"></i>`) : [];
+    return [...base, ...add];
+  }).join('');
+  const change = need.map(e => `${lab(e)} ${saju[e]}개 → ${withName[e]}개`).join(', ');
+  return `<div class="overlay"><div><span>사주 8글자</span><span class="cells">${cells(saju)}</span></div>
+<div><span>이름을 더하면</span><span class="cells">${cells(saju, withName)}</span></div><p class="small">필요한 기운: ${esc(change)}</p></div>`;
+}
+
 const shortMeaning = (m: string) => m.split(/[ /]/)[0].replace(/\([^)]*\)/g, '');
 
 /** 추천 이유 한 단락 (계산 결과에서 만든 문장) */
@@ -144,7 +167,11 @@ function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no:
     ${c.meaningNote ? `<p class="note">${esc(c.meaningNote)} <span class="ai">AI 작성</span></p>` : ''}
     <div class="fit"><span>어울림 점수</span>${meter(c.rank!.key)}<b>${c.rank!.key}</b></div>
     <div class="sound"><span>부를 때 소리</span>${bar(c.eum, 0, 'bar thin')}<b></b></div>
-    ${tags.length ? `<p class="tags"><span>살펴볼 점</span>${tags.map(x => `<em>${esc(x)}</em>`).join('')}</p>` : ''}
+    ${popularityHtml(c)}
+    ${overlayHtml(c, r)}
+    <p class="h">항목별 평가</p>
+    <table class="grades"><tbody>${axisGrades(c, r).map(g => `<tr><th>${esc(g.axis)}</th><td class="g g-${g.grade === '좋음' ? 'good' : g.grade === '보통' ? 'mid' : 'low'}">${esc(g.grade)}</td><td>${esc(g.note)}</td></tr>`).join('')}</tbody></table>
+    ${tags.length ? `<p class="tags"><span>살펴볼 점</span>${tags.map(x => `<em>${esc(x)}</em>`).join('')}</p><p class="h">고치려면</p><ul class="fix">${fixSuggestions(c, r).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${pick.others.length ? `<p class="others">같은 이름의 다른 한자: ${pick.others.map(o => `${esc(o.input.hanja)}(${o.rank!.position}위)`).join(', ')}</p>` : ''}
   </div>
 </li>`;
@@ -153,7 +180,9 @@ function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no:
 export function renderSimple(r: PipelineResult): string {
   const i = r.input, q = r.saju.quant, b = i.birth;
   const ranked = r.candidates.filter(c => c.rank);
-  const out = r.candidates.filter(c => c.check.eliminated);
+  const isPop = (c: CandidateResult) => c.check.reasons.some(x => x.code === 'POPULAR_EXCLUDED');
+  const out = r.candidates.filter(c => c.check.eliminated && !isPop(c));
+  const popOut = r.candidates.filter(c => c.check.eliminated && isPop(c));
   const n = neededElements(r);
   const sorted = [...ELEMENTS].sort((a, z) => q.byElement[z] - q.byElement[a]);
   const many = sorted.filter(e => q.byElement[e] >= 30), none = ELEMENTS.filter(e => q.byElement[e] === 0);
@@ -222,6 +251,18 @@ ol.names{list-style:none;padding:0;margin:0}
 .tags span{color:var(--mute);margin-right:4px}
 .tags em{font-style:normal;border:1px solid var(--e-火);color:var(--ink);border-radius:999px;padding:0 9px}
 .others{font-size:13px;color:var(--mute);margin:8px 0 0}
+.pop{font-size:13px;margin:10px 0 0}
+.overlay{margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.overlay>div{display:flex;align-items:center;gap:10px;margin:3px 0}
+.overlay>div>span:first-child{width:84px;flex:none}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cell{display:inline-block;width:16px;height:16px;border-radius:3px}
+.cell.add{outline:2px solid var(--ink);outline-offset:1px}
+.grades{width:100%;font-size:13px;margin:4px 0}
+.grades th{width:84px;color:var(--mute);font-weight:400;text-align:left;padding:4px 6px 4px 0;border-bottom:1px solid var(--rule)}
+.grades td{padding:4px 6px;border-bottom:1px solid var(--rule)}
+.g{width:64px;font-weight:600;white-space:nowrap}.g-good{color:var(--e-木)}.g-mid{color:var(--mute)}.g-low{color:var(--e-火)}
+.fix{margin:0;padding-left:20px;font-size:14px}
 h3{font-size:16px;margin:22px 0 6px}
 .method{font-size:14px;color:var(--mute)}
 .method h2{color:var(--ink)}
@@ -263,6 +304,8 @@ ${picks.length ? `<p class="small">넣어 본 이름 ${ranked.length}개 중에�
 ${mine.length ? `<h2>생각해 두신 이름</h2><ul>${mineHtml}</ul>` : ''}
 
 ${ranked.length > picks.length ? `<section class="all"><h2>넣어 본 이름 전체</h2><table><thead><tr><th>순위</th><th>이름</th><th class="num">점수</th><th>살펴볼 점</th></tr></thead><tbody>${ranked.map(c => `<tr><td>${c.rank!.position}</td><td>${esc(i.surname.hangul + c.input.hangul)} ${esc(i.surname.hanja + c.input.hanja)}</td><td class="num">${c.rank!.key}</td><td>${cautionTags(c, r).map(esc).join(', ') || '없음'}</td></tr>`).join('')}</tbody></table></section>` : ''}
+
+${popOut.length ? `<h2>흔한 이름이라 뺀 이름</h2><p class="small">설정에 따라 최근 유행한 이름을 뺐습니다. 법적으로 쓸 수 없는 이름은 아닙니다.</p><ul>${popOut.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.filter(x => x.code === 'POPULAR_EXCLUDED').map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
 
 ${out.length ? `<h2>쓸 수 없는 이름</h2><ul>${out.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
 
