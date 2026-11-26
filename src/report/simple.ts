@@ -64,29 +64,88 @@ export function plainCons(c: CandidateResult, r: PipelineResult): string[] {
   return out;
 }
 
+/** 살펴볼 점을 짧은 표시로 */
+export function cautionTags(c: CandidateResult, r: PipelineResult): string[] {
+  const n = neededElements(r);
+  const tags: string[] = [];
+  for (const w of c.check.warnings) {
+    const q = w.message.match(/'([^']+)'/)?.[1] ?? '';
+    if (w.code === 'PEER_SIMILAR') tags.push(`'${q}'${josa(q, '과', '와')} 비슷`);
+    else if (w.code === 'ELDER_OVERLAP') tags.push('웃어른과 글자 겹침');
+    else if (w.code === 'MEANING_NEGATIVE') tags.push('뜻 주의');
+    else if (w.code === 'COURT_NONSTANDARD') tags.push('전산 입력 확인');
+    else if (w.code === 'BAD_CHAR') tags.push('흉한 뜻');
+  }
+  if (c.jawon.some(j => j.weight < 0.4)) tags.push('기운 불분명');
+  if (c.jawon.some(j => j.el && n.avoid.includes(j.el))) tags.push('피할 기운');
+  const sur = [...r.input.surname.hanja];
+  const els = [...sur.map(h => jawonOf(h).el), ...c.jawon.map(j => j.el)];
+  for (let i = 0; i + 1 < els.length; i++) {
+    const [a, b] = [els[i], els[i + 1]];
+    if (a && b && relation(a, b) === 'ctl') tags.push(i === sur.length - 1 ? '성과 부딪침' : '글자끼리 부딪침');
+  }
+  if (c.criteriaA && !c.criteriaA.allGil) tags.push('획수(참고)');
+  return [...new Set(tags)];
+}
+
+const shortMeaning = (m: string) => m.split(/[ /]/)[0].replace(/\([^)]*\)/g, '');
+
+/** 추천 이유 한 단락 (계산 결과에서 만든 문장) */
+export function reasonParagraph(c: CandidateResult, r: PipelineResult): string {
+  const n = neededElements(r);
+  const goodEls = n.common.length ? n.common : n.some;
+  const full = r.input.surname.hangul + c.input.hangul;
+  const s: string[] = [`이름 글자의 뜻은 ${c.meanings.map(m => `${m.char} ${shortMeaning(m.meaning)}`).join(', ')}입니다.`];
+  const total = ELEMENTS.reduce((a, e) => a + c.eum[e], 0);
+  const share = total ? Math.round(goodEls.reduce((a, e) => a + c.eum[e], 0) / total * 100) : 0;
+  const parts: string[] = [];
+  if (share >= 30) parts.push(`부를 때 소리의 ${share}%가 ${labs(goodEls)} 기운`);
+  for (const e of goodEls) {
+    const chars = c.jawon.filter(j => j.el === e && j.weight >= 0.4).map(j => j.char);
+    if (chars.length) parts.push(`${chars.join(', ')} 한자${parts.length ? '도' : '가'} ${lab(e)} 기운`);
+  }
+  s.push(parts.length ? `${full}${josa(full, '은', '는')} ${parts.join('이고, ')}이라 이 아이에게 필요한 기운을 채웁니다.` : `${full}${josa(full, '은', '는')} 필요한 기운과 직접 겹치는 부분이 적습니다.`);
+  if (c.criteriaA?.good) s.push('획수 풀이(81수리)에서도 좋게 나옵니다.');
+  const cons = plainCons(c, r).filter(x => !x.startsWith('획수 풀이'));
+  if (cons.length) s.push(`다만 ${cons[0]}`);
+  return s.join(' ');
+}
+
+/** 한글 이름별로 가장 좋은 조합 하나씩, 최대 n개 */
+export function shortlist(r: PipelineResult, n = 5): { best: CandidateResult; others: CandidateResult[] }[] {
+  const groups = new Map<string, CandidateResult[]>();
+  for (const c of r.candidates.filter(x => x.rank)) {
+    const g = groups.get(c.input.hangul) ?? [];
+    g.push(c); groups.set(c.input.hangul, g);
+  }
+  return [...groups.values()].slice(0, n).map(([best, ...others]) => ({ best, others }));
+}
+
 const bar = (vals: Record<Element, number>, max: number, cls = 'bar') => {
   const sum = ELEMENTS.reduce((a, e) => a + vals[e], 0) || 1;
   return `<div class="${cls}" role="img" aria-label="${ELEMENTS.map(e => `${KO[e]} ${vals[e]}`).join(', ')}">${ELEMENTS.filter(e => vals[e] > 0).map(e => `<span class="seg e-${e}" style="width:${(vals[e] / (max || sum) * 100).toFixed(2)}%"></span>`).join('')}</div>`;
 };
 const meter = (v: number) => `<div class="meter"><span style="width:${Math.max(0, Math.min(100, v))}%"></span></div>`;
 
-function nameRow(c: CandidateResult, r: PipelineResult): string {
-  const s = r.input.surname;
-  const pros = plainPros(c, r), cons = plainCons(c, r);
+function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no: number, r: PipelineResult): string {
+  const c = pick.best, s = r.input.surname;
   const full = s.hangul + c.input.hangul;
+  const tags = cautionTags(c, r);
   return `<li class="name">
-  <div class="rank">${c.rank!.position}</div>
+  <div class="rank">${no}</div>
   <div class="who">
     <p class="hanja">${esc(s.hanja + c.input.hanja)}</p>
     <p class="hangul">${esc(full)}${c.pronunciation !== full ? ` <span class="say">[${esc(c.pronunciation)}]</span>` : ''}</p>
+    <p class="overall">전체 ${c.rank!.position}위</p>
   </div>
   <div class="what">
     <ul class="meanings">${c.meanings.map(m => `<li><span class="ch e-${esc(c.jawon.find(j => j.char === m.char)?.el ?? 'none')}">${esc(m.char)}</span> ${esc(m.meaning)}</li>`).join('')}</ul>
+    <p class="reason">${esc(reasonParagraph(c, r))}</p>
     ${c.meaningNote ? `<p class="note">${esc(c.meaningNote)} <span class="ai">AI 작성</span></p>` : ''}
     <div class="fit"><span>어울림 점수</span>${meter(c.rank!.key)}<b>${c.rank!.key}</b></div>
     <div class="sound"><span>부를 때 소리</span>${bar(c.eum, 0, 'bar thin')}<b></b></div>
-    ${pros.length ? `<p class="h">좋은 점</p><ul class="pros">${pros.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${cons.length ? `<p class="h">살펴볼 점</p><ul class="cons">${cons.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${tags.length ? `<p class="tags"><span>살펴볼 점</span>${tags.map(x => `<em>${esc(x)}</em>`).join('')}</p>` : ''}
+    ${pick.others.length ? `<p class="others">같은 이름의 다른 한자: ${pick.others.map(o => `${esc(o.input.hanja)}(${o.rank!.position}위)`).join(', ')}</p>` : ''}
   </div>
 </li>`;
 }
@@ -108,7 +167,7 @@ export function renderSimple(r: PipelineResult): string {
     if (!best) return `<li><b>${esc(h)}</b>: 검사를 통과한 한자 조합이 없습니다.</li>`;
     return `<li><b>${esc(i.surname.hangul + h)}</b>: 넣어 본 한자 조합 ${vs.length}개 중 가장 높은 것은 ${esc(i.surname.hanja + best.input.hanja)}이고, 전체 ${ranked.length}개 중 ${best.rank!.position}위입니다.${plainCons(best, r).length ? ` 살펴볼 점: ${esc(plainCons(best, r)[0])}` : ''}</li>`;
   }).join('');
-  const top = ranked.slice(0, 5);
+  const picks = shortlist(r);
   const multi = r.sets.length > 1;
 
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -157,6 +216,17 @@ ol.names{list-style:none;padding:0;margin:0}
 .meter{flex:1;height:10px;background:var(--rule);border-radius:5px;overflow:hidden}
 .meter span{display:block;height:100%;background:var(--ink)}
 .h{font-weight:600;margin:14px 0 2px}
+.overall{font-size:13px;color:var(--mute);margin:6px 0 0}
+.reason{margin:8px 0 6px}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:10px 0 0}
+.tags span{color:var(--mute);margin-right:4px}
+.tags em{font-style:normal;border:1px solid var(--e-火);color:var(--ink);border-radius:999px;padding:0 9px}
+.others{font-size:13px;color:var(--mute);margin:8px 0 0}
+h3{font-size:16px;margin:22px 0 6px}
+.method{font-size:14px;color:var(--mute)}
+.method h2{color:var(--ink)}
+.print-btn{float:right;font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer}
+.print-btn:focus-visible{outline:2px solid var(--e-水);outline-offset:2px}
 .pros,.cons{margin:0;padding-left:20px}
 .cons li::marker{color:var(--e-火)}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -168,8 +238,12 @@ summary{cursor:pointer;font-weight:600}
 summary:focus-visible,a:focus-visible{outline:2px solid var(--e-水);outline-offset:3px}
 .small{font-size:14px;color:var(--mute)}
 @media (max-width:620px){.name{grid-template-columns:36px 1fr}.what{grid-column:2}.hanja{font-size:28px}.fit>span,.sound>span{width:76px}}
-@media print{body{background:#fff}.name{break-inside:avoid}details{display:block}}
+@page{size:A4;margin:16mm 14mm}
+@media print{:root{--paper:#fff;--panel:#f5f7f9}body{background:#fff;font-size:12.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:none;padding:0}.print-btn{display:none}h2{margin:28px 0 10px}.name{break-inside:avoid;padding:16px 0}
+.all,.method{break-before:page}.hanja{font-size:28px}}
 </style></head><body><main>
+<button class="print-btn" type="button" onclick="window.print()">PDF로 저장</button>
 <h1>${esc(i.surname.hangul)}씨 아이 이름 풀이</h1>
 <p class="sub">${b.calendar === 'lunar' ? '음력' : '양력'} ${b.year}년 ${b.month}월 ${b.day}일 ${b.hour}시 ${String(b.minute).padStart(2, '0')}분 출생 기준</p>
 
@@ -184,16 +258,16 @@ ${bar(q.byElement, 120)}
 ${multi ? `<p class="small">이 사주는 풀이 방법에 따라 필요한 기운이 조금 다르게 나옵니다. 어느 풀이로 봐도 무리가 없는 이름을 위에 두었습니다.</p>` : ''}</div>
 
 <h2>추천 이름</h2>
-${top.length ? `<p class="small">이름 소리, 한자의 기운, 성과의 어울림을 합쳐 매긴 순서입니다. 점수는 100점 만점이 아니라 후보끼리 비교하는 값입니다.</p><ul class="legend small-legend">${ELEMENTS.map(e => `<li><i class="e-${e}"></i>${lab(e)}</li>`).join('')}</ul><ol class="names">${top.map(c => nameRow(c, r)).join('')}</ol>` : '<p>검사를 통과한 이름이 없습니다. 아래 탈락 이유를 보고 한자나 이름을 바꿔 다시 넣어 주세요.</p>'}
+${picks.length ? `<p class="small">넣어 본 이름 ${ranked.length}개 중에서 한글 이름마다 가장 좋은 한자 조합을 골라 ${picks.length}개를 추렸습니다. 점수는 100점 만점이 아니라 후보끼리 비교하는 값입니다.</p><ul class="legend small-legend">${ELEMENTS.map(e => `<li><i class="e-${e}"></i>${lab(e)}</li>`).join('')}</ul><ol class="names">${picks.map((p, k) => nameRow(p, k + 1, r)).join('')}</ol>` : '<p>검사를 통과한 이름이 없습니다. 아래 탈락 이유를 보고 한자나 이름을 바꿔 다시 넣어 주세요.</p>'}
 
 ${mine.length ? `<h2>생각해 두신 이름</h2><ul>${mineHtml}</ul>` : ''}
 
-${ranked.length > top.length ? `<h2>전체 순위</h2><table><thead><tr><th>순위</th><th>이름</th><th class="num">점수</th><th>살펴볼 점</th></tr></thead><tbody>${ranked.map(c => `<tr><td>${c.rank!.position}</td><td>${esc(i.surname.hangul + c.input.hangul)} ${esc(i.surname.hanja + c.input.hanja)}</td><td class="num">${c.rank!.key}</td><td>${plainCons(c, r).length}개</td></tr>`).join('')}</tbody></table>` : ''}
+${ranked.length > picks.length ? `<section class="all"><h2>넣어 본 이름 전체</h2><table><thead><tr><th>순위</th><th>이름</th><th class="num">점수</th><th>살펴볼 점</th></tr></thead><tbody>${ranked.map(c => `<tr><td>${c.rank!.position}</td><td>${esc(i.surname.hangul + c.input.hangul)} ${esc(i.surname.hanja + c.input.hanja)}</td><td class="num">${c.rank!.key}</td><td>${cautionTags(c, r).map(esc).join(', ') || '없음'}</td></tr>`).join('')}</tbody></table></section>` : ''}
 
 ${out.length ? `<h2>쓸 수 없는 이름</h2><ul>${out.map(c => `<li><b>${esc(c.input.hangul)} ${esc(c.input.hanja)}</b>: ${c.check.reasons.map(x => esc(x.message)).join(' ')}</li>`).join('')}</ul>` : ''}
 
-<h2>계산 방법과 한계</h2>
-<details><summary>어떻게 계산했나</summary>
+<section class="method"><h2>계산 방법과 한계</h2>
+<h3>어떻게 계산했나</h3>
 <ul>
 <li>사주 기운의 양은 이재승(2019)의 위치별 가중치로 쟀습니다. 태어난 달(월지)이 가장 큰 비중입니다.</li>
 <li>필요한 기운은 같은 논문의 방법을 따랐습니다. 사주가 약하면 돕는 기운, 강하면 덜어 주는 기운입니다. 계절이 너무 춥거나 더우면 그것을 먼저 맞춥니다.</li>
@@ -201,13 +275,13 @@ ${out.length ? `<h2>쓸 수 없는 이름</h2><ul>${out.map(c => `<li><b>${esc(c
 <li>한자 기운은 이재승(2024)의 한자 부수 214개 분류를 따랐습니다.</li>
 <li>쓸 수 있는 한자인지는 대법원 인명용 한자표(2024년 6월 시행)로 확인했습니다.</li>
 <li>획수 풀이(81수리)는 작명소에서 흔히 쓰지만 학계에서는 근거를 인정하지 않아 순위에 넣지 않았습니다.</li>
-</ul></details>
-<details><summary>알아 둘 점</summary>
+</ul>
+<h3>알아 둘 점</h3>
 <ul>
 <li>이 풀이는 특정 학설을 그대로 계산한 결과입니다. 이름이 삶에 영향을 준다는 과학적 근거는 없습니다.</li>
 <li>출생 시각이 바뀌면 사주 기운과 순위가 달라질 수 있습니다.</li>
 <li>한자 뜻은 대법원 인명용 한자 사전의 풀이입니다. "AI 작성"이 붙은 문장만 AI가 썼습니다.</li>
 <li>근거와 계산 과정 전체는 함께 만든 상세 리포트에 있습니다.</li>
-</ul></details>
+</ul></section>
 </main></body></html>`;
 }

@@ -1,7 +1,7 @@
 import { test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { runPipeline } from '../src/pipeline.js';
-import { renderSimple, plainPros, plainCons, neededElements } from '../src/report/simple.js';
+import { renderSimple, plainPros, plainCons, neededElements, shortlist, reasonParagraph, cautionTags } from '../src/report/simple.js';
 import type { NamingInput } from '../src/types.js';
 
 const sample = JSON.parse(readFileSync('tests/fixtures/input-sample.json', 'utf8')) as NamingInput;
@@ -43,4 +43,36 @@ test('이스케이프와 템플릿 상투 표현 없음', () => {
   const h = renderSimple(runPipeline({ ...sample, candidates: [{ hangul: '가나', hanja: '<s>' }] }));
   expect(h).not.toContain('<s>');
   expect(html).not.toContain(' · ');
+});
+
+// ── 작명소 결과지 형식 반영 ──
+const many = runPipeline({ ...sample, avoid: [{ hangul: '시은', relation: 'peer' }], candidates: [
+  { hangul: '세은', hanja: '世銀' }, { hangul: '세은', hanja: '世珢' }, { hangul: '서준', hanja: '瑞俊' }, { hangul: '하윤', hanja: '夏昀' },
+  { hangul: '수민', hanja: '洙旼' }, { hangul: '도윤', hanja: '道潤' }, { hangul: '서아', hanja: '瑞峨' }, { hangul: '주원', hanja: '柱元' },
+] });
+const manyHtml = renderSimple(many);
+test('추천은 한글 이름당 하나, 최대 5개', () => {
+  const picks = shortlist(many);
+  expect(picks.length).toBeLessThanOrEqual(5);
+  expect(new Set(picks.map(p => p.best.input.hangul)).size).toBe(picks.length);
+  const se = picks.find(p => p.best.input.hangul === '세은');
+  if (se) expect(se.others.map(o => o.input.hanja)).toContain(se.best.input.hanja === '世銀' ? '世珢' : '世銀');
+});
+test('추천 이유는 문장 단락', () => {
+  const c = many.candidates.find(x => x.rank?.position === 1)!;
+  const s = reasonParagraph(c, many);
+  expect(s.length).toBeGreaterThan(20);
+  expect(s).toMatch(/다\.$/);
+});
+test('살펴볼 점은 짧은 표시', () => {
+  const c = many.candidates.find(x => x.id === '세은/世珢')!;
+  const tags = cautionTags(c, many);
+  expect(tags).toContain("'시은'과 비슷");
+  expect(tags).toContain('뜻 주의');
+  expect(tags.every(t => t.length <= 12)).toBe(true);
+});
+test('인쇄용: 접는 칸 없음, A4 설정, PDF 버튼', () => {
+  expect(manyHtml).not.toContain('<details');
+  expect(manyHtml).toContain('@page');
+  expect(manyHtml).toContain('window.print()');
 });
