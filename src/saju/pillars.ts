@@ -36,15 +36,18 @@ export function computePillars(b: BirthInput): PillarResult {
 
   const altP = [alt.yearPillarHanja, alt.monthPillarHanja, alt.dayPillarHanja, alt.hourPillarHanja ?? ''];
   const mainP = toStrings(pillars);
-  const idx = correctedTime.hour === 23 ? [0, 1, 3] : [0, 1, 2, 3];
-  if (idx.some(i => altP[i] !== mainP[i])) {
+  // 23시대: 정자시로 일주(따라서 시간)가 바뀌므로 연·월주와 시지만 비교
+  const diff = correctedTime.hour === 23
+    ? altP[0] !== mainP[0] || altP[1] !== mainP[1] || altP[3][1] !== mainP[3][1]
+    : [0, 1, 2, 3].some(i => altP[i] !== mainP[i]);
+  if (diff) {
     notes.push({ code: 'MANSE_MISMATCH', message: `만세력 불일치: 주력 ${mainP.join(' ')} / 교차검증 ${altP.join(' ')}`, source: 'manseryeok 2.0.0 vs @fullstackfamily/manseryeok 1.3.0' });
   }
   if (correctedTime.hour === 23) {
     notes.push({ code: 'JASI_NOTE', message: '자시 출생: 정자시 적용(야자시 학설을 쓰면 일주가 달라짐)', source: '정자시, 설계 9장', interpretive: true });
   }
   // 절입 경계: 12절(입춘·경칩·…, 짝수 index) 기준 ±2시간
-  const birthUtc = Date.UTC(solar.year, solar.month - 1, solar.day, b.hour, b.minute) - 9 * 3600_000;
+  const birthUtc = seoulLocalToUtc(solar.year, solar.month, solar.day, b.hour, b.minute);
   for (const y of [solar.year - 1, solar.year, solar.year + 1]) {
     getSolarTermsOfYear(y).forEach((t: any, i: number) => {
       if (i % 2 !== 0) return;
@@ -53,4 +56,17 @@ export function computePillars(b: BirthInput): PillarResult {
     });
   }
   return { pillars, correctedTime, solar, notes };
+}
+
+/** 서울 법정 시각 → UTC (IANA tz: 1954–61 UTC+8:30, 1948–51·1955–60·1987–88 서머타임 포함) */
+export function seoulLocalToUtc(y: number, m: number, d: number, h: number, mi: number): number {
+  const local = Date.UTC(y, m - 1, d, h, mi);
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+  const offsetAt = (utc: number) => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(utc)).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - utc;
+  };
+  let utc = local - 9 * 3600_000;
+  for (let i = 0; i < 3; i++) utc = local - offsetAt(utc);
+  return utc;
 }

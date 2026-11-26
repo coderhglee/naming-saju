@@ -7,7 +7,8 @@ import { checkCandidate } from './name/checks.js';
 import { pronounce } from './name/pronounce.js';
 import { jawonOf } from './name/jawon.js';
 import { eumScore, DEFAULT_EUM } from './name/eumohaeng.js';
-import { criteriaA, dolimFeasible } from './name/strokes.js';
+import { criteriaA, dolimFeasible, wonhoek } from './name/strokes.js';
+import { syllables } from './name/hangul.js';
 import { rank, scoreB } from './name/score.js';
 import { validateNarrative } from './llm/boundary.js';
 
@@ -15,7 +16,14 @@ export function stableStringify(v: unknown): string {
   return JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, x[k]])) : x), 2);
 }
 
+export function validateInput(input: NamingInput): void {
+  const sh = syllables(input.surname.hangul), sj = [...input.surname.hanja];
+  if (!sh.length || sh.length !== [...input.surname.hangul].length || sh.length !== sj.length)
+    throw new Error(`입력 오류: 성 한글('${input.surname.hangul}')과 성 한자('${input.surname.hanja}')의 글자 수가 같아야 함`);
+}
+
 export function runPipeline(input: NamingInput): PipelineResult {
+  validateInput(input);
   const pr = computePillars(input.birth);
   const y = deriveYongsin(pr.pillars);
   const hapchung = detectHapChung(pr.pillars);
@@ -26,6 +34,8 @@ export function runPipeline(input: NamingInput): PipelineResult {
   const sur = [...input.surname.hanja];
   const eumOpt = input.options?.eum ?? DEFAULT_EUM;
 
+  const missing = sur.filter(h => wonhoek(h) === null);
+  if (missing.length) notes.push({ code: 'SURNAME_STROKES_UNKNOWN', message: `성 한자 ${missing.join('')}의 획수 정보가 없어 기준 A를 계산하지 못함`, source: 'Unihan' });
   if (input.dolim && !dolimFeasible(sur, input.dolim)) notes.push({ code: 'DOLIM_81_INFEASIBLE', message: '성과 돌림자 획수로는 4격이 모두 길수인 조합이 없음 (기준 A 참고)', source: '81수리 계산 점검 (이재승 2024 p.1130 항렬자 흉수 비판)' });
 
   const cands: CandidateResult[] = input.candidates.map(ci => {
