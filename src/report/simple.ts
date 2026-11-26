@@ -5,7 +5,7 @@ import { relation } from '../saju/elements.js';
 
 /** 일반인용 해석 리포트. 모든 문장은 결과 데이터에서 템플릿으로 만들고, AI가 쓴 뜻 풀이에만 표시를 붙인다. */
 
-const KO: Record<Element, string> = { 木: '나무', 火: '불', 土: '흙', 金: '쇠', 水: '물' };
+const KO: Record<Element, string> = { 木: '나무', 火: '불', 土: '흙', 金: '금', 水: '물' };
 const lab = (e: Element) => `${KO[e]}(${e})`;
 const labs = (es: Element[]) => es.map(lab).join(', ');
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -117,10 +117,10 @@ export function renderSimple(r: PipelineResult): string {
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f3f5f7;--ink:#1d2731;--mute:#5b6773;--rule:#d5dbe1;--panel:#ffffff;
---e-木:#2f7d68;--e-火:#c2463b;--e-土:#c8962b;--e-金:#9aa4ae;--e-水:#25344f;}
+--e-木:#2f7d68;--e-火:#c2463b;--e-土:#8b6844;--e-金:#d4a72c;--e-水:#25344f;}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#151a1f;--ink:#e6eaee;--mute:#9aa6b2;--rule:#2c353e;--panel:#1c232a;
---e-木:#4fae93;--e-火:#e2685c;--e-土:#ddb04c;--e-金:#c3ccd5;--e-水:#6f8ab8;}}
-:root[data-theme="dark"]{--paper:#151a1f;--ink:#e6eaee;--mute:#9aa6b2;--rule:#2c353e;--panel:#1c232a;--e-木:#4fae93;--e-火:#e2685c;--e-土:#ddb04c;--e-金:#c3ccd5;--e-水:#6f8ab8;}
+--e-木:#4fae93;--e-火:#e2685c;--e-土:#b48e63;--e-金:#e6c25a;--e-水:#6f8ab8;}}
+:root[data-theme="dark"]{--paper:#151a1f;--ink:#e6eaee;--mute:#9aa6b2;--rule:#2c353e;--panel:#1c232a;--e-木:#4fae93;--e-火:#e2685c;--e-土:#b48e63;--e-金:#e6c25a;--e-水:#6f8ab8;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif}
 main{max-width:720px;margin:0 auto;padding:40px 16px 80px}
