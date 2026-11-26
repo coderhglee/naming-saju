@@ -4771,8 +4771,4976 @@
   "이아솔": {
    "senses": [],
    "subtitleFreq": 0
+  },
+  "아현": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이아현": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "윤연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이윤연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "은아": {
+   "senses": [
+    {
+     "word": "은아",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘은어’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=249870"
+    },
+    {
+     "word": "은아",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "식물",
+     "origin": "隱芽",
+     "definition": "식물 줄기의 껍질 속에 숨어 있어서 보통 때에는 자라지 않고 있다가 가지나 줄기를 자르면 비로소 성장하기 시작하는 눈.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1183883"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이은아": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재서": {
+   "senses": [
+    {
+     "word": "재서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "才諝",
+     "definition": "재주와 슬기를 아울러 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=263259"
+    },
+    {
+     "word": "재서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再序",
+     "definition": "다시 쓴 서문이라는 뜻으로, 이미 출판한 책을 수정하고 증보하여 낼 때에 책머리에 쓰는 머리말. 초판의 서문 다음에 붙는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=263260"
+    },
+    {
+     "word": "재서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "載書",
+     "definition": "회맹(會盟)할 때 그 사실을 기록한 문서.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=263261"
+    },
+    {
+     "word": "-재서",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "‘-자고 해서’가 줄어든 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=396428"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이재은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "채하": {
+   "senses": [
+    {
+     "word": "채하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "彩霞",
+     "definition": "빛이 아름다운 노을.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=286444"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이채하": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "태린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이태린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나이": {
+   "senses": [
+    {
+     "word": "나이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "사람이나 동·식물 따위가 세상에 나서 살아온 햇수.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=112443"
+    },
+    {
+     "word": "나이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "목화솜으로 만든 실로 짠 천. ⇒규범 표기는 ‘무명’이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=112444"
+    },
+    {
+     "word": "나이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "梛移/那移",
+     "definition": "돈이나 물건을 잠시 둘러댐.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=416360"
+    },
+    {
+     "word": "나이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘나무’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=619299"
+    },
+    {
+     "word": "나이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘냉이’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=651576"
+    },
+    {
+     "word": "나이",
+     "pos": "의존 명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘나위’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=813134"
+    },
+    {
+     "word": "나이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "那移",
+     "definition": "수입과 지출을 정당하게 하지 않고, 조작하거나 유용하던 일. 조선 후기에, 지방관이나 아전이 환곡의 규정을 속여 착복하던 방법 가운데 하나이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=866211"
+    }
+   ],
+   "subtitleFreq": 723
+  },
+  "이나이": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "로린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이로린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "리연": {
+   "senses": [
+    {
+     "word": "리연",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": "역사",
+     "origin": "离筵",
+     "definition": "‘이연’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=144406"
+    },
+    {
+     "word": "리연",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "離緣",
+     "definition": "‘이연’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=383231"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이리연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "리율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이리율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "민은": {
+   "senses": [
+    {
+     "word": "민은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "民隱",
+     "definition": "예전에, 백성이 악정에 시달려 생활하는 데 겪던 고통.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=160268"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이민은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "윤율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이윤율": {
+   "senses": [
+    {
+     "word": "이윤-율",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "경영",
+     "origin": "利潤率",
+     "definition": "총자본에 대한 이윤의 비율.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=468814"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "윤이": {
+   "senses": [],
+   "subtitleFreq": 28
+  },
+  "이윤이": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재유": {
+   "senses": [
+    {
+     "word": "재유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "再由",
+     "definition": "벼슬아치가 말미를 두 번째 연기하여 주기를 청하던 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=359735"
+    },
+    {
+     "word": "재유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "材猷/才猷",
+     "definition": "재주와 꾀.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=598666"
+    },
+    {
+     "word": "재유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "齋儒",
+     "definition": "‘거재 유생’을 줄여 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=261537"
+    },
+    {
+     "word": "재유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "공예",
+     "origin": "再鞣",
+     "definition": "무두질한 가죽을 다시 무두질하는 일. 보통 원하는 가죽 품질을 얻기 위해 서로 다른 &lt;FL&gt;태닝제&lt;/FL&gt;를 사용한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1325773"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "주린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이주린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "지온": {
+   "senses": [
+    {
+     "word": "지온",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "地溫",
+     "definition": "땅의 겉면이나 땅속의 온도.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=279019"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이지온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "채솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이채솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "채슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이채슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "태서": {
+   "senses": [
+    {
+     "word": "태서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "泰西",
+     "definition": "‘서양’을 예스럽게 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=474715"
+    },
+    {
+     "word": "태서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "泰西",
+     "definition": "전북특별자치도 정읍시 태인면에 있는 이. 태인면의 남서부에 위치해 있으며, 대부분 평지이다. 동진강이 마을 북동쪽 경계를 따라 흐르고, 마을 전체에 농경지가 넓게 조성되어 있어 농업이 발달하였다. 1번 국도가 지나며, 국가유산으로 ‘서현사지(西峴祠址)’가 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1463948"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이태서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나솔": {
+   "senses": [
+    {
+     "word": "나솔",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "奈率",
+     "definition": "백제의 십육 관등 가운데 여섯째 등급.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=453296"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이나솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이나슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나주": {
+   "senses": [
+    {
+     "word": "나주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "螺舟",
+     "definition": "중국 진나라 시황제 때 있었다고 하는 배. 소라 껍데기 모양으로 물속으로 다닐 수 있었다고 한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=453187"
+    },
+    {
+     "word": "나주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "羅州",
+     "definition": "전남광주통합특별시 중서부에 있는 시. 동쪽으로 화순군, 서쪽으로 무안군과 함평군, 남쪽으로 영암군, 북쪽으로 광주광역시 광산구와 접한다. 전남평야의 중심지로, 쌀농사를 주로 하며 과수 농업과 원예 농업도 활발하다. 배가 유명하며, 동서로 영산강이 관통하며 흐른다. 서쪽에 나주 영상 테마파크가, 동쪽에 빛가람 호수 공원과 빛가람 전망대가 있다. 시 가운데를 동서로 1번 국도가 관통하며, 북쪽에는 호남선과 무안 광주 고속 도로가 지난다. 면적은 604.07㎢.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=110391"
+    },
+    {
+     "word": "나주",
+     "pos": "부사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "얼마의 시간이 지난 뒤에",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=619965"
+    },
+    {
+     "word": "나주",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘저녁’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=643679"
+    },
+    {
+     "word": "나주",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘정오’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=654199"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이나주": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나하": {
+   "senses": [
+    {
+     "word": "나하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "Naha[那霸]",
+     "definition": "일본 오키나와 본도(本島)에 있는 항구 도시. 교통의 중심지로, 토산품인 소주와 염직물·칠기 따위의 특산품이 난다. 오키나와현(沖繩縣)의 현청 소재지이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=453399"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이나하": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "다솔": {
+   "senses": [
+    {
+     "word": "다솔",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "多率",
+     "definition": "딸린 식구나 사람을 많이 거느림.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=121264"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이다솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "다슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이다슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "다주": {
+   "senses": [
+    {
+     "word": "다주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "茶酒",
+     "definition": "차와 술을 아울러 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=454573"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이다주": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "다하": {
+   "senses": [
+    {
+     "word": "다하",
+     "pos": "부사",
+     "type": "옛말",
+     "cat": null,
+     "origin": null,
+     "definition": "그래도. 도리어. 또한.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=897"
+    },
+    {
+     "word": "다하",
+     "pos": "부사",
+     "type": "옛말",
+     "cat": null,
+     "origin": null,
+     "definition": "다만. 그저. 또.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=37170"
+    }
+   ],
+   "subtitleFreq": 27
+  },
+  "이다하": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "로윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이로윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "로은": {
+   "senses": [
+    {
+     "word": "로은",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "勞銀",
+     "definition": "‘노은’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=144286"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이로은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "민유": {
+   "senses": [
+    {
+     "word": "민유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "民有",
+     "definition": "국민 개인의 소유.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=160080"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이민유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "서빈": {
+   "senses": [
+    {
+     "word": "서빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "Sabine, Wallace Clement",
+     "definition": "월리스 클레먼트 서빈, 미국의 물리학자(1868~1919). 건축 음향학 분야를 개척하였다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1013639"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이서빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "서온": {
+   "senses": [
+    {
+     "word": "서온",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "한의",
+     "origin": "暑溫",
+     "definition": "여름철에 더위로 인하여 생기는 급성 열병.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=191987"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이서온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "서인": {
+   "senses": [
+    {
+     "word": "서인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "西人",
+     "definition": "서양 여러 나라의 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=479343"
+    },
+    {
+     "word": "서인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "西人",
+     "definition": "조선 선조 때에, 심의겸을 중심으로 하여 동인(東人)과 대립한 당파. 또는 그에 속한 사람. 뒤에 청서·훈서, 소서·노서, 노론·소론, 시파·벽파 따위로 시기에 따라 여러 갈래로 갈라졌다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=482789"
+    },
+    {
+     "word": "서인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "庶人",
+     "definition": "아무 벼슬이나 신분적 특권을 갖지 못한 일반 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=193274"
+    },
+    {
+     "word": "서인",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘성인’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=757919"
+    },
+    {
+     "word": "서인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "西仁",
+     "definition": "경기도 안성시에 있는 동. 안성시의 중부에 위치해 있으며, 상업 시설이 밀집되어 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1543879"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이서인": {
+   "senses": [
+    {
+     "word": "이서-인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "법률",
+     "origin": "裏書人",
+     "definition": "배서를 하여 어음 따위의 증권을 양도하거나 입질(入質)한 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=250729"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "소솔": {
+   "senses": [
+    {
+     "word": "소솔",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "所率",
+     "definition": "한집에 거느리고 사는 식구.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=201628"
+    },
+    {
+     "word": "소솔",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘소설’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=764744"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이소솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "소슬": {
+   "senses": [
+    {
+     "word": "소슬",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": "蕭瑟",
+     "definition": "‘소슬하다’의 어근.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=199600"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이소슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "소주": {
+   "senses": [
+    {
+     "word": "소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小舟",
+     "definition": "작은 배.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=536721"
+    },
+    {
+     "word": "소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小註",
+     "definition": "큰 주석 아래에 더 자세히 단 주석.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=199874"
+    },
+    {
+     "word": "소주",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "少主",
+     "definition": "예전에, 젊은 임금을 이르던 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=199875"
+    },
+    {
+     "word": "소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "疏註",
+     "definition": "본문에 대한 주해. 또는 이전 사람의 주해에 대한 주해. 소(疏)는 주(註)를 해석·부연한 것이고, 주(註)는 경(經)을 해석한 것이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=463070"
+    },
+    {
+     "word": "소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "燒酒",
+     "definition": "곡주나 고구마주 따위를 끓여서 얻는 증류식 술. 무색투명하고 알코올 성분이 많다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=15071"
+    },
+    {
+     "word": "소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "燒酒",
+     "definition": "알코올에 물과 향료를 섞어서 얻는 희석식 술.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=45855"
+    },
+    {
+     "word": "소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "의학",
+     "origin": "小柱",
+     "definition": "어떤 기관을 둘러싸는 피막부터 실질 속으로 들어가 지지 역할을 하는 결합 조직.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=832520"
+    }
+   ],
+   "subtitleFreq": 11
+  },
+  "이소주": {
+   "senses": [
+    {
+     "word": "이-소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "수의",
+     "origin": "耳小柱",
+     "definition": "양서류, 파충류, 조류의 청소골을 구성하는 막대 모양 작은 뼈.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=822654"
+    },
+    {
+     "word": "이-소주",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "생명",
+     "origin": "異小柱",
+     "definition": "진균에서 포자가 배열되어 있는 포자낭의 세로축.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=845891"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "소하": {
+   "senses": [
+    {
+     "word": "소하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小蝦",
+     "definition": "대하(大蝦)의 새끼.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=200108"
+    },
+    {
+     "word": "소하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "溯河",
+     "definition": "바닷물고기가 산란을 위하여 강을 거슬러 올라감.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=200109"
+    },
+    {
+     "word": "소하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "消夏/銷夏",
+     "definition": "더위를 가시게 함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=200111"
+    },
+    {
+     "word": "소하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "韶夏",
+     "definition": "중국의 순임금의 음악과 우임금의 음악.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=200112"
+    },
+    {
+     "word": "소하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "所下",
+     "definition": "경기도 광명시에 있는 동. 광명시의 동부에 위치해 있다. 서쪽에 구름산, 남서쪽에 가학산이 솟아 있으며, 남동쪽에 성채산이 걸쳐 있다. 동쪽에 안양천이 경계를 따라 흐르며, 북쪽과 남쪽에 주거 시설과 상업 시설이 발달하였다. 중앙부에 수소 충전소가 들어서 있으며, 서해안 고속 도로·평택 파주 고속 도로·제2 경인 고속 도로·강남 순환 고속 도로 따위가 지난다. 국가유산으로 ‘오리 이원익 종택 및 관감당(梧里李元翼宗宅및觀感堂)’·‘오리 이원익 영우(梧里李元翼影宇)’가 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1428987"
+    },
+    {
+     "word": "소-하",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "蕭何",
+     "definition": "중국 전한의 정치가(?~B.C.193). 유방을 도와 한(漢)나라의 기틀을 세웠으며, 율구장(律九章)이라는 법률을 만들었다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=352994"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이소하": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "아온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이아온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "연아": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이연아": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "은린": {
+   "senses": [
+    {
+     "word": "은린",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "銀鱗",
+     "definition": "은빛이 나는 비늘.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=19740"
+    },
+    {
+     "word": "은린",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "銀鱗",
+     "definition": "‘물고기’를 아름답게 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=51662"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이은린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이재나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재연": {
+   "senses": [
+    {
+     "word": "재연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再演",
+     "definition": "연극이나 영화 따위를 다시 상연하거나 상영함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=443139"
+    },
+    {
+     "word": "재연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再演",
+     "definition": "한 번 하였던 행위나 일을 다시 되풀이함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=446658"
+    },
+    {
+     "word": "재연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再緣",
+     "definition": "결혼하였던 여자가 남편과 사별하거나 이혼하여 다른 남자와 결혼함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=260917"
+    },
+    {
+     "word": "재연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再燃",
+     "definition": "꺼졌던 불이 다시 탐.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=516844"
+    },
+    {
+     "word": "재연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再燃",
+     "definition": "한동안 잠잠하던 일이 다시 문제가 되어 시끄러워짐.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=520266"
+    },
+    {
+     "word": "재연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "불교",
+     "origin": "齋筵",
+     "definition": "재식(齋食)을 마련하여 삼보(三寶)에 공양하는 법회.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=543436"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "주서": {
+   "senses": [
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "主書",
+     "definition": "신라 때에, 여러 관아에 둔 벼슬. 대도서·상사서·채전·공장부·우사록관·사범서·신궁 따위에 두 명씩 두었고, 위계는 나마에서 사지까지이다. 경덕왕 때 주사로 고쳤다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=434566"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "朱書",
+     "definition": "붉은색으로 글씨를 씀. 또는 그 글씨.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=275033"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "책명",
+     "origin": "周書",
+     "definition": "≪서경(書經)≫ 속의 &amp;lt;태서(泰書)&amp;gt;로부터 &amp;lt;진서(秦書)&amp;gt;까지의 32편을 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=23358"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "책명",
+     "origin": "周書",
+     "definition": "중국 당나라 때에, 영호덕분이 황제의 명에 따라 지은 북주의 역사서. 중국 이십오사의 하나이다. 50권.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=53856"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "注書",
+     "definition": "고려 시대에, 내사성 또는 중서성에 속한 종칠품 벼슬. 뒤에 도첨의주서, 문하주서, 첨의주서 따위로 여러 번 고쳤다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=406448"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "注書",
+     "definition": "조선 전기에, 문하부에 속한 정칠품 벼슬. 당후관을 고친 것이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=409873"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "注書",
+     "definition": "조선 시대에, 승정원에 속한 정칠품 벼슬. 승정원의 기록, 특히 ≪승정원일기≫의 기록을 맡아보았다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=411302"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "奏書",
+     "definition": "임금에게 올리던 문서.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=275034"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지리",
+     "origin": "洲嶼",
+     "definition": "강어귀에 삼각주처럼 흙과 모래가 쌓여서 된 섬.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=397775"
+    },
+    {
+     "word": "주서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "主西",
+     "definition": "경상남도 함안군 여항면에 있는 이. 여항면의 북서부에 위치해 있으며, 대부분 산지와 구릉지이다. 서쪽에 여항산이 솟아 있으며, 동쪽에 쌍계천이 흐른다. 남쪽에 소하천이 흘러 쌍계천과 이어지며, 북동쪽에 봉성 저수지, 중앙부데 대촌 소류지가 자리하고 있다. 하천과 저수지 주변으로 주거지와 농경지가 형성되어 있으며, 1021번 지방도가 지난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1504543"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이주서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "주은": {
+   "senses": [
+    {
+     "word": "주은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "主恩",
+     "definition": "임금의 은혜.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=23300"
+    },
+    {
+     "word": "주은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "主恩",
+     "definition": "주인(主人)의 은혜.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=53902"
+    },
+    {
+     "word": "주은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "가톨릭",
+     "origin": "主恩",
+     "definition": "주님의 은혜.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=66403"
+    },
+    {
+     "word": "주은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "朱殷",
+     "definition": "검붉은 색깔.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=275048"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이주은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "지빈": {
+   "senses": [
+    {
+     "word": "지빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "至貧",
+     "definition": "매우 가난함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=279869"
+    },
+    {
+     "word": "지빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "불교",
+     "origin": "知賓",
+     "definition": "절에서 오고 가는 손님을 접대하고 안내하는 일. 또는 그 일을 맡은 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=279870"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이지빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "채리": {
+   "senses": [
+    {
+     "word": "채리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘사레’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=435828"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이채리": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "태유": {
+   "senses": [
+    {
+     "word": "태유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "太油",
+     "definition": "콩에서 짜낸 기름. 리놀산이 많이 들어 있어서 정제하여 식용한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=585201"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이태유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "태은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이태은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "하인": {
+   "senses": [
+    {
+     "word": "하인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "下人",
+     "definition": "남의 집에 매여 일을 하는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=313813"
+    },
+    {
+     "word": "하인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "何人",
+     "definition": "어떤 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=438885"
+    },
+    {
+     "word": "하인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "Hine, Lewis",
+     "definition": "루이스 하인, 미국의 사진작가(1874~1940). 시카고 대학에서 사회학을 수학했으며, 사진을 통해 문제를 시정하려는 것으로 유명하다. 뉴욕의 당시 세관 &lt;FL&gt;에리스섬&lt;/FL&gt;에 도착하는 유럽에서 온 이민, 빈민, 남북 캐롤라이나주의 아이들 노동의 실태, 면 공장에서 아이들의 노동 조건 등 일련의 사진을 발표해서 처음으로 아동 노동 복지법을 제정하는 데 기여했다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1257983"
+    }
+   ],
+   "subtitleFreq": 30
+  },
+  "이하인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나리": {
+   "senses": [
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "지체가 높거나 권세가 있는 사람을 높여 부르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=8651"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": null,
+     "definition": "당하관을 높여 부르던 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=36134"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": null,
+     "definition": "왕자를 존대하여 부르던 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=63366"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "식물",
+     "origin": null,
+     "definition": "백합과의 여러해살이풀. 높이는 1.5미터 정도이며, 잎은 어긋나고 피침 모양이다. 7~8월에 누런빛을 띤 붉은색 바탕에 검은 자주색의 반점이 있는 꽃이 아래를 향해 피고 열매는 긴 달걀 모양의 삭과(蒴果)를 맺는다. 비늘줄기는 약용 또는 식용하고 관상용으로 재배한다. 중국이 원산지로 산야에서 자라는데 한국의 중부 이남, 중국, 일본 등지에 분포한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=8652"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "식물",
+     "origin": null,
+     "definition": "백합과 백합속의 여러해살이풀을 통틀어 이르는 말. 높이는 30~100cm이며, 잎은 촘촘히 어긋나고 피침 모양이다. 꽃은 크고 꽃부리는 6개로 갈라지는데 향기가 좋아 관상용으로 많이 이용한다. 알뿌리로 번식하고 비늘줄기는 식용하며 뿌리는 약용한다. 70~100여 종이 온대에 분포한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=36135"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘내’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=563559"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘나루’의 방언&lt;DR /&gt; 제주 지역에서는 ‘리’로도 적는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=111243"
+    },
+    {
+     "word": "나리",
+     "pos": "부사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘내리’의 방언&lt;DR /&gt; 제주 지역에서는 ‘리’로도 적는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=490153"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "해가 뜨거나 질 무렵에, 하늘이 햇빛에 물들어 벌겋게 보이는 현상. ⇒규범 표기는 ‘놀’이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=416221"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "농업",
+     "origin": "虆梩",
+     "definition": "흙을 나르는 데 쓰는 들것 모양의 농기구.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=111244"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "미역을 말릴 수 있도록 마련해 놓은 자리",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=792090"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "羅里",
+     "definition": "경상북도 울릉군 북면에 있는 이. 북면의 중부에 위치해 있으며, 송곳산·간두산·성인봉 등으로 둘러싸여 있다. 나리 분지가 형성되어 있으며, 섬백리향, 섬말나리 등 다양한 식물이 서식한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1389425"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "羅里",
+     "definition": "전남광주통합특별시 진도군 군내면에 있는 이. 군내면의 북부에 위치해 있으며, 대부분 구릉지와 평지이다. 동쪽에 건배산이 걸쳐 있으며, 북쪽과 서쪽에 바다가 접해 있다. 남서쪽에 군내호가 걸쳐 있으며, 남쪽에 농경지가 넓게 펼쳐져 있다. 803번 지방도가 지난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1504868"
+    },
+    {
+     "word": "나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지구",
+     "origin": null,
+     "definition": "태풍의 이름. 2001년 제16호, 2007년 제11호, 2013년 제25호, 2019년 제6호 태풍을 이른다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1519274"
+    }
+   ],
+   "subtitleFreq": 190
+  },
+  "이나리": {
+   "senses": [
+    {
+     "word": "이나리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "문학",
+     "origin": "Inari[稻荷]",
+     "definition": "일본 신화에 나오는 벼의 신. 노인의 모습으로 여우 두 마리와 함께 다니며, 일본 대부분의 마을에 신사가 있다. ⇒규범 표기는 미확정이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1314303"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "나인": {
+   "senses": [
+    {
+     "word": "나인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": null,
+     "definition": "고려·조선 시대에, 궁궐 안에서 왕과 왕비를 가까이 모시는 내명부를 통틀어 이르던 말. 엄한 규칙이 있어 환관(宦官) 이외의 남자와 절대로 접촉하지 못하며, 평생을 수절하여야만 하였다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=343259"
+    },
+    {
+     "word": "나인",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": null,
+     "definition": "‘아낙네’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=113034"
+    },
+    {
+     "word": "나인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "拿引",
+     "definition": "죄인을 잡아 끌고 옴.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=416422"
+    },
+    {
+     "word": "나인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "체육",
+     "origin": "nine",
+     "definition": "야구에서, 한 팀을 이루는 아홉 명의 선수.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=526999"
+    },
+    {
+     "word": "나인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": "裸人",
+     "definition": "김원준 작사·작곡의 대중가요. 2001년에 발표된 김원준의 앨범에 수록되어 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1595385"
+    }
+   ],
+   "subtitleFreq": 15
+  },
+  "이나인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "다리": {
+   "senses": [
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "사람이나 동물의 몸통 아래 붙어 있는 신체의 부분. 서고 걷고 뛰는 일 따위를 맡아 한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=514596"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "물체의 아래쪽에 붙어서 그 물체를 받치거나 직접 땅에 닿지 아니하게 하거나 높이 있도록 버티어 놓은 부분.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=518658"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "오징어나 문어 따위의 동물의 머리에 여러 개 달려 있어, 헤엄을 치거나 먹이를 잡거나 촉각을 가지는 기관.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=521632"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "안경의 테에 붙어서 귀에 걸게 된 부분.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=522198"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "물을 건너거나 또는 한편의 높은 곳에서 다른 편의 높은 곳으로 건너다닐 수 있도록 만든 시설물.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=836"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "둘 사이의 관계를 이어 주는 사람이나 사물을 비유적으로 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=37615"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "중간에 거쳐야 할 단계나 과정.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=64298"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "지위의 등급.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=69549"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "예전에, 여자들의 머리숱이 많아 보이라고 덧넣었던 딴머리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=122686"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘남’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=630487"
+    },
+    {
+     "word": "다리",
+     "pos": "부사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘달리’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=634926"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "수학",
+     "origin": null,
+     "definition": "위상 수학에서, 매듭 그림의 교차점에서 위로 통과하는 호를 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1152638"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "미술",
+     "origin": null,
+     "definition": "1905년 드레스덴에서 키르히너 등이 결성한, 독일 표현주의를 대표하는 예술 단체. 흑인 조각과 목판화의 기법에서 배운 단순하고 힘찬 선과 형(型), 격렬한 빛깔로 근대인의 사회적·정신적 불안과 고뇌를 표현함으로써 근대 독일 표현주의의 시초가 되었다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1193210"
+    },
+    {
+     "word": "다리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "책명",
+     "origin": null,
+     "definition": "영국의 작가 &lt;FL&gt;뱅크스&lt;/FL&gt;(Banks, I.)가 지은 소설책. 우리나라에는 2009년에 간행되었다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1433981"
+    }
+   ],
+   "subtitleFreq": 1308
+  },
+  "이다리": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "로서": {
+   "senses": [
+    {
+     "word": "로서",
+     "pos": "조사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "지위나 신분 또는 자격을 나타내는 격 조사.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=440825"
+    },
+    {
+     "word": "로서",
+     "pos": "조사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "(예스러운 표현으로) 어떤 동작이 일어나거나 시작되는 곳을 나타내는 격 조사.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=445195"
+    }
+   ],
+   "subtitleFreq": 13
+  },
+  "이로서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "로유": {
+   "senses": [
+    {
+     "word": "로유",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "老幼",
+     "definition": "‘노유’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=144284"
+    },
+    {
+     "word": "로유",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "老儒",
+     "definition": "‘노유’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=144285"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이로유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "리솔": {
+   "senses": [
+    {
+     "word": "리솔",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "화학",
+     "origin": "lysol",
+     "definition": "수산화 칼륨, 정제수, 식물 기름, 크레솔을 섞어 만든 용액. 투명한 누런 갈색이며, 살균 방부제로서 피부나 기구를 소독하는 데에 쓰인다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=589299"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이리솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "리슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이리슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "소리": {
+   "senses": [
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "물체의 진동에 의하여 생긴 음파가 귀청을 울리어 귀에 들리는 것.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=14340"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "음성 기호로 생각이나 느낌을 표현하고 전달하는 행위. 또는 그런 결과물.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=46123"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "사람의 목소리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=66014"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "여론이나 소문.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=70018"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": null,
+     "definition": "판소리나 잡가 따위를 통틀어 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=71778"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘소라’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=200028"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘팽이’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=200029"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "小吏",
+     "definition": "조선 시대에, 중앙과 지방의 관아에 속한 구실아치.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=200030"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小利",
+     "definition": "작은 이익.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=463063"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "疏履",
+     "definition": "내간(內艱)에 상제가 신는 엄짚신.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=352982"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "疏籬",
+     "definition": "엉성한 울타리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=426142"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "문학",
+     "origin": null,
+     "definition": "오스트리아의 소설가이자 극작가인 바르가 지은 희곡. 내적인 자유를 위하여 자신을 개혁하는 인간의 모습을 다루고 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1220937"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": null,
+     "definition": "박경진 작사, 김도훈 작곡의 대중가요. 2005년에 발표된 빅 마마의 앨범에 수록되어 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1569400"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": null,
+     "definition": "박진호·남혜승 작사·작곡의 대중가요. 2018년에 발표된 이수현의 노래이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1592588"
+    },
+    {
+     "word": "소리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": null,
+     "definition": "한정선 작사·작곡의 대중가요. 1990년에 발표된 솔개 트리오의 앨범에 수록되어 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1593002"
+    }
+   ],
+   "subtitleFreq": 3027
+  },
+  "이소리": {
+   "senses": [
+    {
+     "word": "이소리",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": "언어",
+     "origin": null,
+     "definition": "‘잇소리’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=252120"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "소인": {
+   "senses": [
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小人",
+     "definition": "나이가 어린 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=2398"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小人",
+     "definition": "키나 몸집 따위가 작은 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=31624"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小人",
+     "definition": "도량이 좁고 간사한 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=62513"
+    },
+    {
+     "word": "소인",
+     "pos": "대명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小人",
+     "definition": "신분이 낮은 사람이 자기보다 신분이 높은 사람을 상대하여 자기를 낮추어 이르던 일인칭 대명사.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=389553"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小仁",
+     "definition": "하찮은 인정을 비유적으로 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=201194"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "小引",
+     "definition": "책의 내용을 간단히 소개하는 짧은 머리말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=201410"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "所因",
+     "definition": "말미암은 바.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=536894"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "消印",
+     "definition": "지우는 표시로 인장을 찍음. 또는 그 인장.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=14186"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "消印",
+     "definition": "우체국에서 접수된 우편물의 우표 따위에 도장을 찍음. 또는 그 도장. 접수 날짜, 국명(局名) 따위가 새겨져 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=45048"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "素人",
+     "definition": "어떤 일에 비전문적·비직업적인 사람 또는 익숙하지 아니한 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=500106"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "素因",
+     "definition": "근본이 되는 까닭.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=14187"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "素因",
+     "definition": "병에 걸리기 쉬운 내적 요인을 가지고 있는 신체상의 상태.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=45049"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "법률",
+     "origin": "訴人",
+     "definition": "고소를 한 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=201411"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "법률",
+     "origin": "訴因",
+     "definition": "형사 소송에서, 하나의 공소장으로 여러 개의 범죄를 기소할 때 각각의 범죄 사실을 기재하는 각 항목. 영미법의 개념이므로 우리나라에서는 문제가 되지 않는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=426309"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "燒印",
+     "definition": "불에 달구어 찍는, 쇠붙이로 된 도장. 목재나 가축의 몸에 찍어서 구별한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=201412"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "騷人",
+     "definition": "시인과 문사(文士)를 통틀어 이르는 말. 중국 초나라의 굴원이 지은 &amp;lt;이소부(離騷賦)&amp;gt;에서 나온 말이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=573594"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "물리",
+     "origin": "掃引",
+     "definition": "일정한 시간 동안 정해진 방식에 따라 파장의 주파수를 자동 혹은 수동으로 바꿔 주는 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=968545"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "전기·전자",
+     "origin": "掃引",
+     "definition": "시간축이 발생하는 전압 또는 전류에 의해서 휘점을 규칙적으로 이동하는 것.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=980395"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "생명",
+     "origin": "小仁",
+     "definition": "핵소체에 있는 가상의 핵.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1115815"
+    },
+    {
+     "word": "소인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "식물",
+     "origin": "素因",
+     "definition": "식물 개체가 처음부터 가지고 있는, 병에 걸리기 쉬운 성질.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1257447"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이소인": {
+   "senses": [
+    {
+     "word": "이소-인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "泥塑人",
+     "definition": "중국 고대에 부장품으로 쓰던, 진흙으로 빚어 만든 인형. 무인(武人), 무인(舞人), 여성 따위의 인상(人像)이나 토용(土俑)이 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=252129"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "아빈": {
+   "senses": [
+    {
+     "word": "아빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "訝賓",
+     "definition": "임금의 명령으로 손님을 맞이하여 접대하던 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=428267"
+    },
+    {
+     "word": "아빈",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "雅鬢",
+     "definition": "까마귀의 털처럼 새까만 귀밑머리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=516345"
+    },
+    {
+     "word": "아빈",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "雅鬢",
+     "definition": "부인의 까만 머리를 비유적으로 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=519830"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이아빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "연린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이연린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "연은": {
+   "senses": [
+    {
+     "word": "연은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "경제",
+     "origin": "聯銀",
+     "definition": "‘연방 준비은행’을 줄여 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1445305"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이연은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재안": {
+   "senses": [
+    {
+     "word": "재안",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再安",
+     "definition": "‘재안하다’의 어근.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=260684"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재안": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이재율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "채빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이채빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "채온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이채온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "채인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이채인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "태나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이태나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "태연": {
+   "senses": [
+    {
+     "word": "태연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "한의",
+     "origin": "太淵",
+     "definition": "폐경(肺經)에 속하는 혈(穴). 손목 관절 손바닥 쪽의 가로로 간 금에서 노동맥이 만져지는 곳이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=548329"
+    },
+    {
+     "word": "태연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "泰然",
+     "definition": "마땅히 머뭇거리거나 두려워할 상황에서 태도나 기색이 아무렇지도 않은 듯이 예사로움.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=305260"
+    },
+    {
+     "word": "태연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "太延",
+     "definition": "중국 남북조 시대 북위(北魏) 태무제 때의 네 번째 연호(435~440).",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1050370"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이태연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "하빈": {
+   "senses": [
+    {
+     "word": "하빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "河濱",
+     "definition": "대구광역시 달성군에 있는 면. 남서쪽으로 흐르는 하빈천(河濱川)을 중심으로 남동부, 북서부는 구릉과 산지로 이루어져 있다. 벼를 비롯하여 배추, 고추, 참외 등의 농산물이 생산되며, 축산 농가가 많다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1427372"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이하빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가나": {
+   "senses": [
+    {
+     "word": "가나",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "기독교",
+     "origin": "←Cana",
+     "definition": "갈릴리의 나사렛 가까이에 있는 마을. 예수가 제자들과 함께 혼인 잔치에 초대되어 물을 포도주로 만드는 이적(異跡)을 행한 곳으로 유명하다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=375411"
+    },
+    {
+     "word": "가나",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "Ghana",
+     "definition": "아프리카 서부 기니만에 면한 공화국. 1957년에 영국에서 독립하였으며, 1960년에 공화국이 성립되었다. 금·다이아몬드 따위의 광산 자원이 풍부하고, 주산업은 농업으로 카카오를 주로 생산한다. 주민은 수단계 흑인이고, 주요 언어는 영어이다. 수도는 아크라, 면적은 23만 8537㎢.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=72896"
+    },
+    {
+     "word": "가나",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "언어",
+     "origin": "kana[假名]",
+     "definition": "일본어를 적는 데 쓰이는 음절 문자. 9세기경에 형성되기 시작하였다. 모두 50자로서, 한자를 빌려 그 일부를 생략하여 만든 가타카나와 한자의 초서체(草書體)를 따서 만든 히라가나가 있다. 왼쪽에서부터 세로쓰기한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=72897"
+    }
+   ],
+   "subtitleFreq": 99
+  },
+  "이가나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가린": {
+   "senses": [
+    {
+     "word": "가린",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": "慳▽吝",
+     "definition": "‘가린하다’의 어근.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73828"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가서": {
+   "senses": [
+    {
+     "word": "가서",
+     "pos": "감탄사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "글을 읽거나 말을 할 때, 또는 말을 하다가 막힐 때 중간에 덧붙여 내는 군소리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=559455"
+    },
+    {
+     "word": "가서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "加敍",
+     "definition": "계급이 오름. 또는 계급을 올림.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=522700"
+    },
+    {
+     "word": "가서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "加署",
+     "definition": "서류 따위에 서명을 함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74638"
+    },
+    {
+     "word": "가서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "佳壻",
+     "definition": "참하고 훌륭한 사위.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=449280"
+    },
+    {
+     "word": "가서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家書",
+     "definition": "자기 집에서 온 편지. 또는 자기 집으로 보내는 편지.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=2611"
+    },
+    {
+     "word": "가서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家書",
+     "definition": "자기 집에 전하거나 간직하는 책.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=32611"
+    },
+    {
+     "word": "가서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": "嘉瑞",
+     "definition": "발상(發祥)의 아홉째 장(章). 한문 가사 4언 1구로 되어 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74640"
+    },
+    {
+     "word": "가서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "歌序",
+     "definition": "시가(詩歌)의 서문(序文).",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74641"
+    }
+   ],
+   "subtitleFreq": 3937
+  },
+  "이가서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가연": {
+   "senses": [
+    {
+     "word": "가연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "可燃",
+     "definition": "불에 잘 탈 수 있음.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75016"
+    },
+    {
+     "word": "가연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "佳宴",
+     "definition": "경사스럽고 분위기 좋은 잔치.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=522740"
+    },
+    {
+     "word": "가연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "佳緣",
+     "definition": "아름다운 인연.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=2705"
+    },
+    {
+     "word": "가연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "佳緣",
+     "definition": "부부 관계나 연인 관계를 맺게 된 연분.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=32713"
+    },
+    {
+     "word": "가연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家宴",
+     "definition": "집안사람들이 모여서 벌이는 잔치.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75017"
+    },
+    {
+     "word": "가연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "복식",
+     "origin": "加撚",
+     "definition": "방적 공정에서, 가늘게 만들어진 섬유 다발에 꼬임을 주는 일. 섬유 다발을 꼬아 실로 만든다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=922217"
+    },
+    {
+     "word": "가연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "佳淵",
+     "definition": "경상남도 함안군 칠북면에 있는 이. 칠북면의 남부에 위치해 있으며, 대부분 산지와 구릉지이다. 동쪽에 무릉산이 솟아 있으며, 중앙부에 가연천, 서쪽에 영동천이 흐른다. 가연 저수지가 자리하고 있으며, 하천과 저수지 주변으로 주거지와 농경지가 형성되어 있다. 일반 산업 단지가 들어서 있으며, 5번 국도가 지난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1504544"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가유": {
+   "senses": [
+    {
+     "word": "가유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "加由",
+     "definition": "원래의 휴가 외에 휴가를 더 주던 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75620"
+    },
+    {
+     "word": "가유",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "家諭",
+     "definition": "‘가유호세’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=339039"
+    },
+    {
+     "word": "가유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "불교",
+     "origin": "假有",
+     "definition": "참으로 존재하는 것이 아니고, 인연의 화합(和合)에 의하여 현실로 나타나 있는 세계.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75621"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이가윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나빈": {
+   "senses": [
+    {
+     "word": "나-빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "羅彬",
+     "definition": "‘나도향’의 필명.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=527020"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이나빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나온": {
+   "senses": [],
+   "subtitleFreq": 553
+  },
+  "이나온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "다빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이다빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "로나": {
+   "senses": [],
+   "subtitleFreq": 10
+  },
+  "이로나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "로연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이로연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "리빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이리빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "리온": {
+   "senses": [
+    {
+     "word": "리온",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘이혼’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=689102"
+    },
+    {
+     "word": "리온",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "Lion, Alfred",
+     "definition": "알프레트 리온, 독일의 사업가(1908~1987). 1939년 블루 노트 레코드사(Blue Note Records)를 설립하여 1940년대부터 60년대까지 30여 년 동안 수많은 재즈 음반들을 제작하였다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1252929"
+    },
+    {
+     "word": "-리온",
+     "pos": "어미",
+     "type": "옛말",
+     "cat": "인명",
+     "origin": null,
+     "definition": "-ㄹ 것인데.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=140898"
+    }
+   ],
+   "subtitleFreq": 12
+  },
+  "이리온": {
+   "senses": [],
+   "subtitleFreq": 20
+  },
+  "서민": {
+   "senses": [
+    {
+     "word": "서민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "庶民",
+     "definition": "아무 벼슬이나 신분적 특권을 갖지 못한 일반 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=332260"
+    },
+    {
+     "word": "서민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "庶民",
+     "definition": "경제적으로 중류 이하의 넉넉지 못한 생활을 하는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=335649"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이서민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설서": {
+   "senses": [
+    {
+     "word": "설서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "說書",
+     "definition": "조선 시대에, 세자시강원에서 경사(經史)와 도의(道義)를 가르치는 일을 맡아보던 정칠품 벼슬.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=198904"
+    },
+    {
+     "word": "설서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "농업",
+     "origin": "屑薯",
+     "definition": "감자의 품질을 구분할 때, 무게가 30그램 이하인 감자를 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=864646"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이설서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설유": {
+   "senses": [
+    {
+     "word": "설유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "說諭",
+     "definition": "말로 타이름.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=196324"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이설유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세나": {
+   "senses": [
+    {
+     "word": "세나",
+     "pos": "수사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘셋’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197291"
+    },
+    {
+     "word": "-세나",
+     "pos": "어미",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "‘-세’를 좀 더 친근하게 나타내는 종결 어미.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197292"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세린": {
+   "senses": [
+    {
+     "word": "세린",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "細鱗",
+     "definition": "물고기의 잔비늘.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=13721"
+    },
+    {
+     "word": "세린",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "細鱗",
+     "definition": "작은 물고기.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=45512"
+    },
+    {
+     "word": "세린",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "생명",
+     "origin": "serine",
+     "definition": "단백질을 구성하는 아미노산의 하나. 비단의 주성분인 피브로인(fibroin) 단백질에 가장 많이 들어 있고, 생체 내에서 글리신(glycine)의 산화에 의하여 만들어지며 분해되어 글리신이 되기도 한다. 시스틴(cystine)의 생합성에도 관여한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=195997"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세린": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세서": {
+   "senses": [
+    {
+     "word": "세서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "細書",
+     "definition": "글씨를 잘게 씀. 또는 그 글씨.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=388957"
+    },
+    {
+     "word": "세서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "歲序",
+     "definition": "세월이 바뀌어 가는 차례.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=195799"
+    }
+   ],
+   "subtitleFreq": 14
+  },
+  "이세서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세연": {
+   "senses": [
+    {
+     "word": "세연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "世緣",
+     "definition": "세상의 온갖 인연. 또는 세상과의 인연.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=389101"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세유": {
+   "senses": [
+    {
+     "word": "세유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "世宥",
+     "definition": "공신(功臣)의 자손에게 대대로 죄를 특별히 용서하던 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=573199"
+    },
+    {
+     "word": "세유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "世儒",
+     "definition": "세상에서 떠받드는 속된 유학자나 학자.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=13677"
+    },
+    {
+     "word": "세유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "世儒",
+     "definition": "대대로 가학(家學)을 전하는 유생(儒生).",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=45506"
+    },
+    {
+     "word": "세유",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "世儒",
+     "definition": "세상에 이름을 떨친 유학자.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=65870"
+    },
+    {
+     "word": "세유",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "洗油",
+     "definition": "기계나 기구 따위를 씻어 내는 기름.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=536434"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이세윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세율": {
+   "senses": [
+    {
+     "word": "세율",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "법률",
+     "origin": "稅律",
+     "definition": "세금의 부과 및 징수에 관한 법. 납세 의무자, 과세 물건에 관한 과세 표준, 세율이나 과세의 방법, 납세 의무 위반자에 대한 처벌 따위를 규정한 법령을 통틀어 이른다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=499712"
+    },
+    {
+     "word": "세율",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "법률",
+     "origin": "稅率",
+     "definition": "과세 표준에 의하여 세금을 계산하여 매기는 법정률(法定率). 정하는 방법에 따라 비례 세율과 누진 세율로 나눌 수 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=389145"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세은": {
+   "senses": [
+    {
+     "word": "세은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "稅銀",
+     "definition": "은을 파는 가게에서 세금으로 바치던 은.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=389146"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세이": {
+   "senses": [
+    {
+     "word": "세이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘형’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197758"
+    },
+    {
+     "word": "세이",
+     "pos": "수사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘셋’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=425898"
+    },
+    {
+     "word": "세이",
+     "pos": "부사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘많이’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=970339"
+    },
+    {
+     "word": "세이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘언니’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1125578"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세이": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "소빈": {
+   "senses": [
+    {
+     "word": "소빈",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": "素貧",
+     "definition": "‘소빈하다’의 어근.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=199143"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이소빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "아민": {
+   "senses": [
+    {
+     "word": "아민",
+     "pos": "감탄사",
+     "type": "일반어",
+     "cat": "기독교",
+     "origin": "amin",
+     "definition": "이슬람교에서, 예배할 때 코란을 낭송하고 일제히 하는 말. 기독교의 ‘아멘’에 해당한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=217302"
+    },
+    {
+     "word": "아민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "생명",
+     "origin": "amine",
+     "definition": "암모니아의 수소 원자를 알킬기 따위의 탄화수소기로 치환한 유기 화합물을 통틀어 이르는 말. 치환된 수소 원자의 수에 따라 1차 아민, 2차 아민, 3차 아민 따위로 나뉘며, 치환기의 종류에 따라 지방족, 방향족 따위로 나뉜다. 단백질의 분해에 의하여 생기는 경우도 있으며, 일반적으로 염기성을 나타내며, 산과 작용해서 염을 만든다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=217303"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이아민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "연나": {
+   "senses": [
+    {
+     "word": "연나",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "椽那",
+     "definition": "고구려 오부(五部)의 하나. ≪삼국지≫ &amp;lt;고구려전&amp;gt;에서 전하는 절노부(絕奴部)를 ≪삼국사기≫에서 달리 이른 것이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=392412"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이연나": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "연유": {
+   "senses": [
+    {
+     "word": "연유",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": "年幼",
+     "definition": "‘연유하다’의 어근.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=539756"
+    },
+    {
+     "word": "연유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "宴遊",
+     "definition": "잔치를 베풀어 즐겁게 놂.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=227227"
+    },
+    {
+     "word": "연유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "공예",
+     "origin": "軟釉",
+     "definition": "약한 불로 굽는 잿물.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=356005"
+    },
+    {
+     "word": "연유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "煉乳",
+     "definition": "우유를 진공 상태에서 2분의 1에서 3분의 1로 농축한 것. 달일 때에 설탕을 넣은 것은 가당연유라고 하고, 넣지 않은 것은 무당연유라고 하며, 탈지유를 원료로 하는 탈지 가당연유도 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=539757"
+    },
+    {
+     "word": "연유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "공예",
+     "origin": "鉛釉",
+     "definition": "납이 들어 있는 잿물.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=429195"
+    },
+    {
+     "word": "연유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "緣由",
+     "definition": "일의 까닭.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=227229"
+    },
+    {
+     "word": "연유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "燃油",
+     "definition": "연료로 쓰는 기름.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=227231"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이연유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재리": {
+   "senses": [
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "얼음이나 눈 위에서 미끄러지지 아니하도록 신 바닥에 박는 뾰족한 징.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=506935"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "나이 어린 딴꾼.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=406199"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "매우 인색한 사람을 낮잡아 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=409637"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "좀스럽고 얄망궂은 손장난. ⇒규범 표기는 ‘손짭손’이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=411374"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "材吏",
+     "definition": "능력 있는 관리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=433230"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "財利",
+     "definition": "재물과 이익을 아울러 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=263049"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "梓里",
+     "definition": "예전에, 뽕나무와 가래나무를 심었던 데서 고향을 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=263050"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘자리’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=623196"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘매미’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=628590"
+    },
+    {
+     "word": "재리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘자리’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1050918"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재리": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이재빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이재솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이재슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재온": {
+   "senses": [
+    {
+     "word": "재온",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "才媼",
+     "definition": "재주가 있는 여자.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=261127"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재인": {
+   "senses": [
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "才人",
+     "definition": "재주가 있는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=20337"
+    },
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "才人",
+     "definition": "고려·조선 시대에, 무자리 가운데에서 갈라져 나와 광대 일을 하던 사람. 재주를 넘거나 짓궂은 동작으로 사람을 웃기며 악기로 풍악을 울리던 광대로, 법제상 양인(良人)이었으나 사회 통념상 천인으로 취급되었다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=52203"
+    },
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "再認",
+     "definition": "본디의 인식을 고쳐 새롭게 인식함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=480005"
+    },
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "심리",
+     "origin": "再認",
+     "definition": "과거에 경험한 것을 현재의 경험 속에서 다시 의식에 떠올리는 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=483541"
+    },
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "철학",
+     "origin": "再認",
+     "definition": "시간적으로 앞뒤에 있는 둘 이상의 표상이 동일한 개념, 곧 동일한 대상에 관한 표상으로 종합되는 일. 칸트의 용어이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=485132"
+    },
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "宰人",
+     "definition": "소나 개, 돼지 따위를 잡는 일을 직업으로 하는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=506743"
+    },
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "裁人",
+     "definition": "분쟁에 끼어들어 쌍방을 화해시키는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=396235"
+    },
+    {
+     "word": "재인",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘장인’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=638792"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "하민": {
+   "senses": [
+    {
+     "word": "하민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "下民",
+     "definition": "아무 벼슬이나 신분적 특권을 갖지 못한 일반 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=549448"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이하민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해아": {
+   "senses": [
+    {
+     "word": "해아",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "孩兒",
+     "definition": "나이가 적은 아이.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=549624"
+    },
+    {
+     "word": "해아",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "海牙",
+     "definition": "‘헤이그’의 음역어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=365840"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해아": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이해윤": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가리": {
+   "senses": [
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "물고기를 잡는 기구의 하나. 대오리를 엮어서 밑이 없이 통발과 비슷하게 만든 것으로, 그리 크지 않은 강이나 냇물에서 쓴다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73656"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "단으로 묶은 곡식이나 장작 따위를 차곡차곡 쌓은 더미.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=2447"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "곡식이나 장작 따위의 더미를 세는 단위. 한 가리는 스무 단이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=32379"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "일의 갈피와 조리(條理).",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=449171"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "삼을 벗길 때에 널어 말리려고 몇 꼭지씩 한데 묶은 것.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=2413"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "삼을 널어 말리려고 몇 꼭지씩 한데 묶은 것을 세는 단위.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=32323"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "‘아가리’의 준말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73657"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "동물",
+     "origin": null,
+     "definition": "저어샛과의 새. 편 날개의 길이는 35~40cm로 저어새와 비슷하나 조금 크다. 몸은 흰색으로 여름에만 목과 뒷머리에 누런 갈색을 띠고 끝이 둥글넓적한 부리는 검은색과 노란색이 섞여 있다. 우리나라에 간혹 날아오는 미조(迷鳥)로 중앙아시아, 인도, 중국 등지에 분포한다. 천연기념물 정식 명칭은 ‘올빼미’이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73658"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "동물",
+     "origin": null,
+     "definition": "몸의 길이가 두 뼘 미만인 민어를 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=559352"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가랑이’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73659"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘어리’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73660"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘기회’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=338811"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": null,
+     "definition": "소나 돼지, 닭 따위의 가슴통을 이루는 좌우 열두 개의 굽은 뼈와 살을 식용으로 이르는 말. ⇒규범 표기는 ‘갈비’이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=559353"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "화학",
+     "origin": "加里",
+     "definition": "‘칼리’의 음역어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73661"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "苛吏",
+     "definition": "무자비하고 가혹한 관리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73662"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "假吏",
+     "definition": "다른 고을에서 온 아전을 이르던 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=522604"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "街里",
+     "definition": "사람이나 차가 많이 다니는 길. ⇒규범 표기는 ‘거리’이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=73663"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "Gary, Romain",
+     "definition": "로맹 가리, 프랑스의 소설가(1914~1980). 투철한 시대정신과 재치 있는 풍속 묘사로 현대 문명의 퇴폐성을 신랄하게 고발한 그의 작품에는 비극과 유머, 냉소주의와 믿음이 섞여 있다. 작품에 &amp;lt;하늘의 뿌리&amp;gt;, &amp;lt;새벽의 약속#GT#따위가 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=338812"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "옛말",
+     "cat": "인명",
+     "origin": null,
+     "definition": "‘갈이’의 옛말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=559360"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가래’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=620024"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가루’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=620306"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘닭의어리’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=634962"
+    },
+    {
+     "word": "가리",
+     "pos": "부사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘막’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=653106"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘갈비’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=654966"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘때’의 방언&lt;DR /&gt; 제주 지역에서는 ‘리’로도 적는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=656364"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가로’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=742829"
+    },
+    {
+     "word": "가리",
+     "pos": "부사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가로’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=742831"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘솔가리’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=764892"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘엇셈’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1046283"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "駕里",
+     "definition": "충청남도 예산군 삽교읍에 있는 이. 삽교읍의 북부에 위치해 있으며, 북쪽에 효교천이 동서로 흐른다. 대부분 평지로 이루어져 있어 논농사와 밭농사가 발달하였다. 면적은 2.17㎢.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1393662"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "加里",
+     "definition": "충청북도 영동군 영동읍에 있는 이. 영동읍의 중동부에 위치해 있으며, 벼농사를 주로 한다. 불땅골·새질골·작은밑은골 등의 계곡이 있고, 주곡천이 흐르며, 4번 국도와 경부선이 서에서 동으로 마을을 관통한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1397592"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "佳里",
+     "definition": "경상북도 예천군 유천면에 있는 이. 유천면의 남동쪽에 위치해 있으며, 대부분 평지와 구릉지이다. 남서쪽에 큰가산 저수지가 자리하고 있으며, 중평천의 지류가 마을 중앙을 서에서 동으로 굽이져 흐른다. 유천면 행정 복지 센터와 초등학교 등이 자리하고 있다. 34번 국도가 남쪽을 동서로 비스듬히 지나며, 경북선 철로가 마을 중앙을 동서로 관통한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1420532"
+    },
+    {
+     "word": "가리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "佳里",
+     "definition": "경기도 안성시 일죽면에 있는 이. 일죽면의 남동부에 위치해 있으며, 대부분 평지와 구릉지이다. 벼농사가 활발하며, 채소·과일·특용 작물의 재배도 이루어진다. 306번 지방도가 남쪽을 지난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1467179"
+    }
+   ],
+   "subtitleFreq": 17
+  },
+  "이가리": {
+   "senses": [
+    {
+     "word": "이가-리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "二加里",
+     "definition": "경상북도 포항시 북구 청하면에 있는 이. 청하면의 동부에 위치해 있으며, 북동쪽으로 바다에 접해 있다. 남북으로 낮은 산지가 자리하고 있으며, 그 사이에 비교적 넓은 평지가 형성되어 있다. 크고 작은 저수지가 곳곳에 들어서 있으며, 20번 지방도와 동해선 철도가 지난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1407749"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "가민": {
+   "senses": [
+    {
+     "word": "가민",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘과민’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=781063"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가빈": {
+   "senses": [
+    {
+     "word": "가빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "佳賓/嘉賓",
+     "definition": "반가운 손님.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74207"
+    },
+    {
+     "word": "가빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家貧",
+     "definition": "집안이 가난함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=338869"
+    },
+    {
+     "word": "가빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家殯",
+     "definition": "집 안에 빈소(殯所)를 차림. 혹은 그 빈소.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74208"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가솔": {
+   "senses": [
+    {
+     "word": "가솔",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "加率",
+     "definition": "더 보충하여 거느림.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74218"
+    },
+    {
+     "word": "가솔",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家率",
+     "definition": "한집안에 딸린 구성원.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=375556"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가슬": {
+   "senses": [
+    {
+     "word": "가슬",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가을’의 방언&lt;DR /&gt; 제주 지역에서는 ‘슬’로도 적는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=338933"
+    },
+    {
+     "word": "가슬",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가을걷이’의 방언&lt;DR /&gt; 제주 지역에서는 ‘슬’로도 적는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74762"
+    },
+    {
+     "word": "가슬",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘숲’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=74763"
+    },
+    {
+     "word": "가슬",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가을’의 방언&lt;DR /&gt; 제주 지역에서는 ‘슬’로도 적는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=857694"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가온": {
+   "senses": [
+    {
+     "word": "가온",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "加溫",
+     "definition": "어떤 물질에 온도를 더함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=338882"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가율": {
+   "senses": [
+    {
+     "word": "가율",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "加律",
+     "definition": "이미 정해진 형벌에 정도를 더하던 일. 또는 그 형벌.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75625"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이가율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가이": {
+   "senses": [
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘괭이’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75768"
+    },
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "斝彝",
+     "definition": "이(彝)의 하나. 그릇의 표면에 벼 이삭의 그림이 새겨져 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=486129"
+    },
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=622516"
+    },
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가위’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=639785"
+    },
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘안방’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=639944"
+    },
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘개’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=660420"
+    },
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘한가위’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=762166"
+    },
+    {
+     "word": "가이",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘가위’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=781500"
+    },
+    {
+     "word": "가이",
+     "pos": "",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘걔’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1186977"
+    }
+   ],
+   "subtitleFreq": 40
+  },
+  "이가이": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "가인": {
+   "senses": [
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "佳人",
+     "definition": "아름다운 사람. 주로 얼굴이나 몸매 따위가 아름다운 여자를 이른다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=367684"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "佳人",
+     "definition": "이성으로서 애정을 느끼게 하는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=370893"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家人",
+     "definition": "한 가족이나 가까운 일가를 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=514782"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家人",
+     "definition": "남의 앞에서 자기의 아내를 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=518033"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "민속",
+     "origin": "家人",
+     "definition": "손괘(巽卦)와 이괘(離卦)가 거듭된 괘. 바람이 불에서 남을 상징한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=522186"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "家印",
+     "definition": "자기 집 소유물임을 나타내기 위하여 물건에 표시해 두는 기호. 또는 거기에 쓰는 도장.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=559589"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "街人",
+     "definition": "‘김병로’의 호.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75862"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "歌人",
+     "definition": "노래를 잘 부르거나 잘 짓는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=75863"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "加仁",
+     "definition": "경상남도 남해군 창선면에 있는 이. 창선면의 북부에 위치해 있으며, 남쪽을 제외한 삼면이 남해와 접해 있다. 1024번 지방도가 지나며, 국가유산으로 남해 가인리 화석 산지(南海加仁里化石産地)가 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1479423"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "佳人",
+     "definition": "경상남도 밀양시 산내면에 있는 이. 산내면의 북부에 위치해 있으며, 대부분 높은 산지이다. 복정산·북암산이 솟아 있고, 억산·구만산·실혜산에 걸쳐 있다. 중앙부의 평지를 동천이 흐르며, 하천 주변에 농경지와 주거지가 형성되어 있다. 24번 국도가 남쪽을 동서로 지난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1483010"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": "佳人",
+     "definition": "김진룡 작사·작곡의 대중가요. 2002년에 발표된 김란영의 앨범에 수록되어 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1554619"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": "佳人",
+     "definition": "김세환 외 2인 작사, 김세환·동네 형 작곡의 대중가요. 2008년에 발표된 배치기의 앨범에 수록되어 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1554620"
+    },
+    {
+     "word": "가인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": "歌人",
+     "definition": "조성모의 앨범. 2003년에 발표되었다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1601438"
+    }
+   ],
+   "subtitleFreq": 29
+  },
+  "이가인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "나민": {
+   "senses": [
+    {
+     "word": "나민",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘라면’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=882608"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이나민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "다민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이다민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "리민": {
+   "senses": [
+    {
+     "word": "리민",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "吏民",
+     "definition": "‘이민’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=141147"
+    },
+    {
+     "word": "리민",
+     "pos": "명사",
+     "type": "북한어",
+     "cat": null,
+     "origin": "里民",
+     "definition": "‘이민’의 북한어.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=141148"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이리민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설리": {
+   "senses": [
+    {
+     "word": "설리",
+     "pos": "부사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘서러이’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197411"
+    },
+    {
+     "word": "설리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "한의",
+     "origin": "泄利",
+     "definition": "대소변을 참지 못하고 지리는 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=499694"
+    },
+    {
+     "word": "설리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "의학",
+     "origin": "泄痢",
+     "definition": "변에 포함된 수분의 양이 많아져서 변이 액상(液狀)으로 된 경우. 또는 그 변. 소화 불량이나 세균 감염으로 인해 장에서 물과 염분 따위가 충분히 흡수되지 않을 때나 소장이나 대장으로부터의 분비액이 늘어나거나 장관(腸管)의 꿈틀 운동이 활발해졌을 때 일어난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197412"
+    },
+    {
+     "word": "설리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "雪裏",
+     "definition": "눈이 쌓인 속.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197413"
+    },
+    {
+     "word": "설리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "薛里",
+     "definition": "조선 시대에, 내시부에서 임금에게 올리는 음식에 관한 일을 맡아보던 벼슬.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197414"
+    },
+    {
+     "word": "설리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘서리’의 방언&lt;DR /&gt; 제주 지역에서는 ‘리’로도 적는다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=660101"
+    }
+   ],
+   "subtitleFreq": 49
+  },
+  "이설리": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설빈": {
+   "senses": [
+    {
+     "word": "설빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "雪鬢",
+     "definition": "눈과 같이 하얗게 센 귀밑털.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=198674"
+    },
+    {
+     "word": "설빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "說貧",
+     "definition": "살림의 구차한 형편을 남에게 말함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=198675"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이설빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설연": {
+   "senses": [
+    {
+     "word": "설연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "設宴",
+     "definition": "잔치를 베풂.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=196089"
+    },
+    {
+     "word": "설연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "設筵",
+     "definition": "거적이나 돗자리 따위를 깔아 자리를 만들어 줌.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=352569"
+    },
+    {
+     "word": "설연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "의학",
+     "origin": "舌緣",
+     "definition": "혀등과 아랫면의 경계가 되는 바깥쪽 가장자리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=828464"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이설연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이설율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설이": {
+   "senses": [
+    {
+     "word": "설이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "雪異",
+     "definition": "아주 많이 내리는 눈.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=332289"
+    },
+    {
+     "word": "설이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "雪異",
+     "definition": "때아니게 내리는 눈.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=335674"
+    },
+    {
+     "word": "설-이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "문학",
+     "origin": null,
+     "definition": "심윤경이 지은 장편 소설. 2019년에 출간되었다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1537644"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이설이": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "설인": {
+   "senses": [
+    {
+     "word": "설인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "舌人",
+     "definition": "사역원의 벼슬아치를 통틀어 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=536304"
+    },
+    {
+     "word": "설인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "雪人",
+     "definition": "히말라야산맥의 산속에 살고 있다는, 인간과 닮은 정체불명의 전설적인 동물.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=196512"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이설인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세리": {
+   "senses": [
+    {
+     "word": "세리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘팽이’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=425699"
+    },
+    {
+     "word": "세리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "稅吏",
+     "definition": "세금 징수의 일을 맡아보는 관리.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=195992"
+    },
+    {
+     "word": "세리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "勢利",
+     "definition": "세력과 권리를 아울러 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=13720"
+    },
+    {
+     "word": "세리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "勢利",
+     "definition": "권세와 이익을 아울러 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=45511"
+    },
+    {
+     "word": "세리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "음악",
+     "origin": "série",
+     "definition": "12음 음악의 기본이 되는 음렬(音列).",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=425700"
+    },
+    {
+     "word": "세리",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘서리’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=660097"
+    }
+   ],
+   "subtitleFreq": 13
+  },
+  "이세리": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세민": {
+   "senses": [
+    {
+     "word": "세민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "細民",
+     "definition": "수입이 적어 몹시 가난한 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197319"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세민": {
+   "senses": [
+    {
+     "word": "이-세민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "인명",
+     "origin": "李世民",
+     "definition": "중국 당나라 태종의 본명.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=251741"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "세빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이세빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이세솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이세슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이세온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "세인": {
+   "senses": [
+    {
+     "word": "세인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "世人",
+     "definition": "세상 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197984"
+    },
+    {
+     "word": "세인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "細人",
+     "definition": "키나 몸집 따위가 작은 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=442309"
+    },
+    {
+     "word": "세인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "細人",
+     "definition": "관위(官位)가 낮은 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=445959"
+    },
+    {
+     "word": "세인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "細人",
+     "definition": "한 국가나 단체의 비밀이나 상황을 몰래 알아내어 경쟁 또는 대립 관계에 있는 국가나 단체에 제공하는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=448280"
+    },
+    {
+     "word": "세인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "稅印",
+     "definition": "증서나 장부에 인지세를 납부했음을 증명하기 위하여 찍는 도장. 또는 그런 증명.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=197985"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이세인": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "재민": {
+   "senses": [
+    {
+     "word": "재민",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": "才敏",
+     "definition": "‘재민하다’의 어근.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=263715"
+    },
+    {
+     "word": "재민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "在民",
+     "definition": "국민에게 있음.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=260448"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이재민": {
+   "senses": [
+    {
+     "word": "이재-민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "罹災民",
+     "definition": "재해를 입은 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=250125"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "해리": {
+   "senses": [
+    {
+     "word": "해리",
+     "pos": "의존 명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海里",
+     "definition": "거리의 단위. 바다 위나 공중에서 긴 거리를 나타낼 때 쓴다. 1해리는 1,852미터에 해당하나 나라마다 약간의 차이를 보인다. 배의 속도를 표시할 때는 시속 1해리를 1노트(knot)로 한다. 기호는 n mile.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=366016"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "동물",
+     "origin": "海狸",
+     "definition": "비버과의 포유류를 통틀어 이르는 말. 몸의 길이는 60~70cm, 꼬리의 길이는 33~44cm이며, 갈색 또는 검은 갈색이다. 몸무게는 20~27kg이고, 꼬리는 넓고 편평하며 비늘로 덮여 있다. 귓바퀴는 몹시 작고 뒷발에 물갈퀴가 발달하여 헤엄을 잘 친다. 나무껍질을 주로 먹고 봄에 2~8마리의 새끼를 낳는다. 수컷의 항문샘은 약이나 향료 따위로 쓴다. 독일, 폴란드, 프랑스, 노르웨이, 러시아 등지에 분포하는 유라시아 비버와 알래스카, 캐나다, 미국 북부에 분포하는 미국 비버가 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=318649"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "解離",
+     "definition": "풀려서 떨어짐. 또는 풀어서 떨어지게 함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=29025"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "화학",
+     "origin": "解離",
+     "definition": "분자 따위의 화학종이나 물질이 용매, 전기 따위로 인하여 이온, 원자단, 다른 분자 따위로 분해되는 것.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=60495"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "화학",
+     "origin": "解離",
+     "definition": "착화합물이나 이온쌍이 구성 성분으로 나누어지는 것.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=596002"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "該吏",
+     "definition": "해당하는 바로 그 벼슬아치.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=318650"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "생명",
+     "origin": "解離",
+     "definition": "세포 또는 조직 사이의 결합을 기계적 처리, 초음파, 산 알칼리 혹은 효소 처리를 하여 분리되기 쉽게 한 후 기계적 진동과 같은 방법을 이용하여 개개의 세포 또는 조직으로 분리하는 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1150597"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "海里",
+     "definition": "전라남도 해남군 해남읍에 있는 이. 해남읍의 동북쪽 끝에 위치해 있으며, 대부분 구릉성 산지와 평지이다. 서북쪽에 금강산, 동북쪽에 만대산이 솟아 있으며, 두 산줄기 사이의 골짜기에 금강 저수지가 자리하고 있다. 남쪽에는 오봉산과 우슬 저수지가 있으며, 오봉산 북동쪽으로 우슬 체육공원, 전라남도 학생 교육원 등이 조성되어 있다. 남서부는 해남읍의 중심지이며, 해남천이 중북부를 지나 서쪽으로 흐른다. 하천 주변으로 상업 시설과 주거지가 밀집해 있다. 소방서, 교육 지원청, 보건소, 초등학교 등의 기관과 버스 터미널, 종합 병원, 은행 따위의 시설이 들어서 있다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1412756"
+    },
+    {
+     "word": "해리",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "海里",
+     "definition": "전북특별자치도 고창군에 있는 면. 고창군의 서부에 위치해 있으며, 대부분 낮은 산지와 평지이다. 북동쪽에 이상산·청룡산·국기봉, 북쪽에 조지산, 서쪽에 맹산·가마산이 솟아 있으며, 남서쪽에 봉백산·장군산, 남동쪽에 지장제산·한제산이 걸쳐 있다. 서쪽에 바다가 접해 있으며, 나성 저수지·궁산 저수지를 비롯한 크고 작은 저수지가 지역 곳곳에 자리하고 있다. 군보천·송곡천·해리천 따위가 흐르며, 하천 및 저수지 주변으로 주거지와 농경지가 형성되어 있다. 22번·77번 국도, 15번·733번 지방도가 지난다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1429425"
+    }
+   ],
+   "subtitleFreq": 277
+  },
+  "이해리": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해민": {
+   "senses": [
+    {
+     "word": "해민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "害民",
+     "definition": "백성을 해롭게 함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=316066"
+    },
+    {
+     "word": "해민",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "解悶",
+     "definition": "근심이나 고민을 풀어 버림.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=365732"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해민": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해빈": {
+   "senses": [
+    {
+     "word": "해빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海濱",
+     "definition": "바닷물과 땅이 서로 닿은 곳이나 그 근처.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=27478"
+    },
+    {
+     "word": "해빈",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "해양",
+     "origin": "海濱",
+     "definition": "간조선에서부터 퇴적물이나 지형의 변화가 생기는 곳. 또는 영구 식생의 선(線)까지 육지 쪽으로 퍼져 있는 고화(固化)하지 않은 퇴적물대.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=59858"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해빈": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해서": {
+   "senses": [
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "지명",
+     "origin": "海西",
+     "definition": "‘황해도’를 달리 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=476394"
+    },
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海恕",
+     "definition": "바다와 같은 넓은 마음으로 너그럽게 용서함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=319164"
+    },
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海棲",
+     "definition": "바닷속에서 삶.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=319414"
+    },
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海鼠",
+     "definition": "해삼강의 동물을 일상적으로 통틀어 이르는 말. 몸은 부드럽고 오이 모양으로 온몸에 오톨도톨한 돌기가 많이 나 있으며, 검푸른 갈색 또는 검붉은 갈색이다. 살은 날로 먹고 말린 것은 요리에 쓰며 내장으로는 젓을 담근다. 한국, 일본 등지의 바다에 분포한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=319415"
+    },
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海澨",
+     "definition": "바다와 육지가 맞닿은 부분.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=319416"
+    },
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "미술",
+     "origin": "楷書",
+     "definition": "한자 서체의 하나. 예서에서 변한 것으로, 똑똑히 정자(正字)로 쓴다. 중국 후한의 왕차중(王次仲)이 만들었다고 전해진다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=439508"
+    },
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "蟹胥",
+     "definition": "염장한 게를 간장에 숙성한 다음, 그 간장을 따라 내어 끓였다가 식혀, 숙성한 게에 다시 부어 삭힌 음식. 고춧가루가 들어간 양념장에 날게를 버무려 빨갛게 만들기도 한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=28337"
+    },
+    {
+     "word": "해서",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "蟹胥",
+     "definition": "‘게장’을 담근 간장.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=59780"
+    }
+   ],
+   "subtitleFreq": 1767
+  },
+  "이해서": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이해솔": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이해슬": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해연": {
+   "senses": [
+    {
+     "word": "해연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "垓埏",
+     "definition": "하늘과 땅의 가장자리. 매우 먼 곳을 비유적으로 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=318675"
+    },
+    {
+     "word": "해연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "해양",
+     "origin": "海淵",
+     "definition": "해구(海溝) 가운데 특히 깊이 들어간 부분.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=318676"
+    },
+    {
+     "word": "해연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "동물",
+     "origin": "海燕",
+     "definition": "연잎성겟과의 하나. 몸의 길이는 긴 쪽이 11cm, 짧은 쪽이 9.5cm 정도이며, 갈색으로 온몸에 짧은 가시가 나 있다. 껍데기는 길쭉하고 둔한 오각형이며 위쪽은 원뿔 모양으로 약간 솟아 있는데 벚꽃 모양의 무늬가 있고 아래쪽은 입이 오목하게 되어 있다. 얕은 바다의 모랫바닥에 사는데 한국·일본 등지에 분포한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=27884"
+    },
+    {
+     "word": "해연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "동물",
+     "origin": "海燕",
+     "definition": "슴샛과의 새. 제비와 비슷하나 검은 갈색이고 꽁지깃에 흰 띠가 있다. 부리는 갈퀴처럼 끝이 굽었고 물갈퀴가 있다. 해안의 도서에서 무리를 이루어 번식하는 여름새로 한국, 일본, 중국 등지에 분포한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=59432"
+    },
+    {
+     "word": "해연",
+     "pos": "",
+     "type": "일반어",
+     "cat": null,
+     "origin": "駭然",
+     "definition": "‘해연하다’의 어근.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=318677"
+    },
+    {
+     "word": "해연",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "문학",
+     "origin": "海燕",
+     "definition": "극작가 함세덕이 1940년에 발표한 희곡. 서해안의 한 섬을 배경으로 이복남매라는 사실을 알지 못한 채 사랑에 빠진 남녀의 비극적 사랑을 그리고 있다. ≪조선일보≫ 신춘문예에 당선된 작품이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1105248"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해연": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해온": {
+   "senses": [],
+   "subtitleFreq": 45
+  },
+  "이해온": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해유": {
+   "senses": [
+    {
+     "word": "해유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "역사",
+     "origin": "解由",
+     "definition": "벼슬아치가 물러날 때 후임자에게 사무를 넘기고 호조에 보고하여 책임을 벗어나던 일.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=315836"
+    },
+    {
+     "word": "해유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "解諭",
+     "definition": "서로 화해하도록 타이름.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=315837"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해유": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "이해율": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해은": {
+   "senses": [
+    {
+     "word": "해은",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "문학",
+     "origin": "諧讔",
+     "definition": "해학과 은어(隱語). 유협의 ≪문심조룡≫에서 문체론(文體論)에 해당하는 제15장의 제목이다. ‘해(諧)’는 ‘개(皆)’의 의미를 지니며, ‘은(讔)’은 ‘은(隱)’을 뜻한다. 즉, 전자는 ‘재미있는 짧은 이야기’라는 뜻의 해사(諧辭)를, 후자는 ‘애매한 표현이나 비유’를 뜻하는 은언(隱言)을 의미한다. 이 장에서 유협은 해사와 은언이 왜 생산되었으며 어떠한 기능을 하는지 논하면서 민간문학의 교화적 기능을 부각한다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=1319112"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해은": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해이": {
+   "senses": [
+    {
+     "word": "해이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "解弛",
+     "definition": "긴장이나 규율 따위가 풀려 마음이 느슨함.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=316094"
+    },
+    {
+     "word": "해이",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "解頥",
+     "definition": "턱을 푼다는 뜻으로, 입을 크게 벌리고 웃음을 이르는 말.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=402322"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해이": {
+   "senses": [],
+   "subtitleFreq": 0
+  },
+  "해인": {
+   "senses": [
+    {
+     "word": "해인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "害人",
+     "definition": "사람을 해침. 또는 그렇게 하는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=316095"
+    },
+    {
+     "word": "해인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海人",
+     "definition": "바닷속에 들어가서 조개, 미역 따위의 해산물을 따는 일을 하는 사람.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=27482"
+    },
+    {
+     "word": "해인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "海人",
+     "definition": "남자 보자기.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=59862"
+    },
+    {
+     "word": "해인",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": "불교",
+     "origin": "海印",
+     "definition": "부처의 지혜로 우주의 모든 만물을 깨달아 아는 일. 법을 관조(觀照)함을 바다가 만상(萬象)을 비춤에 비유하여 이르는 말이다.",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=476077"
+    },
+    {
+     "word": "해인",
+     "pos": "명사",
+     "type": "방언",
+     "cat": null,
+     "origin": null,
+     "definition": "‘행인’의 방언",
+     "link": "https://opendict.korean.go.kr/dictionary/view?sense_no=622735"
+    }
+   ],
+   "subtitleFreq": 0
+  },
+  "이해인": {
+   "senses": [],
+   "subtitleFreq": 0
   }
  },
- "fetchedAt": "2026-11-26T08:37:34.052Z",
+ "fetchedAt": "2026-11-26T08:49:30.063Z",
  "freqSource": "hermitdave/FrequencyWords 2018 ko_50k (OpenSubtitles), CC BY-SA 4.0. 단어+조사 어절 합산"
 }
