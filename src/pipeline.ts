@@ -11,6 +11,7 @@ import { criteriaA, dolimFeasible, wonhoek } from './name/strokes.js';
 import { syllables } from './name/hangul.js';
 import { rank, scoreB } from './name/score.js';
 import { validateNarrative } from './llm/boundary.js';
+import { meaningOf } from './name/meaning.js';
 
 export function stableStringify(v: unknown): string {
   return JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, x[k]])) : x), 2);
@@ -45,7 +46,8 @@ export function runPipeline(input: NamingInput): PipelineResult {
     const given = [...ci.hanja];
     const jawon = given.map(jawonOf);
     const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
-    return { id, input: ci, check, pronunciation: pronounce(full), jawon, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
+    const meanings = given.map(ch => ({ char: ch, meaning: meaningOf(ch) }));
+    return { id, input: ci, check, pronunciation: pronounce(full), jawon, meanings, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
   });
   rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores }))).forEach((r, i) => {
     const c = cands.find(x => x.id === r.id)!;
@@ -62,6 +64,12 @@ export function runPipeline(input: NamingInput): PipelineResult {
     const v = validateNarrative(n.text, result);
     if (c && v.ok) c.narrative = n.text;
     else notes.push({ code: 'NARRATIVE_REJECTED', message: `${n.candidateId} 서술 폐기: ${c ? v.problems.join('; ') : '후보 없음'}` });
+  }
+  for (const n of input.meaningNotes ?? []) {
+    const c = cands.find(x => x.id === n.candidateId);
+    const v = validateNarrative(n.text, result);
+    if (c && v.ok) c.meaningNote = n.text;
+    else notes.push({ code: 'MEANING_NOTE_REJECTED', message: `${n.candidateId} 뜻 풀이 폐기: ${c ? v.problems.join('; ') : '후보 없음'}` });
   }
   return result;
 }

@@ -4,7 +4,7 @@ import type { Element, PipelineResult, Role } from '../types.js';
 export interface LlmPayload {
   stage: string;
   sets: { id: string; label: string; roles: Record<Element, Role> }[];
-  candidates: { id: string; hangul: string; hanja: string; eliminated: boolean; warnings: string[]; scores: { setId: string; eum: number; ja: number; bae: number; total: number }[]; rank?: number; criteriaA?: { allGil: boolean; choseong: string } }[];
+  candidates: { id: string; hangul: string; hanja: string; eliminated: boolean; warnings: string[]; scores: { setId: string; eum: number; ja: number; bae: number; total: number }[]; rank?: number; criteriaA?: { allGil: boolean; choseong: string }; meanings: { char: string; meaning: string }[] }[];
 }
 export function buildPayload(r: PipelineResult): LlmPayload {
   return {
@@ -14,6 +14,7 @@ export function buildPayload(r: PipelineResult): LlmPayload {
       id: c.id, hangul: c.input.hangul, hanja: c.input.hanja, eliminated: c.check.eliminated,
       warnings: c.check.warnings.map(w => w.code), scores: c.scores, rank: c.rank?.position,
       criteriaA: c.criteriaA ? { allGil: c.criteriaA.allGil, choseong: c.criteriaA.choseong } : undefined,
+      meanings: c.meanings ?? [],
     })),
   };
 }

@@ -1,6 +1,7 @@
 import type { InmyeongEntry, Note } from '../types.js';
 import { decompose, syllables } from './hangul.js';
 import { pronounce } from './pronounce.js';
+import { meaningWarnings } from './meaning.js';
 
 export interface AvoidName { hangul: string; hanja?: string; relation: 'elder' | 'peer' }
 export interface CandidateInput { hangul: string; hanja: string }
@@ -39,6 +40,7 @@ export function checkCandidate(c: CandidateInput, ctx: { surname: { hangul: stri
     const e = ctx.inmyeong.get(h);
     if (!e) { reasons.push({ code: 'NOT_INMYEONG', message: `${h}: 인명용 한자 목록(표준 유니코드 9,099자)에 없음. 법원 DB가 내부 코드로 저장한 글자(약 396자)일 수 있으니 대법원 인명용 한자 조회로 확인 필요`, source: '대법원 인명용 한자 조회 API 재조회(2026-11-26), 인명용 한자표(2024. 6. 11. 시행)' }); return; }
     if (e.status === 'court_db_nonstandard_code') warnings.push({ code: 'COURT_NONSTANDARD', message: `${h}: 법원 DB가 내부 코드로 저장한 글자. 출생신고 전 전산 입력 가능 여부 확인 필요`, source: '대법원 인명용 한자 조회 API 재조회' });
+    warnings.push(...meaningWarnings(h));
     if (syl[i] && !readingOk(syl[i], e.readings)) reasons.push({ code: 'READING_MISMATCH', message: `${h}의 지정 음(${e.readings.join(',')})과 '${syl[i]}'가 다름`, source: '인명용 한자표 주 1' });
   });
   if (syllables(ctx.surname.hangul).length + syl.length > 5) reasons.push({ code: 'TOO_LONG', message: '성 포함 5자 초과', source: '가족관계등록규칙 제37조' });

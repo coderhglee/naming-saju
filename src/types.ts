@@ -7,7 +7,7 @@ export type Group = '비겁' | '인성' | '식상' | '재성' | '관성';
 export type Role = '용신' | '희신' | '길신' | '한신' | '구신' | '기신';
 export interface Note { code: string; message: string; source?: string; interpretive?: boolean }
 export interface YongsinSet { id: string; label: string; roles: Record<Element, Role>; basis: Note[] }
-export interface InmyeongEntry { hanja: string; readings: string[]; status: 'ok' | 'court_db_nonstandard_code' }
+export interface InmyeongEntry { hanja: string; readings: string[]; status: 'ok' | 'court_db_nonstandard_code'; meaning: string }
 export interface RadicalEntry { no: number; ohaeng: Element[]; strength: string; status: string }
 export interface UnihanEntry { radical: number; residual: number; total: number }
 export const ELEMENTS: Element[] = ['木', '火', '土', '金', '水'];
@@ -29,12 +29,14 @@ export interface NamingInput {
   dolim?: Dolim; parents?: string[]; siblings?: string[];
   avoid: AvoidName[]; candidates: CandidateInput[];
   narratives?: { candidateId: string; text: string }[];
+  meaningNotes?: { candidateId: string; text: string }[];
   options?: { eum?: EumOptions };
 }
 export interface CandidateResult {
   id: string; input: CandidateInput; check: CheckResult; pronunciation: string;
   jawon: Jawon[]; eum: Record<Element, number>; criteriaA: CriteriaA | null; scores: BScore[];
   rank?: { position: number; key: number; mean: number; followsSet: string }; narrative?: string;
+  meanings: { char: string; meaning: string }[]; meaningNote?: string;
 }
 export interface PipelineResult {
   input: NamingInput;

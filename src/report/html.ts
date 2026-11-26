@@ -26,6 +26,8 @@ export function renderHtml(r: PipelineResult): string {
     return `<section class="cand"><h3>${c.rank!.position}. ${esc(i.surname.hangul + c.input.hangul)} <small>${esc(i.surname.hanja + c.input.hanja)} · 발음 [${esc(c.pronunciation)}]</small></h3>
 <p>정렬 키 ${c.rank!.key} (평균 ${c.rank!.mean}), 이 이름이 따르는 해석: ${esc(r.sets.find(s => s.id === c.rank!.followsSet)?.label)}</p>
 <table><tr><th>해석</th><th>음오행</th><th>자원오행</th><th>배열</th><th>총점</th></tr>${c.scores.map(s => `<tr><td>${esc(r.sets.find(x => x.id === s.setId)?.label)}</td><td>${s.eum}</td><td>${s.ja}</td><td>${s.bae}</td><td><b>${s.total}</b></td></tr>`).join('')}</table>
+<p>글자 뜻: ${c.meanings.map(m => `${esc(m.char)} ${esc(m.meaning)}`).join(' · ')} <span class="src">대법원 인명용 한자 조회</span></p>
+${c.meaningNote ? `<p class="llm"><span class="b llmb">LLM 해석</span> 뜻 풀이: ${esc(c.meaningNote)}</p>` : ''}
 <h4>기준 B 근거</h4><table><tr><th></th>${ELEMENTS.map(e => `<th>${e}</th>`).join('')}</tr><tr><th>음오행 (해례본)</th>${elRow(c.eum)}</tr></table>
 <p>자원오행: ${c.jawon.map(j => `${esc(j.char)}=${esc(j.el ?? '불명')}(${j.weight}${j.via === 'ganji' ? ', 간지' : j.via === 'conditional' ? ', 조건부' : ''})`).join(' · ')} <span class="src">이재승 2024 214부수</span></p>
 <h4>기준 A (참고) <span class="b warn">1920년대 일본 구마사키 기원 관행</span></h4>

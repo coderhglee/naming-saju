@@ -35,7 +35,7 @@ export function loadInmyeong(): Map<string, InmyeongEntry> {
   if (inm) return inm;
   inm = new Map();
   for (const r of parseCsv(readFileSync(dataPath('inmyeong_hanja.csv'), 'utf8'))) {
-    inm.set(r.hanja, { hanja: r.hanja, readings: r.readings.split(',').filter(Boolean), status: r.status as InmyeongEntry['status'] });
+    inm.set(r.hanja, { hanja: r.hanja, readings: r.readings.split(',').filter(Boolean), status: r.status as InmyeongEntry['status'], meaning: r.court_meaning ?? '' });
   }
   return inm;
 }
