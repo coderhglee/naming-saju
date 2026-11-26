@@ -76,3 +76,7 @@ test('인쇄용: 접는 칸 없음, A4 설정, PDF 버튼', () => {
   expect(manyHtml).toContain('@page');
   expect(manyHtml).toContain('window.print()');
 });
+test('전체 후보 표는 기본으로 빼고, 옵션으로만 보임', () => {
+  expect(manyHtml).not.toContain('넣어 본 이름 전체');
+  expect(renderSimple(many, { showAll: true })).toContain('넣어 본 이름 전체');
+});
