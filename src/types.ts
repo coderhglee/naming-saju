@@ -29,6 +29,8 @@ export interface NamingInput {
   surname: { hangul: string; hanja: string; bongwan?: string };
   dolim?: Dolim; parents?: string[]; elders?: string[]; siblings?: string[];
   avoid: AvoidName[]; candidates: CandidateInput[];
+  /** 원하는 이름 뜻·스타일(자유 기술, 200자 이내). 작명가 한자 짝 고르기(prompts/namer/hanja-pairs.md)에 넘긴다 */
+  wish?: string;
   narratives?: { candidateId: string; text: string }[];
   meaningNotes?: { candidateId: string; text: string }[];
   /** 작명가 LLM 이름다움 등급(scripts/llm-naturalness.ts 결과). 키는 성을 뺀 한글 이름 */

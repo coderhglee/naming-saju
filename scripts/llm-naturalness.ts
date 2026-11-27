@@ -8,6 +8,7 @@
  * 개인정보: 성·성별·출생 연도만 보낸다.
  */
 import { createHash } from 'node:crypto';
+import { firstWrite } from '../src/llm/claude-cli.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gradeOf } from '../src/llm/namer.js';
@@ -51,7 +52,7 @@ if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
 else {
   const r = call(input);
   run = { task: 'naturalness', promptFile, requestedModel: model, tag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validate(r.output) };
-  writeFileSync(runPath, JSON.stringify(run, null, 1));
+  run = firstWrite(runPath, run);
 }
 // 이름을 빠뜨리기만 한 경우: 빠진 이름만 같은 프롬프트로 다시 물어 합친다(최대 2번, 기록에 남김)
 for (let i = 0; i < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); i++) {

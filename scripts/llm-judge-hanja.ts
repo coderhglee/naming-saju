@@ -6,7 +6,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { callClaude } from '../src/llm/claude-cli.js';
+import { callClaude, firstWrite } from '../src/llm/claude-cli.js';
 
 const argv = process.argv.slice(2);
 const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
@@ -34,7 +34,7 @@ for (let i = 0; i < items.length; i += batch) {
   else {
     const r = callClaude(prompt, { items: part }, model);
     run = { task: 'judge-hanja', model: r.model, hash, input: part, output: r.output, problems: check(r.output, ids) };
-    writeFileSync(runPath, JSON.stringify(run, null, 1));
+    run = firstWrite(runPath, run);
   }
   for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 id')); k++) {
     const miss = run.problems.map((x: string) => x.replace('빠진 id: ', ''));

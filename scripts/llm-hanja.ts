@@ -8,6 +8,7 @@
  * 개인정보: 성별과 한자 후보(적합도 숫자 포함)만 보낸다. 생년월일시·이름·가족은 보내지 않는다.
  */
 import { createHash } from 'node:crypto';
+import { firstWrite } from '../src/llm/claude-cli.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runPipeline, sexOf } from '../src/pipeline.js';
@@ -45,7 +46,7 @@ if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
 else {
   const r = call(input);
   run = { task: 'hanja', promptFile, requestedModel: model, tag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPicks(r.output, offered) };
-  writeFileSync(runPath, JSON.stringify(run, null, 1));
+  run = firstWrite(runPath, run);
 }
 // 음절을 빠뜨리기만 한 경우: 빠진 음절만 다시 물어 합친다(최대 2번)
 for (let i = 0; i < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 음절')); i++) {

@@ -6,14 +6,14 @@
  * - LLM: 이름마다 짝 1~5개와 합친 뜻·이유. 검증: 목록 밖 한자, 글자 수, 쌍 수, 반복, 빠진 이름(빠진 것만 최대 2번 재질의).
  * - runs번 고르고 합친다(합집합, 여러 번 나온 짝 먼저). 실행마다 고르는 짝이 달라 순위가 흔들리는 것을 줄인다.
  * - 기록: private/llm-runs/hanja-pairs-<hash>.json (묶음마다, 같은 프롬프트·입력이면 다시 부르지 않음)
- * 개인정보: 성별, 한글 이름 후보, 한자 목록만 보낸다.
+ * 개인정보: 성별, 한글 이름 후보, 한자 목록, 신청서의 원하는 이름 뜻(wish, 있을 때)만 보낸다.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runPipeline, sexOf } from '../src/pipeline.js';
 import { offerHanja } from '../src/data/hanja-offer.js';
 import { mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
-import { callClaude } from '../src/llm/claude-cli.js';
+import { callClaude, firstWrite } from '../src/llm/claude-cli.js';
 import type { NamingInput } from '../src/types.js';
 
 const argv = process.argv.slice(2);
@@ -44,7 +44,7 @@ for (let rr = 0; rr < nRuns; rr++) {
   for (let i = 0; i < names.length; i += batch) {
     const part = names.slice(i, i + batch);
     const syls = [...new Set(part.flatMap(n => [...n]))].sort();
-    const input = { sex, names: part, hanja: Object.fromEntries(syls.map(s => [s, opts(s)])) };
+    const input = { sex, names: part, hanja: Object.fromEntries(syls.map(s => [s, opts(s)])), ...(nInput.wish?.trim() ? { wish: nInput.wish.trim() } : {}) };
     const offered = Object.fromEntries(syls.map(s => [s, opts(s).map(o => o.hanja)]));
     const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + rtag).digest('hex').slice(0, 12);
     const runPath = `private/llm-runs/hanja-pairs-${hash}.json`;
@@ -53,7 +53,7 @@ for (let rr = 0; rr < nRuns; rr++) {
     else {
       const r = callClaude(prompt, input, model);
       run = { task: 'hanja-pairs', promptFile, requestedModel: model, tag: rtag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPairs(r.output, part, offered) };
-      writeFileSync(runPath, JSON.stringify(run, null, 1));
+      run = firstWrite(runPath, run);
     }
     for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); k++) {
       const missing = run.problems.map((x: string) => x.replace('빠진 이름: ', ''));

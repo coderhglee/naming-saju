@@ -40,6 +40,7 @@ export const namerScore = (n: { grade: '상' | '중' | '하'; score?: number }) 
 
 export function validateInput(input: NamingInput): void {
   effectiveAvoid(input);
+  if (input.wish !== undefined && (typeof input.wish !== 'string' || [...input.wish].length > 200)) throw new Error('입력 오류: 원하는 이름 뜻(wish)은 200자 이내 문장이어야 함');
   const ex = input.options?.excludePopular;
   if (ex && (ex.maxRank < 1 || ex.maxRank > 20 || ex.recentYears < 1 || ex.recentYears > statYears().length))
     throw new Error(`입력 오류: excludePopular.maxRank는 1~20(통계가 상위 20개만 공개), recentYears는 1~${statYears().length}이어야 함`);

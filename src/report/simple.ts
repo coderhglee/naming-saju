@@ -311,7 +311,7 @@ main{max-width:none;padding:0}.print-btn{display:none}h2{margin:28px 0 10px}.nam
 </style></head><body><main>
 <button class="print-btn" type="button" onclick="window.print()">PDF로 저장</button>
 <h1>${esc(i.surname.hangul)}씨 아이 이름 풀이</h1>
-<p class="sub">${b.calendar === 'lunar' ? '음력' : '양력'} ${b.year}년 ${b.month}월 ${b.day}일 ${b.hour}시 ${String(b.minute).padStart(2, '0')}분 출생 기준</p>
+<p class="sub">${b.calendar === 'lunar' ? '음력' : '양력'} ${b.year}년 ${b.month}월 ${b.day}일 ${b.hour}시 ${String(b.minute).padStart(2, '0')}분 출생 기준${i.wish?.trim() ? `<br>원하는 이름 뜻: ${esc(i.wish.trim())}` : ''}</p>
 
 <h2>사주에 담긴 기운</h2>
 <p>태어난 때를 다섯 가지 기운으로 나눠 양을 잰 것입니다.</p>
