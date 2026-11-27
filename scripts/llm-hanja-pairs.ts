@@ -17,7 +17,7 @@ import { offerHanja } from '../src/data/hanja-offer.js';
 import { meaningOf } from '../src/name/meaning.js';
 import { dropInvalidPairs, filterByWish, mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
 import { firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
-import { callLLM } from '../src/llm/provider.js';
+import { callLLM, llmCacheSuffix } from '../src/llm/provider.js';
 import type { NamingInput } from '../src/types.js';
 
 const argv = process.argv.slice(2);
@@ -53,7 +53,7 @@ for (let rr = 0; rr < nRuns; rr++) {
     const syls = [...new Set(part.flatMap(n => [...n]))].sort();
     const input = { sex, names: part, hanja: Object.fromEntries(syls.map(s => [s, opts(s)])), ...(nInput.wish?.trim() ? { wish: nInput.wish.trim() } : {}) };
     const offered = Object.fromEntries(syls.map(s => [s, opts(s).map(o => o.hanja)]));
-    const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + rtag).digest('hex').slice(0, 12);
+    const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + rtag + llmCacheSuffix()).digest('hex').slice(0, 12);
     const runPath = `private/llm-runs/hanja-pairs-${hash}.json`;
     let run: any;
     run = loadRun(runPath);

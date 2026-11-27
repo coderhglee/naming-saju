@@ -8,7 +8,7 @@
  * 개인정보: 성·성별·출생 연도만 보낸다.
  */
 import { createHash } from 'node:crypto';
-import { callLLM } from '../src/llm/provider.js';
+import { callLLM, llmCacheSuffix } from '../src/llm/provider.js';
 import { firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gradeOf } from '../src/llm/namer.js';
@@ -20,7 +20,7 @@ const [namesPath, surname, sex, birthYear, outPath] = argv;
 const prompt = readFileSync(promptFile, 'utf8');
 const names = readFileSync(namesPath, 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
 const input = { surname, sex, birthYear: Number(birthYear), names };
-const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + tag).digest('hex').slice(0, 12);
+const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + tag + llmCacheSuffix()).digest('hex').slice(0, 12);
 const runPath = `private/llm-runs/naturalness-${hash}.json`;
 
 type Rating = { name: string; grade?: '상' | '중' | '하'; score?: number; reason: string };

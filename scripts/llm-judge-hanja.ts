@@ -7,7 +7,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
-import { callLLM } from '../src/llm/provider.js';
+import { callLLM, llmCacheSuffix } from '../src/llm/provider.js';
 
 const argv = process.argv.slice(2);
 const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
@@ -28,7 +28,7 @@ const check = (o: any, ids: string[]) => {
 };
 for (let i = 0; i < items.length; i += batch) {
   const part = items.slice(i, i + batch), ids = part.map(x => x.id);
-  const hash = createHash('sha256').update(prompt + JSON.stringify(part) + model).digest('hex').slice(0, 12);
+  const hash = createHash('sha256').update(prompt + JSON.stringify(part) + model + llmCacheSuffix()).digest('hex').slice(0, 12);
   const runPath = `private/llm-runs/judge-hanja-${hash}.json`;
   let run: any;
   run = loadRun(runPath);
