@@ -4,7 +4,7 @@ import { pronounce } from './pronounce.js';
 import { meaningWarnings } from './meaning.js';
 
 export interface AvoidName { hangul: string; hanja?: string; relation: 'elder' | 'peer' }
-export interface CandidateInput { hangul: string; hanja: string; mine?: boolean; source?: string; hanjaNote?: { meaning: string; reason: string } }
+export interface CandidateInput { hangul: string; hanja: string; mine?: boolean; source?: string; hanjaNote?: { meaning: string; reason: string; wishFit?: number } }
 export interface Dolim { pos: 'middle' | 'last'; hangul: string; hanja: string }
 export interface CheckResult { eliminated: boolean; reasons: Note[]; warnings: Note[] }
 /** 돌림자 자리(가운데=이름 첫 글자, 끝=이름 끝 글자)에 그 한글이 있는가 */

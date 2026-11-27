@@ -31,11 +31,11 @@ export const toPicks = (out: HanjaPicksOutput): Record<string, string[]> =>
   Object.fromEntries(out.picks.map(x => [x.syllable, [...new Set(x.hanja)]]));
 
 /** 작명가 LLM 판단 ③(쌍): 이름마다 앞뒤 한자 뜻이 이어지는 쌍을 고른다 */
-export interface HanjaPair { hanja: string; meaning: string; reason: string }
+export interface HanjaPair { hanja: string; meaning: string; reason: string; /** 원하는 뜻에 맞는 정도 1~5(신청서에 원하는 뜻이 있을 때) */ wishFit?: number }
 export interface HanjaPairsOutput { names: { name: string; pairs: HanjaPair[] }[] }
 export const MAX_PAIRS = 5;
 
-export function validateHanjaPairs(out: any, names: string[], offered: Record<string, string[]>): string[] {
+export function validateHanjaPairs(out: any, names: string[], offered: Record<string, string[]>, opt: { wish?: boolean } = {}): string[] {
   if (!out || !Array.isArray(out.names)) return ['names 배열 없음'];
   const p: string[] = [];
   const seen = new Set<string>();
@@ -54,6 +54,7 @@ export function validateHanjaPairs(out: any, names: string[], offered: Record<st
       if (dup.has(h)) p.push(`같은 쌍 반복: ${n} ${h}`);
       dup.add(h);
       if (typeof pr.meaning !== 'string' || !pr.meaning.trim() || typeof pr.reason !== 'string' || !pr.reason.trim()) p.push(`뜻·이유 없음: ${n} ${h}`);
+      if (opt.wish && !(Number.isInteger(pr.wishFit) && pr.wishFit >= 1 && pr.wishFit <= 5)) p.push(`원하는 뜻 맞음 점수 오류: ${n} ${h}`);
     }
   }
   for (const n of names) if (!seen.has(n)) p.push(`빠진 이름: ${n}`);
@@ -62,20 +63,29 @@ export function validateHanjaPairs(out: any, names: string[], offered: Record<st
 
 /** 검증된 쌍 → 채점할 후보 목록 */
 export const pairsToCandidates = (out: HanjaPairsOutput) =>
-  out.names.flatMap(x => x.pairs.map(pr => ({ hangul: x.name, hanja: pr.hanja, hanjaNote: { meaning: pr.meaning, reason: pr.reason } })));
+  out.names.flatMap(x => x.pairs.map(pr => ({ hangul: x.name, hanja: pr.hanja, hanjaNote: { meaning: pr.meaning, reason: pr.reason, ...(pr.wishFit !== undefined ? { wishFit: pr.wishFit } : {}) } })));
+
+/** 원하는 뜻에 잘 맞는 짝(맞음 점수 min 이상)이 있는 이름은 그 짝만 남긴다. 없으면 모두 남긴다(사주·수리로 고름). */
+export function filterByWish(out: HanjaPairsOutput, min = 4): HanjaPairsOutput {
+  return { names: out.names.map(x => {
+    const good = x.pairs.filter(p => (p.wishFit ?? 0) >= min);
+    return { ...x, pairs: good.length ? good : x.pairs };
+  }) };
+}
 
 /** 같은 프롬프트로 여러 번 고른 짝을 합친다(합집합). 순서: 나온 횟수 많은 순 → 가장 앞선 순위 → 처음 나온 순. 뜻·이유는 처음 나온 것. */
 export function mergePairRuns(runs: HanjaPairsOutput[]): HanjaPairsOutput {
-  const by = new Map<string, Map<string, { pair: HanjaPair; count: number; best: number; seen: number }>>();
+  const by = new Map<string, Map<string, { pair: HanjaPair; count: number; best: number; seen: number; fits: number[] }>>();
   let seen = 0;
   for (const run of runs) for (const x of run.names) {
     const m = by.get(x.name) ?? new Map();
     by.set(x.name, m);
     x.pairs.forEach((pr, i) => {
       const e = m.get(pr.hanja);
-      if (e) { e.count++; e.best = Math.min(e.best, i); }
-      else m.set(pr.hanja, { pair: pr, count: 1, best: i, seen: seen++ });
+      if (e) { e.count++; e.best = Math.min(e.best, i); if (pr.wishFit !== undefined) e.fits.push(pr.wishFit); }
+      else m.set(pr.hanja, { pair: pr, count: 1, best: i, seen: seen++, fits: pr.wishFit !== undefined ? [pr.wishFit] : [] });
     });
   }
-  return { names: [...by].map(([name, m]) => ({ name, pairs: [...m.values()].sort((a, b) => b.count - a.count || a.best - b.best || a.seen - b.seen).map(e => e.pair) })) };
+  return { names: [...by].map(([name, m]) => ({ name, pairs: [...m.values()].sort((a, b) => b.count - a.count || a.best - b.best || a.seen - b.seen)
+    .map(e => (e.fits.length ? { ...e.pair, wishFit: Math.round(e.fits.reduce((x, y) => x + y, 0) / e.fits.length * 10) / 10 } : e.pair)) })) };
 }

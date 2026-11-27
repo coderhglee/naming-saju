@@ -80,3 +80,24 @@ test('여러 번 고른 짝을 합친다: 합집합, 여러 번 나온 짝 먼�
   expect(m.names.find(x => x.name === '서이')!.pairs[0].meaning).toBe('첫회');
   expect(m.names.find(x => x.name === '해윤')!.pairs.map(x => x.hanja)).toEqual(['海潤', '海玧']);
 });
+
+import { filterByWish } from '../src/llm/hanja.js';
+test('원하는 뜻이 있으면 짝마다 맞음 점수(1~5 정수)가 있어야 한다', () => {
+  const out = { names: [{ name: '서린', pairs: [{ hanja: '瑞潾', meaning: 'm', reason: 'r', wishFit: 4 }, { hanja: '書璘', meaning: 'm', reason: 'r' }] }] };
+  expect(validateHanjaPairs(out, ['서린'], offered2, { wish: true })).toContain('원하는 뜻 맞음 점수 오류: 서린 書璘');
+  expect(validateHanjaPairs(out, ['서린'], offered2)).toEqual([]);
+});
+test('여러 번 고른 짝의 원하는 뜻 맞음 점수는 평균', () => {
+  const m = mergePairRuns([
+    { names: [{ name: '서린', pairs: [{ hanja: '瑞潾', meaning: 'a', reason: 'r', wishFit: 5 }] }] },
+    { names: [{ name: '서린', pairs: [{ hanja: '瑞潾', meaning: 'b', reason: 'r', wishFit: 4 }] }] },
+  ]);
+  expect(m.names[0].pairs[0]).toMatchObject({ meaning: 'a', wishFit: 4.5 });
+});
+test('잘 맞는 짝(4 이상)이 있는 이름은 그 짝만 남기고, 없으면 모두 남긴다', () => {
+  const p = (h: string, f: number) => ({ hanja: h, meaning: 'm', reason: 'r', wishFit: f });
+  const f = filterByWish({ names: [{ name: '서린', pairs: [p('瑞潾', 5), p('書璘', 2), p('瑞璘', 4)] }, { name: '서온', pairs: [p('瑞溫', 3), p('書溫', 2)] }] });
+  expect(f.names[0].pairs.map(x => x.hanja)).toEqual(['瑞潾', '瑞璘']);
+  expect(f.names[1].pairs.map(x => x.hanja)).toEqual(['瑞溫', '書溫']);
+  expect(pairsToCandidates(f)[0].hanjaNote).toMatchObject({ wishFit: 5 });
+});
