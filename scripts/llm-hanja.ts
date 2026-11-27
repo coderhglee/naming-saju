@@ -8,7 +8,7 @@
  * 개인정보: 성별과 한자 후보(적합도 숫자 포함)만 보낸다. 생년월일시·이름·가족은 보내지 않는다.
  */
 import { createHash } from 'node:crypto';
-import { firstWrite } from '../src/llm/claude-cli.js';
+import { firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runPipeline, sexOf } from '../src/pipeline.js';
@@ -31,19 +31,19 @@ if (empty.length) console.error(`후보 한자가 없는 음절: ${empty.join(' 
 const input = { sex: sexOf(nInput.gender), syllables: syls.filter(s => options[s].length).map(s => ({ syllable: s, options: options[s] })) };
 const offered = Object.fromEntries(input.syllables.map(x => [x.syllable, x.options.map(o => o.hanja)]));
 const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + tag).digest('hex').slice(0, 12);
-mkdirSync('private/llm-runs', { recursive: true });
+if (!incognito()) mkdirSync('private/llm-runs', { recursive: true });
 const runPath = `private/llm-runs/hanja-${hash}.json`;
 
 function call(inp: typeof input) {
-  const raw = execFileSync('claude', ['-p', JSON.stringify(inp), '--system-prompt', prompt, '--model', model, '--output-format', 'json', '--max-turns', '1'],
+  const raw = execFileSync('claude', ['-p', JSON.stringify(inp), '--system-prompt', prompt, '--model', model, '--output-format', 'json', '--max-turns', '1', '--no-session-persistence'],
     { env: { ...process.env, ANTHROPIC_API_KEY: '' }, maxBuffer: 64 << 20, timeout: 900_000 }).toString('utf8');
   const res = JSON.parse(raw);
   const text = String(res.result).replace(/^```(?:json)?\s*|\s*```$/g, '');
   return { output: JSON.parse(text), model: Object.keys(res.modelUsage ?? {}) };
 }
 let run: any;
-if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
-else {
+run = loadRun(runPath);
+if (!run) {
   const r = call(input);
   run = { task: 'hanja', promptFile, requestedModel: model, tag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPicks(r.output, offered) };
   run = firstWrite(runPath, run);
@@ -56,7 +56,7 @@ for (let i = 0; i < 2 && run.problems.length && run.problems.every((x: string) =
   run.output.picks.push(...add);
   run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: any) => x.syllable) }];
   run.problems = validateHanjaPicks(run.output, offered);
-  writeFileSync(runPath, JSON.stringify(run, null, 1));
+  saveRun(runPath, run);
 }
 if (run.problems.length) { console.error('검증 실패:', run.problems.slice(0, 10)); process.exit(1); }
 const picks = toPicks(run.output);

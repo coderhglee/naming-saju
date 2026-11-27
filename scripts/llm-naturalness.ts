@@ -8,7 +8,7 @@
  * 개인정보: 성·성별·출생 연도만 보낸다.
  */
 import { createHash } from 'node:crypto';
-import { firstWrite } from '../src/llm/claude-cli.js';
+import { firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gradeOf } from '../src/llm/namer.js';
@@ -41,15 +41,15 @@ function validate(out: any): string[] {
 }
 
 function call(inp: typeof input) {
-  const raw = execFileSync('claude', ['-p', JSON.stringify(inp), '--system-prompt', prompt, '--model', model, '--output-format', 'json', '--max-turns', '1'],
+  const raw = execFileSync('claude', ['-p', JSON.stringify(inp), '--system-prompt', prompt, '--model', model, '--output-format', 'json', '--max-turns', '1', '--no-session-persistence'],
     { env: { ...process.env, ANTHROPIC_API_KEY: '' }, maxBuffer: 64 << 20, timeout: 600_000 }).toString('utf8');
   const res = JSON.parse(raw);
   const text = String(res.result).replace(/^```(?:json)?\s*|\s*```$/g, '');
   return { output: JSON.parse(text), model: Object.keys(res.modelUsage ?? {}) };
 }
 let run: any;
-if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
-else {
+run = loadRun(runPath);
+if (!run) {
   const r = call(input);
   run = { task: 'naturalness', promptFile, requestedModel: model, tag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validate(r.output) };
   run = firstWrite(runPath, run);
@@ -62,7 +62,7 @@ for (let i = 0; i < 2 && run.problems.length && run.problems.every((x: string) =
   run.output.ratings.push(...add);
   run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: Rating) => x.name) }];
   run.problems = validate(run.output);
-  writeFileSync(runPath, JSON.stringify(run, null, 1));
+  saveRun(runPath, run);
 }
 if (run.problems.length) { console.error('검증 실패:', run.problems.slice(0, 10)); process.exit(1); }
 const ratings = Object.fromEntries((run.output.ratings as Rating[]).map(r => [r.name, { grade: r.grade ?? gradeOf(r.score!), ...(r.score !== undefined ? { score: r.score } : {}), reason: r.reason, model: String(run.model) }]));

@@ -6,7 +6,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { callClaude, firstWrite } from '../src/llm/claude-cli.js';
+import { callClaude, firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
 
 const argv = process.argv.slice(2);
 const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
@@ -30,8 +30,8 @@ for (let i = 0; i < items.length; i += batch) {
   const hash = createHash('sha256').update(prompt + JSON.stringify(part) + model).digest('hex').slice(0, 12);
   const runPath = `private/llm-runs/judge-hanja-${hash}.json`;
   let run: any;
-  if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
-  else {
+  run = loadRun(runPath);
+  if (!run) {
     const r = callClaude(prompt, { items: part }, model);
     run = { task: 'judge-hanja', model: r.model, hash, input: part, output: r.output, problems: check(r.output, ids) };
     run = firstWrite(runPath, run);
@@ -41,7 +41,7 @@ for (let i = 0; i < items.length; i += batch) {
     const r = callClaude(prompt, { items: part.filter(x => miss.includes(x.id)) }, model);
     run.output.ratings.push(...(r.output.ratings ?? []).filter((x: any) => miss.includes(x.id)));
     run.problems = check(run.output, ids);
-    writeFileSync(runPath, JSON.stringify(run, null, 1));
+    saveRun(runPath, run);
   }
   if (run.problems.length) { console.error('검증 실패:', run.problems.slice(0, 10)); process.exit(1); }
   for (const r of run.output.ratings) out[r.id] = { score: r.score, reason: r.reason };

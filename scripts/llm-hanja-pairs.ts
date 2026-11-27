@@ -16,7 +16,7 @@ import { runPipeline, sexOf } from '../src/pipeline.js';
 import { offerHanja } from '../src/data/hanja-offer.js';
 import { meaningOf } from '../src/name/meaning.js';
 import { dropInvalidPairs, filterByWish, mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
-import { callClaude, firstWrite } from '../src/llm/claude-cli.js';
+import { callClaude, firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
 import type { NamingInput } from '../src/types.js';
 
 const argv = process.argv.slice(2);
@@ -40,7 +40,7 @@ const opts = (s: string) => {
 const names = allNames.filter(n => [...n].every(s => opts(s).length));
 const dropped = allNames.filter(n => !names.includes(n));
 if (dropped.length) console.error(`쓸 한자가 없는 음절이 있어 뺀 이름: ${dropped.join(' ')}`);
-mkdirSync('private/llm-runs', { recursive: true });
+if (!incognito()) mkdirSync('private/llm-runs', { recursive: true });
 
 const runs: string[] = [];
 const outs: HanjaPairsOutput[] = [];
@@ -55,8 +55,8 @@ for (let rr = 0; rr < nRuns; rr++) {
     const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + rtag).digest('hex').slice(0, 12);
     const runPath = `private/llm-runs/hanja-pairs-${hash}.json`;
     let run: any;
-    if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
-    else {
+    run = loadRun(runPath);
+    if (!run) {
       const r = callClaude(prompt, input, model);
       run = { task: 'hanja-pairs', promptFile, requestedModel: model, tag: rtag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPairs(r.output, part, offered, { wish: !!input.wish }) };
       run = firstWrite(runPath, run);
@@ -67,7 +67,7 @@ for (let rr = 0; rr < nRuns; rr++) {
       run.output = d.out;
       run.dropped = [...(run.dropped ?? []), ...d.dropped];
       run.problems = validateHanjaPairs(run.output, part, offered, { wish: !!input.wish });
-      writeFileSync(runPath, JSON.stringify(run, null, 1));
+      saveRun(runPath, run);
       if (d.dropped.length) console.error(`버린 짝(run ${hash}): ${d.dropped.join(', ')}`);
     }
     for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); k++) {
@@ -77,7 +77,7 @@ for (let rr = 0; rr < nRuns; rr++) {
       run.output.names.push(...add);
       run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: any) => x.name) }];
       run.problems = validateHanjaPairs(run.output, part, offered, { wish: !!input.wish });
-      writeFileSync(runPath, JSON.stringify(run, null, 1));
+      saveRun(runPath, run);
     }
     if (run.problems.length) { console.error(`검증 실패(run ${hash}):`, run.problems.slice(0, 10)); process.exit(1); }
     out.names.push(...run.output.names);
