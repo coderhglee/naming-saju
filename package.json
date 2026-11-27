@@ -1,6 +1,5 @@
 {
-  "name": "vite-react-template",
-  "description": "A template for building a React application with Vite, Hono, and Cloudflare Workers",
+  "name": "naming-saju",
   "cloudflare": {
     "label": "Vite React Template",
     "products": [
@@ -14,7 +13,9 @@
   "dependencies": {
     "hono": "4.11.1",
     "react": "19.2.1",
-    "react-dom": "19.2.1"
+    "react-dom": "19.2.1",
+    "@fullstackfamily/manseryeok": "1.3.0",
+    "manseryeok": "2.0.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.52.1",
@@ -30,7 +31,9 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.48.0",
     "vite": "^7.0.0",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.168.0",
+    "tsx": "4.23.15",
+    "vitest": "5.1.2"
   },
   "private": true,
   "scripts": {
@@ -40,7 +43,10 @@
     "deploy": "wrangler deploy",
     "dev": "vite",
     "lint": "eslint .",
-    "preview": "npm run build && vite preview"
+    "preview": "npm run build && vite preview",
+    "test": "vitest run",
+    "typecheck:naming": "tsc --noEmit -p tsconfig.naming.json",
+    "build:unihan": "tsx scripts/build-unihan.ts"
   },
   "type": "module"
 }

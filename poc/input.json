@@ -1,0 +1,109 @@
+{
+ "birth": {
+  "calendar": "solar",
+  "year": 2024,
+  "month": 5,
+  "day": 1,
+  "hour": 9,
+  "minute": 0
+ },
+ "gender": "남",
+ "birthOrder": "첫째",
+ "surname": {
+  "hangul": "김",
+  "hanja": "金",
+  "bongwan": "김해"
+ },
+ "parents": [
+  "김철수",
+  "이영희"
+ ],
+ "avoid": [
+  {
+   "hangul": "김영수",
+   "hanja": "金永洙",
+   "relation": "elder"
+  },
+  {
+   "hangul": "민준",
+   "relation": "peer"
+  }
+ ],
+ "candidates": [
+  {
+   "hangul": "재원",
+   "hanja": "材元"
+  },
+  {
+   "hangul": "주원",
+   "hanja": "柱元"
+  },
+  {
+   "hangul": "동건",
+   "hanja": "東建"
+  },
+  {
+   "hangul": "우림",
+   "hanja": "宇林"
+  },
+  {
+   "hangul": "건우",
+   "hanja": "建宇"
+  },
+  {
+   "hangul": "준영",
+   "hanja": "俊榮"
+  },
+  {
+   "hangul": "현우",
+   "hanja": "炫宇"
+  },
+  {
+   "hangul": "동현",
+   "hanja": "東炫"
+  },
+  {
+   "hangul": "민혁",
+   "hanja": "旻赫"
+  },
+  {
+   "hangul": "지원",
+   "hanja": "志遠"
+  },
+  {
+   "hangul": "승현",
+   "hanja": "承炫"
+  },
+  {
+   "hangul": "도윤",
+   "hanja": "道潤"
+  },
+  {
+   "hangul": "서준",
+   "hanja": "瑞俊"
+  },
+  {
+   "hangul": "영준",
+   "hanja": "榮俊"
+  }
+ ],
+ "_note": "PoC 입력: 가상 신청서 + 세션 LLM(Claude)이 제안한 후보 14개",
+ "narratives": [
+  {
+   "candidateId": "현우/炫宇",
+   "text": "억부 해석에서는 木이 용신인데 宇가 木 자원오행이라 이를 보완하고, 炫은 종격 가정 해석에서 쓰이는 火 글자라 두 해석 모두에서 37.07점, 36.67점으로 고르게 높습니다. 다만 기준 A의 수리는 흉으로 나옵니다."
+  },
+  {
+   "candidateId": "동현/東炫",
+   "text": "東(木)에서 炫(火)으로 상생이 이어지고, 기준 A에서도 4격이 모두 길수이며 초성 배열이 길격이라 기준 A와 B가 모두 양호한 후보입니다. 억부 해석 44점, 종격 가정 해석 34점입니다."
+  },
+  {
+   "candidateId": "영준/榮俊",
+   "text": "榮이 용신 木을 강하게 보완하지만, 웃어른 이름과 글자가 겹쳐 피휘 경고가 붙었습니다."
+  },
+  {
+   "candidateId": "서준/瑞俊",
+   "text": "水가 용신이라 瑞俊은 아주 좋은 이름입니다. 총점 95점입니다."
+  }
+ ]
+}

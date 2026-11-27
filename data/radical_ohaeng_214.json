@@ -1,0 +1,3190 @@
+[
+ {
+  "stroke_group": 1,
+  "radical_chars": "一",
+  "kangxi_no": [
+   1
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "水弱",
+  "raw": "① ⼀(한 일): ⽔弱, ⼀은 시작,15) 명리학에서 1은 ⽔.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 1,
+  "radical_chars": "丨",
+  "kangxi_no": [
+   2
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "②丨(뚫을 곤): 불명. 관통함을 의미한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 1,
+  "radical_chars": "丶",
+  "kangxi_no": [
+   3
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "③ 丶(점 주): ⽊弱, 등잔 속에서 불이 붙는 심지(하영삼, 2016). 서 자원 오행을 배속하겠다. 자원의 1차 자료인 원전(元典)을 연구한 한자학, 중문학 계의 선행 논저를 2차 자료로 삼아 학제 간 융합연구로써 자원 오행을 배속하였음을 밝히며 선행논저의 저 자에게 감사의 마음을 전한다. 현, 11획, ⽕). 한자 획수와 한자 오행은 무관하다. 그러므로 ⽊은 3, 8임에도 ⽊1,2라 하면서 1, 2, 11, 12, 21, 22획인 모든 한자를 ⽊이라 하는 방식인 획수 오행법은 사라져야 한다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 1,
+  "radical_chars": "丿",
+  "kangxi_no": [
+   4
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "④ 丿(삐침 별): 불명, 획을 말함. 지사 문자(하영삼, 2016). 지사 문자는 오행 불명.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 1,
+  "radical_chars": "乙",
+  "kangxi_no": [
+   5
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "木强",
+  "raw": "⑤ ⼄(새, 둘째 천간 을): ⽊强, 천간 ⼄, 『說⽂解字』: “식물이 땅을 비집고 올라오는 모양이다.”라 하였다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木強"
+ },
+ {
+  "stroke_group": 1,
+  "radical_chars": "亅",
+  "kangxi_no": [
+   6
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中",
+  "status": "assigned",
+  "label": "金中",
+  "raw": "⑥ 亅(갈고리 궐): ⾦中, 굽은 쇠가 거꾸로 된 것이다.16) 현재 안 쓰임.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "二",
+  "kangxi_no": [
+   7
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "① ⼆(두 이): ⽕弱, 숫자 2는 ⽕이다.17)",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "亠",
+  "kangxi_no": [
+   8
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "② 亠(두돼지해밑 두): 불명, 뜻이 없다. 지사 문자는 오행이 모호하다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "人·亻",
+  "kangxi_no": [
+   9
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "火",
+  "raw": "③ ⼈·亻(사람 인): ⽕, 서 있는 사람의 측면이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火中"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "儿",
+  "kangxi_no": [
+   10
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "火",
+  "raw": "④ 儿(사람 인): ⽕, ⼈과 같다. 예) 允(진실로 윤, ⽕)",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "入",
+  "kangxi_no": [
+   11
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑤ ⼊(들 입): 불명, “금문: 동굴 입구”(하영삼, 2016), “소전: 초목 뿌리가 땅으로 들어감”18)",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "八",
+  "kangxi_no": [
+   12
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "數 3· 8은 木이니 오행은 木弱",
+  "raw": "⑥ ⼋(여덟 팔): 數 3· 8은 ⽊이니 오행은 ⽊弱.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "冂",
+  "kangxi_no": [
+   13
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑦ 冂(먼데 경): ⼟, 수도에서 멀리 떨어진 곳(지역)이다.19)",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "冖",
+  "kangxi_no": [
+   14
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑧ 冖(덮을 멱): ⽊, 수건 같은 것. 물건을 덮은 모습이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "冫",
+  "kangxi_no": [
+   15
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "水强",
+  "raw": "⑨ 冫(얼음 빙): ⽔强, 얼음(하영삼, 2016). 재질은 ⽔. 조열한 사주 용 한자이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水強"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "几",
+  "kangxi_no": [
+   16
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑩ 几(안석 궤): ⽊, 앉아 기댈 수 있도록 고안된 탁자이다 (하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "凵",
+  "kangxi_no": [
+   17
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑪ 凵(입벌릴 감): ⼟, 땅을 판 구덩이의 모습이다 (하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "刀·刂",
+  "kangxi_no": [
+   18
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑫ ⼑·刂(칼 도): ⾦, 칼이나 칼 모양의 무기이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "力",
+  "kangxi_no": [
+   19
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "weak_or_unclear",
+  "label": "土 미약 또는 불명",
+  "raw": "⑬ ⼒(힘 력): ⼟ 미약 또는 불명, 쟁기로 논밭을 끄는 힘(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土弱"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "勹",
+  "kangxi_no": [
+   20
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑭ 勹(쌀 포): ⽕弱. 태아를 임신한 사람의 측면 모습이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "匕",
+  "kangxi_no": [
+   21
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑮ ⼔(비수 비): ⾦, 숟가락처럼 생긴 짧고 작은 칼(하영삼, 2016)이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "匚",
+  "kangxi_no": [
+   22
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "⑯ 匚(상자 방): ⽊弱. 물건을 넣어둘 네모형 상자이다(하영삼, 2016: 42).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "匸",
+  "kangxi_no": [
+   23
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "⑰ 匸(감출 혜): ⽊弱. 본의(本義)는 위의 匚(상자 방)과 같다. 의 작명가 일부가 2를 ⽊이라 하면서 2획, 12획, 22획을 무조건 ⽊이라고 하는 것은 어불성설 이며 사라져야 할 오류이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "十",
+  "kangxi_no": [
+   24
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "土弱",
+  "raw": "⑱ ⼗(열 십): ⼟弱, 5·10은 ⼟.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "卜",
+  "kangxi_no": [
+   25
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑲ ⼘(점 복): 불명, 거북 껍질이 태워져 갈라진 모양이다.20)",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "卩",
+  "kangxi_no": [
+   26
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑳ 卩(병부 절): ⽕弱, 꿇어 않은 사람, 사람을 복종시킴(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "厂",
+  "kangxi_no": [
+   27
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "㉑ 厂(기슭 엄): ⼟. 바위가 돌출한 흙 언덕이나 기슭이다(이춘구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "厶",
+  "kangxi_no": [
+   28
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "오행 불명",
+  "raw": "㉒ 厶(사사로울 사): 오행 불명, 지사 문자이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 2,
+  "radical_chars": "又",
+  "kangxi_no": [
+   29
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "오행 불명",
+  "raw": "㉓ ⼜(또 우): 오행 불명, 손가락을 측면에서 본 것이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "口",
+  "kangxi_no": [
+   30
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "① ⼝(입 구): ⼟. 한의학의 ‘五官’에서 ‘입’의 오행은 ⼟.이다. 『훈민정음해례』에서는 ⼝과 같은 ‘ㅁ’에 대해 ‘사방의 땅이 광대한 모양’이라 하였다(김만태, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土弱"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "囗",
+  "kangxi_no": [
+   31
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "② 囗(나라 국): ⼟. 네모반듯하게 쌓은 성이자 넓은 땅이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "土",
+  "kangxi_no": [
+   32
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "土强",
+  "raw": "③ ⼟(흙 토): ⼟强. 흙을 뭉쳐 세운 모습(하영삼, 2016). ⼰⼟이다(이재승, 2020).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "士",
+  "kangxi_no": [
+   33
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "④ ⼠(선비 사): ⽕弱, 능히 일을 맡을 수 있는 사람·법관·남성(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "夂",
+  "kangxi_no": [
+   34
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑤ 夂(뒤쳐서 올 치): ⼟, ‘(길을)걸어오다’의 의미를 가진 한자는 ⼟ 오행이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "夊",
+  "kangxi_no": [
+   35
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑥ 夊(천천히 걸어올 쇠): ⼟, ‘걷다’ 의미의 한자는 오행이 ⼟.21)",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "夕",
+  "kangxi_no": [
+   36
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "⑦ ⼣(저녁 석): ⽔, 달이 떠오르는 시간, 음기·어둠이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "大",
+  "kangxi_no": [
+   37
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "火",
+  "raw": "⑧ ⼤(큰 대): ⽕. 팔·다리를 벌린 큰 사람의 정면 모습이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "女",
+  "kangxi_no": [
+   38
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "土弱",
+  "raw": "⑨ ⼥(계집 녀): ⼟弱, 여성은 인류의 기원, 생산성을 가졌다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土弱"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "子",
+  "kangxi_no": [
+   39
+  ],
+  "ohaeng": [
+   "水",
+   "火"
+  ],
+  "strength": "",
+  "status": "conditional",
+  "label": "水 또는 火",
+  "raw": "⑩ ⼦(아들 자): ⽔ 또는 ⽕. 육십갑자의 지지(地⽀)면 ⽔, ‘아이’나 ‘자손’을 의미하면 사람이니 ⽕弱으로 본다. 예) 孝: 효도 효(⽕), 孫: 손자 손(⽕).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "宀",
+  "kangxi_no": [
+   40
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑪ 宀(집 면): ⽊. 고대가옥(주택)의 형상을 말한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "寸",
+  "kangxi_no": [
+   41
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑫ ⼨(마디 촌: 불명. 손의 마디를 말한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "小",
+  "kangxi_no": [
+   42
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "金弱",
+  "raw": "⑬ ⼩(작을 소): ⾦弱, 갑골문, 작은 모래알(하영삼, 2016). ‘작음’의 상징.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "尣",
+  "kangxi_no": [
+   43
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑭ 尣(절음발이 왕): 불명, 다리 한쪽이 불구이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "尸",
+  "kangxi_no": [
+   44
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑮ ⼫(시체 시): 불명. 몸이 굽은 시체, 추후 ‘시동(⼫童)’ 뜻 파생(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "屮",
+  "kangxi_no": [
+   45
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑱ 屮(왼손 좌): 불명.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "山",
+  "kangxi_no": [
+   46
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "土强",
+  "raw": "⑲ ⼭(뫼 산): ⼟强. 戊⼟의 물상이다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "川",
+  "kangxi_no": [
+   47
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "水强",
+  "raw": "⑯ 川(내 천): ⽔强, 언덕 사이로 흐르는 일종의 강이다(하영삼, 2016). (여름 하, ⽇이 부수니 태양의 의미)이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "工",
+  "kangxi_no": [
+   48
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑰ ⼯(장인 공): ⽕弱, 콤파스·곡척에 능란한 사람(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火弱"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "己",
+  "kangxi_no": [
+   49
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "己土 (본문은 오행명 없이 \"己土\"로 서술)",
+  "raw": "⑳ ⼰(몸 기): 6번째 천간. ⼰⼟[곡식, 화초를 기르는 음토]이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "巾",
+  "kangxi_no": [
+   50
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "㉑ ⼱(수건 건): ⽊, 허리에 차는 수건이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "干",
+  "kangxi_no": [
+   51
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "㉒ ⼲(방패 간): ⽊弱, 대나무 낱개를 말한다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木弱"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "幺",
+  "kangxi_no": [
+   52
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "㉓ 幺(작을 요): ⽊, 갑골문에서 작은 ‘실타레’를 ‘幺’라 한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "广",
+  "kangxi_no": [
+   53
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "㉔ 广(집 엄): ⽊, 한쪽 벽면이 산·바위에 기대게 지은 집이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "廴",
+  "kangxi_no": [
+   54
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "㉕ 廴(길게 걸을 인): ⼟. 걸음이 이어지게 길을 가다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "廾",
+  "kangxi_no": [
+   55
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉖ 廾(두손마주잡을 공): 불명. 두 손을 공손히 모으는 일(이충구, 1998)이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "弋",
+  "kangxi_no": [
+   56
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "㉗ 弋(말뚝 익): ⾦, 말뚝을 말한다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "弓",
+  "kangxi_no": [
+   57
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉘ ⼸(활 궁): 불명. 화살 쏘는 도구인 활(하영삼, 2016). 재질 특정이 어렵다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "⺕",
+  "kangxi_no": [
+   58
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "오행 모호",
+  "raw": "㉙ ⺕(돼지머리 계): 오행 모호. 돼지머리이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "彡",
+  "kangxi_no": [
+   59
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉚ 彡(터럭 삼): 불명. 인간·동물의 털(하영삼, 2016). 장식·무늬로 의미 확장. ※필자 註: 彬(빛날 빈)은 오행이 모호한 彡이 부수이므로 彬을 ⽕라고 할 수 없다. 따 라서 자원 오행 배속의 12원칙(이재승, 2019c) 중 10번째에 의해, 彬의 부수 아닌 다른 성분에 林(수풀 림)이 있고 林은 ⽊이 강하니 중간 정도의 ⽊性으로 본다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 3,
+  "radical_chars": "彳",
+  "kangxi_no": [
+   60
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "㉛ 彳(조금 걸을 척): ⼟. ‘사람이 오가는 사거리’를 말한 ⾏에서 우측 생략함(하영삼, 彳이 부수인 모든 한자를 ⽕로 배속하는 오류가 있다. ‘부수의 부수’라는 개념은 없다. ‘길을 가다’류의 부수 오행은 ⼟이니 彳이 부수인 한자의 자원오행은 ⼟이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "心·忄",
+  "kangxi_no": [
+   61
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "火",
+  "raw": "① ⼼·忄(마음 심): ⽕. 심장 모양을 본뜬 것(하영삼, 2016). 심장은 ⽕이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火中"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "戈",
+  "kangxi_no": [
+   62
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "② ⼽(창 과): ⾦. 갑골문에서 낫과 창을 말하였다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "戶",
+  "kangxi_no": [
+   63
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "③ ⼾(지게 호): ⽊. 갑골문, ‘외짝 문’(하영삼, 2016). 서민의 집을 표현.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "手·扌",
+  "kangxi_no": [
+   64
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "weak_or_unclear",
+  "label": "불명 또는 木 미약",
+  "raw": "④ ⼿·扌(손 수): 불명 또는 ⽊ 미약. 구부린 다섯 손가락이 마치 나뭇가지 형상과 유사 하다는 의미가 있다(하영삼, 2016). 사실상 ⽊ 기운이 미미하다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木弱"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "支",
+  "kangxi_no": [
+   65
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑤ ⽀(지탱할지): ⽊. “반쪽 ⽵을 따라서 가지 치는 일이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "攵·攴",
+  "kangxi_no": [
+   66
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑥ 攵·攴(칠 복): ⽊. 손에 막대나 연장을 들고 무언가를 치는 모습이다(하영삼, 2016). 주로 훈육용 회초리나 몽둥이로 사람을 치는 모습으로 쓰인다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "文",
+  "kangxi_no": [
+   67
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "⑦ ⽂(글월 문): ⽊弱. 사람 가슴에 문신‘한 무늬’의 뜻으로 쓴 해서체(楷書體)22)이다. 문자, 문학으로 의미가 확장되었다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木弱"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "斗",
+  "kangxi_no": [
+   68
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "⑧ ⽃(말 두): ⽊弱, 술을 퍼 올리는 국자 모양의 용기(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "斤",
+  "kangxi_no": [
+   69
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑨ ⽄(도끼 근): ⾦. 갑골문, 자귀(날이 가로 모양인 도끼)이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "方",
+  "kangxi_no": [
+   70
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑩ ⽅(모방): ⼟, 갑골문에서는 흙이 농기구로 갈아엎어지는 모습을 표현했고 땅은 주로 네모졌기에 네모난 땅의 가장자리를 의미했다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "无",
+  "kangxi_no": [
+   71
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑪ ⽆(없을 무): 불명.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "日",
+  "kangxi_no": [
+   72
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "火强",
+  "raw": "⑫ ⽇(날 일): ⽕强. 태양이니 천간 丙⽕와 같다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火強"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "曰",
+  "kangxi_no": [
+   73
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "土弱",
+  "raw": "⑬ ⽈(가로 왈): ⼟弱. 입에서 말이 나오는 모양(하영삼, 2016). ‘입’ 오행은 ⼟.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "月",
+  "kangxi_no": [
+   74
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑭ ⽉(달 월): ⽕弱. 반달, 태양 빛을 달 1/2에서 반사하는 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "木",
+  "kangxi_no": [
+   75
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "木强",
+  "raw": "⑮ ⽊(나무 목): ⽊强, 곧 수목(樹⽊)을 일컫는다(이충구, 1998). 천간 甲⽊의 물상에 해당한다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木強"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "欠",
+  "kangxi_no": [
+   76
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "土弱",
+  "raw": "⑯ ⽋(하품 흠): ⼟弱, 입으로 ‘하품’하는 모습 상형(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "止",
+  "kangxi_no": [
+   77
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑰ ⽌(발 지): ⼟. 사람의 발을 세 발가락 위주로 그린 상형(하영삼, 2016). 발이 땅위 를 가다 그침을 반복하는 모습과 관계가 있다(‘길을 가다.’류 부수).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "歹",
+  "kangxi_no": [
+   78
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑱ 歹(뼈 부서질 알): ⾦. 앙상하게 남은 뼈를 그렸다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "殳",
+  "kangxi_no": [
+   79
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑲ 殳(창 수): ⾦. 갑골문, 손에 뾰족한 창을 든 모습이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "母",
+  "kangxi_no": [
+   80
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "⑳ 母(어미 모): ⽔. 어머니의 젖이고 두 점은 유방이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "比",
+  "kangxi_no": [
+   81
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "㉒ ⽐(견줄 비): ⽕弱. 두 사람이 나란히 선 모습이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火中"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "毛",
+  "kangxi_no": [
+   82
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉓ ⽑(털 모): 불명. 눈썹·머리털과 짐승의 털이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "氏",
+  "kangxi_no": [
+   83
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "㉔ ⽒(성씨 씨): ⽕弱. 갑골문, 허리 숙여 물건을 든 사람(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "气",
+  "kangxi_no": [
+   84
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "㉕ 气(기운 기): ⽔. 세 가닥의 구름 띠가 하늘에 퍼진 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水中"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "水·氵·氺",
+  "kangxi_no": [
+   85
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "水强",
+  "raw": "㉖ ⽔·氵·氺(물 수): ⽔强. 흘러가는 물을 상형(진태하, 2016). 氵는 주로 陽 천간 壬 의 물상이다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水強"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "火·灬",
+  "kangxi_no": [
+   86
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "火强",
+  "raw": "㉗ ⽕·灬(불화): ⽕强, 넘실거리고 훨훨 타오르는 불꽃(하영삼, 2016). 천간 丁이다(이 재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火強"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "爪",
+  "kangxi_no": [
+   87
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "金弱",
+  "raw": "㉘ ⽖(손톱 조): ⾦弱, ‘새 발톱’이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金弱"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "父",
+  "kangxi_no": [
+   88
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "㉔ ⽗(아비 부): ⾦. 사냥·전쟁을 위해 돌도끼를 쥔 남성이 아버지로 분화(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "爻",
+  "kangxi_no": [
+   89
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "㉕ ⽘(효 효): ⽊. 실이나 새끼를 교차해 짜거나 매듭짓는 면직물(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "爿",
+  "kangxi_no": [
+   90
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "㉖ 爿(나무조각 장): ⽊. 나무로 만든 침상을 말한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "片",
+  "kangxi_no": [
+   91
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "㉗ ⽚(나무조각 편): ⽊. 나무를 절반으로 쪼개 놓은 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "牙",
+  "kangxi_no": [
+   92
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "㉘ ⽛(어금니 아): ⾦. 어금니의 위와 아래가 맞물린 형상(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金弱"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "牛",
+  "kangxi_no": [
+   93
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉙ ⽜(소 우): 불명, 자세히 관찰하면 사실 소의 머리를 상형(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 4,
+  "radical_chars": "犬·犭",
+  "kangxi_no": [
+   94
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉚ ⽝·犭(개 견): 불명. 앞발이 높은 다리가 있는 개나 사냥개(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "玄",
+  "kangxi_no": [
+   95
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "① ⽞(검을 현): ⽊. ⽞은 幺(요)의 변형, 검붉은 실타래(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "玉·王",
+  "kangxi_no": [
+   96
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "金强",
+  "raw": "② ⽟·王(구슬 옥): ⾦强. 더없이 보배로운 길상(吉祥)의 상징(하영삼, 2016). 신금에 해당한다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金強"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "瓜",
+  "kangxi_no": [
+   97
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "③ ⽠(오이 과): ⽊. 참외·오이 등 열매가 넝쿨에 달린 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "瓦",
+  "kangxi_no": [
+   98
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "④ ⽡(기와 와): ⼟. 흙을 불에 구어 만든 것들을 의미한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": null,
+  "radical_chars": "甘",
+  "kangxi_no": [
+   99
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "missing_in_paper",
+  "label": "논문에 항목 없음",
+  "raw": "",
+  "source": "-"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "生",
+  "kangxi_no": [
+   100
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑤ ⽣(날 생): ⽊. 갑골문, 땅 위로 솟는 싹의 모습을 그렸다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "用",
+  "kangxi_no": [
+   101
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "金弱",
+  "raw": "⑥ ⽤(쓸 용): ⾦弱, 가운데 ⼘, 나머지가 뼈니 점복에 쓰던 뼈(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "田",
+  "kangxi_no": [
+   102
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "土强",
+  "raw": "⑦ ⽥(밭 전): ⼟强. 경작지이다(하영삼, 2016). ⼰⼟에 해당한다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": null,
+  "radical_chars": "疋",
+  "kangxi_no": [
+   103
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "missing_in_paper",
+  "label": "논문에 항목 없음",
+  "raw": "",
+  "source": "-"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "疒",
+  "kangxi_no": [
+   104
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑧ 疒(병들어 기댈 녘): 불명, 病(병 병) 등 인명 부적합한 질병 의미 부수.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "癶",
+  "kangxi_no": [
+   105
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "土弱",
+  "raw": "⑨ 癶(등질 발): ⼟弱. 발(⽌)이 서로 반대 방향으로 놓인 모습으로 이 때문에 ‘떨어지 다’, ‘멀어지다’의 뜻이 나왔다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "白",
+  "kangxi_no": [
+   106
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑩ ⽩(흴 백): ⾦. 오색(五⾊) 중 백색은 ⾦의 색상이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "皮",
+  "kangxi_no": [
+   107
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑪ ⽪(가죽 피): ⾦. ‘짐승의 가죽을 벗겨 채취하는 것’이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "皿",
+  "kangxi_no": [
+   108
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑫ ⽫(그릇 명): 불명, ‘음식의 용기’이다(진태하, 2016). 재질 특정이 어렵다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "目",
+  "kangxi_no": [
+   109
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑬ ⽬(눈 목): ⽊. 눈을 상형, 한의학에서 간(肝, ⽊)이 관장하니 ⽊이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "矛",
+  "kangxi_no": [
+   110
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑭ ⽭(창 모): ⾦. 끝이 뾰족하고 세모진 창의 모양이다(진태하, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "矢",
+  "kangxi_no": [
+   111
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑮ ⽮(화살 시): ⾦. 화살의 모양을 그린 글자이다(진태하, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "石",
+  "kangxi_no": [
+   112
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "金强",
+  "raw": "⑯ ⽯(돌 석): ⾦强, 벼랑에 있는 돌이다(하영삼, 2016). ⾟⾦이다(이재승, 2022b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金強"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "示",
+  "kangxi_no": [
+   113
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑰ ⽰(보일 시): ⽊, 제사를 지내는 사당 (…) 이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "禸",
+  "kangxi_no": [
+   114
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑱ 禸(짐승발자국 유): 불명, 『설문해자』, 짐승 발자국이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "禾",
+  "kangxi_no": [
+   115
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "木强",
+  "raw": "⑲ ⽲(벼 화): ⽊强. 아름다운 곡식이다. (…) 아래는 ⽊, 위 획은 이삭(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木強"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "穴",
+  "kangxi_no": [
+   116
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑳ ⽳(구멍 혈): ⼟, 입구 양쪽 받침목을 댄 ‘주거용 동굴’이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "立",
+  "kangxi_no": [
+   117
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑳ ⽴(설 립): ⽕弱. 사람이 서 있고 몸을 이동하지 않음이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "竹",
+  "kangxi_no": [
+   118
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "木强",
+  "raw": "① ⽵(대 죽): ⽊强, 곧은 대와 양옆으로 난 잔가지를 그렸다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木強"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "米",
+  "kangxi_no": [
+   119
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "木强",
+  "raw": "② ⽶(쌀 미): ⽊强, 벼 (…) 쌀·기장·조까지 두루 지칭한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "糸",
+  "kangxi_no": [
+   120
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "③ 糸(가는 실 사·멱): ⽊. 비단 실이 원래 뜻(하영삼, 2016). 재질 상 ⽊.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "缶",
+  "kangxi_no": [
+   121
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "④ ⽸(장군 부): ⼟. 질그릇 제작용 배토(坏⼟, 굽지 않은 ⼟) (하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "网·罒",
+  "kangxi_no": [
+   122
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑤ 网·罒(그물망): ⽊. 물고기, 새를 잡을 목적의 그물이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "羊",
+  "kangxi_no": [
+   123
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑥ ⽺(양 양): 불명, 양을 전면에서 본 모습을 상형(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "羽",
+  "kangxi_no": [
+   124
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑦ ⽻(깃 우): 불명, 날 짐승의 털이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "老",
+  "kangxi_no": [
+   125
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "㉗ ⽼(늙을 로): ⽕弱, 늙은이 상징(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "而",
+  "kangxi_no": [
+   126
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑧ ⽽(이을 이): 불명, 수염을 상형 하였다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "耒",
+  "kangxi_no": [
+   127
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑨ 耒(쟁기 뢰): ⽊. “손으로 밭을 가는 굽은 나무이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "耳",
+  "kangxi_no": [
+   128
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "⑩ ⽿(귀 이) ⽔. 한의학에서 얼굴 오관(五官) 중 신장이 관장하는 귀.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "聿",
+  "kangxi_no": [
+   129
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "⑪ ⾀(붓 률): ⽊弱. “쓰기 위한 것(붓)이다(이충구, 1998). 筆(붓 필)과 동자(同字)이 고 筆의 부수는 ⽵(대 죽)이니 붓에서 비중이 큰 대나무를 중시하면 ⽊이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "肉·⺼",
+  "kangxi_no": [
+   130
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "水弱",
+  "raw": "⑭ ⾁·⺼(고기 육): ⽔弱. 살결을 갖춘 고깃덩어리(하영삼, 2016).” 음식은 ⽔.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水弱"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "臣",
+  "kangxi_no": [
+   131
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑫ ⾂(신하 신): ⽕弱. 머리를 숙이고 위를 올려보는 노예이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火中"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "自",
+  "kangxi_no": [
+   132
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑬ ⾃(스스로 자): ⾦. “코를 앞에서 바라본 모습이다(하영삼, 2016). 폐 관련 기관.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "至",
+  "kangxi_no": [
+   133
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑮ ⾄(이를지): ⼟. ‘화살이 땅에 박히는 모습’으로 ‘목적지에 이르다’를 설명(하영 삼,2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "臼",
+  "kangxi_no": [
+   134
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "㉖ ⾅(절구 구): ⼟. 곡식을 찧는 절구의 단면이며 『주역』에서는 ‘땅을 파서 절구로 썼 다.’라 했다(하영삼, 2016). 절구는 점차 나무, 돌로 변화하였다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "舌",
+  "kangxi_no": [
+   135
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "火",
+  "raw": "⑯ ⾆(혀 설): ⽕. 한의학, 얼굴 오관 중, 심장이 관장하는 ⽕ 오행의 기관.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火弱"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "舛",
+  "kangxi_no": [
+   136
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "土弱",
+  "raw": "⑰ ⾇(어그러질 천): ⼟弱, 반대 방향의 두 발을 그렸다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "舟",
+  "kangxi_no": [
+   137
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑱ ⾈(배 주): ⽊. 배[선박]의 모양을 그린 글자이다(진태하, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "艮",
+  "kangxi_no": [
+   138
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "⑲ ⾉(어긋날 간): ⽊弱, 부라리며 노려보는 눈이다(하영삼, 2016). 눈(⽬)은 ⽊.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "色",
+  "kangxi_no": [
+   139
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑳ ⾊(빛 색): 불명. 안색이나 ‘성애 과정’에서 흥분된 얼굴색(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "艹·艹·艸",
+  "kangxi_no": [
+   140
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "木强",
+  "raw": "㉑ 艹·艹·⾋(풀 초): ⽊强. 온갖 풀(이충구, 1998). ⼄⽊이다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木強"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "虍",
+  "kangxi_no": [
+   141
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉒ 虍( 범 호): 불명, 호랑이를 말한다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "虫",
+  "kangxi_no": [
+   142
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "㉓ 虫(벌레 층): 불명, ‘살모사’에서 파충류, 곤충으로 분화(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "血",
+  "kangxi_no": [
+   143
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "㉘ ⾎(피 혈): ⽔, 제사에 쓸 동물의 피가 그릇에 떨어지는 모양(진태하, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "行",
+  "kangxi_no": [
+   144
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "㉔ ⾏(갈 행): ⼟. 사람들이 오가는 사거리를 그렸다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 6,
+  "radical_chars": "衣·衤",
+  "kangxi_no": [
+   145
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中",
+  "status": "assigned",
+  "label": "木 中 (본문 III장에 항목 없음, 표 2에서 보충)",
+  "raw": "<표 2> 목성 中: 衤·衣",
+  "source": "이재승(2024) 표 2 (이재승 2020 인용)",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 5,
+  "radical_chars": "西",
+  "kangxi_no": [
+   146
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "㉒ 西(서녘 서): ⾦. 서향은 오방(五⽅) 중 ⾦ 오행의 방향이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "見",
+  "kangxi_no": [
+   147
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "木弱",
+  "raw": "① ⾒(볼 견): ⽊弱. 눈(⽬) 크게 뜬 사람이 대상을 보다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "角",
+  "kangxi_no": [
+   148
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金 (오음일 때만 木, 뿔로 보면 金)",
+  "raw": "② ⾓(뿔 각): 오음(五⾳)은 (각(⾓), 치(徵), 궁(宮), 상(商), 우(⽻) 순서로 ⽊·⽕· ⼟·⾦·⽔이다. ⾓은 자신이 부수니 오음(五⾳)으로 쓸 때만 ⽊이다. 그러나 갑골문에 서 말한 ‘짐승·소의 뿔(하영삼, 2016)’로 볼 때, 뿔은 얼굴 부위의 뼈를 위주로 각 질이 경화한 것이니 오행이 ⾦이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "言",
+  "kangxi_no": [
+   149
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "③ ⾔(말씀 언): 불명. 대(⽵) 가지나 피리 모양의 악기에서 소리 (…) 다시 말과 관련 한 여러 뜻을 갖게 되었다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "谷",
+  "kangxi_no": [
+   150
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "④ ⾕(골 곡): ⽔. 샘이 나와 통하는 내(川, 내 천)이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "豆",
+  "kangxi_no": [
+   151
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑤ ⾖(콩 두, 나무그릇 두): ⽊. 지금은 ‘콩’의 의미로 주로 쓰이지만, 원래는 곡식, 음 식을 담는 제기(祭器, 나무그릇)를 그렸다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "豕",
+  "kangxi_no": [
+   152
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑥ ⾗(돼지 시): 불명. 돼지이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "豸",
+  "kangxi_no": [
+   153
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑦ 豸(발없는벌레 치): 불명. 등뼈 있는 짐승이 먹이를 노려봄(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "貝",
+  "kangxi_no": [
+   154
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑧ ⾙(조개 패): ⾦. 조개껍질을 그렸는데 화폐(돈)를 상징한다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "赤",
+  "kangxi_no": [
+   155
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "火强",
+  "raw": "⑨ ⾚(붉을 적): ⽕强. 갑골문, 불을 피우는 모습(…) 커다란 불(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火強"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "走",
+  "kangxi_no": [
+   156
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑩ ⾛(달릴 주): ⼟. “달림이다. (…) 앞을 향하여 빨리 감이다. 다리는 천천히 걸으면 비교적 곧고 빨리 달리면 굽음이 많다(이충구, 1998). ‘길 가다’ 류 한자는 ⼟.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "足",
+  "kangxi_no": [
+   157
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "土弱",
+  "raw": "⑪ ⾜(발 족): ⼟弱. 사람의 다리로 땅 위를 이동하고 몸을 지탱한다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "身",
+  "kangxi_no": [
+   158
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑫ ⾝(몸 신): ⽕弱. 금문, 여성이 임신해서 배가 불룩한 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "車",
+  "kangxi_no": [
+   159
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑬ ⾞(수레 차·거): ⽊. 갑골문, 마차를 그렸는데, 금문에서 두 바퀴와 중간의 차체와 이를 가로지르는 굴대, 멍에, 끌채까지 완벽하게 표현되었다(하영삼, 2016). 시중 책 은 ⾞에 ⽇이 있다는 이유로 ⾞가 부수인 한자를 ⽕로 표시하고 있으나 가운데 부분 ⽈은 수레 차체를 상형한 것이므로 ⽇(태양)이 아님에 유의해야 한다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "辛",
+  "kangxi_no": [
+   160
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑭ ⾟(매울, 8번째 천간 신): ⾦. 갑골문, 형벌 시 쓰는 칼(하영삼, 2016). 한편 오미 (五味) 중 매운맛 ⾟은 ⾦이고 8번째 천간 ⾟도 음금(陰⾦)이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "辰",
+  "kangxi_no": [
+   161
+  ],
+  "ohaeng": [
+   "土",
+   "金"
+  ],
+  "strength": "",
+  "status": "conditional",
+  "label": "지지면 土, 조개칼이면 金",
+  "raw": "⑮ ⾠(때 신· 다섯 번째 지지·별 진): 지지(地⽀)일 때는 ⼟이다. 그러나 ⾠은 조개가 원래 뜻이고 농사 도구로서 조개 칼의 상징이다(하영삼, 2016). 조개 칼 등 이삭을 따는 칼이면 ⾦이고 지지(地⽀)의 ⾠을 말하면 ⼟이다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "辵·辶",
+  "kangxi_no": [
+   162
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑯ 辵·辶(쉬엄쉬엄갈 착): ⼟. 갑골문, 사거리를 가는 모습의 형상(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "邑·⻏",
+  "kangxi_no": [
+   163
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑰ ⾢·⻏(고을 읍): ⼟. 고을이다. (…) 옛날에는 ⾢과 國이 한 명칭이었는데 國은 크기 가 크고 ⾢은 크기가 작아서 매우 달라졌다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "酉",
+  "kangxi_no": [
+   164
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "⑱ ⾣(열째 지지 유): ⾦, 원래는 배가 불룩한 ‘술독’을 그렸는데 자형이 변해서 지금처 럼 되었다(하영삼, 2016). 열 번째 지지 유금(⾣⾦)으로 차용됨.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "釆",
+  "kangxi_no": [
+   165
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명 (采로 보면 木 가능)",
+  "raw": "⑲ 釆(분별할 변): 불명. 원래는 짐승의 발자국을 상형한 글자인데 무슨 발자국인지 구 별하다가 ‘분별하다.’의 뜻이 발생하였다(하영삼, 2016). 註) 해서체에서 采(캘·딸 채)와 닮아있어 采로 보기도 한다. 따라서 ⽊도 가능하다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 7,
+  "radical_chars": "里",
+  "kangxi_no": [
+   166
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "⑳ ⾥(마을 이·리): ⼟. 땅 위에 밭을 일구는 곳이 마을(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "金",
+  "kangxi_no": [
+   167
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "金强",
+  "raw": "① ⾦(쇠 금): ⾦强. 금문에서 청동기를 만드는 거푸집이고 양쪽의 두 점은 원석(原⽯) 을 표현(하영삼, 2016). 천간 庚의 물상이다(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金強"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "長",
+  "kangxi_no": [
+   168
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "② ⾧(길 장): 불명. 긴 ‘머리털’이 중심 의미이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "門",
+  "kangxi_no": [
+   169
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "③ ⾨(문 문): ⽊. 문짝이 두 개인 문. ⾨의 재질 상 ⽊이 타당하다.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "阜·阝",
+  "kangxi_no": [
+   170
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "④ ⾩·阝(언덕 부): ⼟. 황토지대의 집에서 지하로 내려가는 흙 계단(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土強"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "隶",
+  "kangxi_no": [
+   171
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑤ 隶(미칠 이·태): 불명. ‘손으로 (짐승) 꼬리를 잡음’을 본떴다. 뒤로부터 손으로 앞 에 미침이다(이충구, 1998). 비록 隶 안에 氺(물 수)가 있으나 隶는 자신이 부수이 고 ‘부수의 부수’는 없으므로 隶의 오행은 ⽔가 아니다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "隹",
+  "kangxi_no": [
+   172
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑥ 隹(새 추): 불명. 갑골문, 부리, 날개, 발까지 새의 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "雨",
+  "kangxi_no": [
+   173
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "強",
+  "status": "assigned",
+  "label": "水强",
+  "raw": "⑦ ⾬(비 우): ⽔强. 빗방울이 구름에서 떨어지는 것을 상형(진태하, 2016). 천간 癸의 물상(이재승, 2020b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水強"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "靑",
+  "kangxi_no": [
+   174
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑧ ⾭(푸를 청): ⽊. 『설문해자』, 동방·초목이 생장하는 싹의 색(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 8,
+  "radical_chars": "非",
+  "kangxi_no": [
+   175
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑨ ⾮(아닐 비): 불명. 『설문해자』, ⾶의 아랫부분 날개를 본뜸(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "面",
+  "kangxi_no": [
+   176
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "① ⾯(얼굴 면): ⽕弱, 갑골문에서 사람 얼굴을 눈 중심으로 그렸다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "革",
+  "kangxi_no": [
+   177
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "② ⾰(가죽 혁): ⾦. 명리학에서 庚·⾟의 ⾦ 일간이 ⾦ 오행으로 종(從)하는 외격 사주 를 종혁격(從⾰格)이라 한다(이재승, 2017b).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金弱"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "韋",
+  "kangxi_no": [
+   178
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "弱",
+  "status": "weak_or_unclear",
+  "label": "불명이거나 金 미약",
+  "raw": "③ ⾱(에워쌀·다룸가죽 위): 불명이거나 ⾦ 미약. 갑골문, ‘성을 에워싸다’는 의미의 회 의문자, 나중에 ‘가죽’의 뜻으로 가차됨(하영삼,2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": null,
+  "radical_chars": "韭",
+  "kangxi_no": [
+   179
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "missing_in_paper",
+  "label": "논문에 항목 없음",
+  "raw": "",
+  "source": "-"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "音",
+  "kangxi_no": [
+   180
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "④ ⾳(소리 음): 불명. 악기를 이용하여 전달할 수 있는 소리(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "頁",
+  "kangxi_no": [
+   181
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑤ ⾴(머리 혈): ⽕弱, 갑골문, 사람의 머리를 그렸다.(하영삼, 2016)",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "火中"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "風",
+  "kangxi_no": [
+   182
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑥ ⾵(바람 풍): ⽊. 동양의학·역학·종교에서는 ⾵을 ⽊으로 본다. 불교는 물질의 4대 근본을 지수화풍(地⽔⽕⾵)이라고 하는데 여기서 ⾵은 ⽊이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "飛",
+  "kangxi_no": [
+   183
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑨ ⾶(날 비): 불명. 새가 날개를 치며 나는 모습을 그렸다(진태하, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "食",
+  "kangxi_no": [
+   184
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "⑩ ⾷(밥 식·먹일 사): ⽔. 그릇의 음식(하영삼, 2016). 음식 오행은 ⽔.",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水弱"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "首",
+  "kangxi_no": [
+   185
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑪ ⾸(머리 수): 불명. 갑골문: 동물의 머리, 금문: 사슴의 머리(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 9,
+  "radical_chars": "香",
+  "kangxi_no": [
+   186
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑫ ⾹(향기 향): ⽊. “갑골문, 햇곡식으로 갓 지어낸 밥의 향기(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "木中"
+ },
+ {
+  "stroke_group": 10,
+  "radical_chars": "馬",
+  "kangxi_no": [
+   187
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "① ⾺(말 마): 불명. 말이다(이충구, 1998). 아래의 점 4개인 灬는 ‘불 화’가 아니고 말 다리를 상형 한 것이니 ⾺를 ⽕로 보면 안 된다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 10,
+  "radical_chars": "骨",
+  "kangxi_no": [
+   188
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "② ⾻(뼈 골): ⾦. ‘소전체’에서 “살이 붙은 뼈를 형상화(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金中"
+ },
+ {
+  "stroke_group": 10,
+  "radical_chars": "高",
+  "kangxi_no": [
+   189
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "③ ⾼(높을 고): ⽊. 갑골문, 윗부분 지붕, 중간은 몸체, 아랫부분은 땅을 다져 만든 기 단으로서 높게 지은 건축물이다(하영삼, 2016).” 목조 건축물이니 ⽊.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 10,
+  "radical_chars": "髟",
+  "kangxi_no": [
+   190
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "④ 髟(머리털 드리워질 표): 불명. “긴 털이 늘어짐이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 10,
+  "radical_chars": "鬥",
+  "kangxi_no": [
+   191
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "弱",
+  "status": "assigned",
+  "label": "火弱",
+  "raw": "⑤ 鬥(싸울 투): ⽕弱. “(두 사람이) 마주하여 다툼이다(이충구, 1998).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 10,
+  "radical_chars": "鬯",
+  "kangxi_no": [
+   192
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "⑥ 鬯(울창주 창): ⽔.『설문해자』, 신에게 바치는 술(하영삼,2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": null,
+  "radical_chars": "鬲",
+  "kangxi_no": [
+   193
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "missing_in_paper",
+  "label": "논문에 항목 없음",
+  "raw": "",
+  "source": "-"
+ },
+ {
+  "stroke_group": 10,
+  "radical_chars": "鬼",
+  "kangxi_no": [
+   194
+  ],
+  "ohaeng": [
+   "火"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "火",
+  "raw": "⑦ ⿁(귀신 귀): ⽕. 원래 얼굴에 커다란 가면을 쓴 사람을 그린 글자이고 재앙·역병·신 통력을 가진 무서운 존재(귀신)로 뜻이 확장(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 11,
+  "radical_chars": "魚",
+  "kangxi_no": [
+   195
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "① ⿂(고기 어): ⽔. 갑골문, 물고기의 상형 자이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 11,
+  "radical_chars": "鳥",
+  "kangxi_no": [
+   196
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "② ⿃(새 조): 불명. 갑골문에서 새를 나타낸 상형 자이다(하영삼, 2016). 점 4개는 灬 (불 화)가 아니고 새 다리들을 상형한 것이다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 11,
+  "radical_chars": "鹵",
+  "kangxi_no": [
+   197
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "③ ⿄(소금 로): ⾦. 금문에서 안쪽은 소금의 원재료, 바깥은 포대다(하영삼, 2016). 소금은 광물에 해당하니 ⾦으로 보는 것이 타당하다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 11,
+  "radical_chars": "鹿",
+  "kangxi_no": [
+   198
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "오행 불명",
+  "raw": "④ ⿅(사슴 록): 오행 불명. 사슴을 그린 상형 자이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 11,
+  "radical_chars": "麥",
+  "kangxi_no": [
+   199
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑤ ⿆(보리 맥): ⽊. 오곡 중 하나인 보리를 말한 형성문자(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 11,
+  "radical_chars": "麻",
+  "kangxi_no": [
+   200
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "⑥ ⿇(삼 마): ⽊. 삼나무를 작업장에서 말리는 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 12,
+  "radical_chars": "黃",
+  "kangxi_no": [
+   201
+  ],
+  "ohaeng": [
+   "土"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "土",
+  "raw": "① ⿈(누를 황): ⼟. 오색(五⾊) 중 황색이 ⼟인데 자신이 부수인 한자이므로 오색 (五⾊)의 오행 그대로 오행을 배정한다(이재승, 2018).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "土中"
+ },
+ {
+  "stroke_group": 12,
+  "radical_chars": "黍",
+  "kangxi_no": [
+   202
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "② ⿉(기장 서): ⽊. 오곡 중 ‘기장’을 나타낸 회의 자이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 12,
+  "radical_chars": "黑",
+  "kangxi_no": [
+   203
+  ],
+  "ohaeng": [
+   "水"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "水",
+  "raw": "③ ⿊(감을 흑): ⽔. 오색(五⾊) 중 흑색이 ⽔이다. 자신이 부수인 한자이므로 색 오 행 그대로 오행을 배정한다(이재승, 2018).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "水中"
+ },
+ {
+  "stroke_group": 13,
+  "radical_chars": "黹",
+  "kangxi_no": [
+   204
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金 (13획①, 추출 시 글자 깨짐: 黹)",
+  "raw": "① (바느질할 치): ⾦. ‘금문’에서 바느질을 나타낸 상형(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 13,
+  "radical_chars": "黽",
+  "kangxi_no": [
+   205
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "② 黽(맹꽁이 맹): 불명. 갑골문, 개구리를 위에서 본 모습(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 13,
+  "radical_chars": "鼎",
+  "kangxi_no": [
+   206
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "③ ⿍(솥 정): ⾦. 고대 청동제 세 발 솥이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 13,
+  "radical_chars": "鼓",
+  "kangxi_no": [
+   207
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "④ ⿎(북 고): ⾦. 짐승의 가죽으로 만든 타악기인 ‘북’이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 13,
+  "radical_chars": "鼠",
+  "kangxi_no": [
+   208
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "⑤ ⿏(쥐 서): 불명. 갑골문, 쥐의 긴 꼬리와 벌린 입을 그림(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 14,
+  "radical_chars": "鼻",
+  "kangxi_no": [
+   209
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "① ⿐(코 비): ⾦. 폐가 관장하는 호흡기를 나타낸 형성 문자(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 14,
+  "radical_chars": "齊",
+  "kangxi_no": [
+   210
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "木",
+  "raw": "② ⿑(가지런할 제): ⽊. 본래는 갑골문에서 자라난 이삭을 여럿 그린 회의문자로 ‘보리 의 이삭’으로 추정되는데 ‘소전’에서 자형의 균형을 맞추기 위해 획을 2개 더했다. 그래서 가지런하다가 된 것이다(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 15,
+  "radical_chars": "齒",
+  "kangxi_no": [
+   211
+  ],
+  "ohaeng": [
+   "金"
+  ],
+  "strength": "中(무표기)",
+  "status": "assigned",
+  "label": "金",
+  "raw": "① ⿒(이 치): ⾦. 입속의 이를 그린 부분에 ⽌(발 지)가 더해짐(하영삼, 2016).",
+  "source": "이재승(2024) 본문 III장",
+  "table2": "金弱"
+ },
+ {
+  "stroke_group": 16,
+  "radical_chars": "龍",
+  "kangxi_no": [
+   212
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "① ⿓(용 룡): 불명. 갑골문에서 용을 그린 상형 자(진태하, 2016).",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 16,
+  "radical_chars": "龜",
+  "kangxi_no": [
+   213
+  ],
+  "ohaeng": [],
+  "strength": "",
+  "status": "unclear",
+  "label": "불명",
+  "raw": "② ⿔(거북 귀): 불명. 거북을 그린 상형 자. 어류라면 ⽔인데 거북은 어류가 아님. 한편 17획 부수로 龠(피리 약, 대피리들을 묶은 관, ⽊)이 있으나 쓰임이 전혀 없다. 이 상으로 214 부수를 자원·오행 강약을 중심으로 고찰하였다. 자원 오행이 모호한 부수를 지 닌 한자들은 사주 중화를 중시하는 용신 성명학에서는 유용하지 않다.",
+  "source": "이재승(2024) 본문 III장"
+ },
+ {
+  "stroke_group": 17,
+  "radical_chars": "龠",
+  "kangxi_no": [
+   214
+  ],
+  "ohaeng": [
+   "木"
+  ],
+  "strength": "",
+  "status": "assigned",
+  "label": "木 (본문 맺음 문단에서 언급, 쓰임 없음)",
+  "raw": "龠(피리 약, 대피리들을 묶은 관, 木)이 있으나 쓰임이 전혀 없다",
+  "source": "이재승(2024) 본문 III장 끝"
+ }
+]
