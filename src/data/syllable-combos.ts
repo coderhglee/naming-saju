@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dataPath } from './load.js';
 import { MIN_REGION_TOTAL, type Sex } from './name-ranks.js';
 import { decompose } from '../name/hangul.js';
+import { dolimFits, type Dolim } from '../name/checks.js';
 
 /*
  * 대법원 통계 이름을 음절로 쪼개 새 이름을 조합한다.
@@ -50,7 +51,7 @@ export function syllableStats(): SyllableStats {
   return stats;
 }
 
-export function comboCandidates(sex: Sex, opt: { limit?: number; minShare?: number } = {}): Combo[] {
+export function comboCandidates(sex: Sex, opt: { limit?: number; minShare?: number; dolim?: Dolim } = {}): Combo[] {
   const { first, last } = syllableStats();
   const ranked = rankedNames();
   const minShare = opt.minShare ?? 0.6;
@@ -61,7 +62,7 @@ export function comboCandidates(sex: Sex, opt: { limit?: number; minShare?: numb
   const out: Combo[] = [];
   for (const [a, ca] of firsts) for (const [b, cb] of lasts) {
     const name = a + b;
-    if (a === b || ranked.has(name) || vowelClash(a, b)) continue;
+    if (a === b || ranked.has(name) || vowelClash(a, b) || (opt.dolim && !dolimFits(name, opt.dolim))) continue;
     const mine = ca[sex] + cb[sex], all = ca.F + ca.M + cb.F + cb.M;
     const share = mine / all;
     if (share < minShare) continue;

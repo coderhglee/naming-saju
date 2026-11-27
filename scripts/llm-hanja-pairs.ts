@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runPipeline, sexOf } from '../src/pipeline.js';
 import { offerHanja } from '../src/data/hanja-offer.js';
+import { meaningOf } from '../src/name/meaning.js';
 import { mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
 import { callClaude, firstWrite } from '../src/llm/claude-cli.js';
 import type { NamingInput } from '../src/types.js';
@@ -26,7 +27,10 @@ const sets = runPipeline({ ...nInput, candidates: [] }).sets;
 const sex = sexOf(nInput.gender);
 const allNames = readFileSync(namesPath, 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
 const optCache = new Map<string, { hanja: string; meaning: string }[]>();
+const dolim = nInput.dolim;
 const opts = (s: string) => {
+  // 돌림자 음절은 돌림자 한자 하나로 고정한다(뜻 경고·적합도와 관계없이 가족이 정한 글자)
+  if (dolim && s === dolim.hangul) return [{ hanja: dolim.hanja, meaning: meaningOf(dolim.hanja) }];
   if (!optCache.has(s)) optCache.set(s, offerHanja(s, sets, Infinity).map(o => ({ hanja: o.hanja, meaning: o.meaning }))
     .sort((a, b) => a.hanja.codePointAt(0)! - b.hanja.codePointAt(0)!));
   return optCache.get(s)!;

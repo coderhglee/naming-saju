@@ -41,7 +41,8 @@ export function plainPros(c: CandidateResult, r: PipelineResult): string[] {
 export function plainCons(c: CandidateResult, r: PipelineResult): string[] {
   const n = neededElements(r);
   const out: string[] = [];
-  for (const w of c.check.warnings) {
+  // 생각해 둔 이름을 남긴 사유를 맨 앞에(리포트의 '생각해 둔 이름' 줄이 첫 항목을 보여 줌)
+  for (const w of [...c.check.warnings].sort((a, b) => Number(b.code === 'MINE_KEPT') - Number(a.code === 'MINE_KEPT'))) {
     const q = w.message.match(/'([^']+)'/)?.[1] ?? '';
     const ch = w.message.split(':')[0];
     if (w.code === 'PEER_SIMILAR') out.push(`주변 이름 '${q}'${josa(q, '과', '와')} 소리가 비슷합니다.`);
@@ -49,6 +50,7 @@ export function plainCons(c: CandidateResult, r: PipelineResult): string[] {
     else if (w.code === 'MEANING_NEGATIVE') out.push(`${ch} 한자의 사전 풀이에 좋지 않은 뜻의 표현(${w.message.match(/있음\(([^)]+)\)/)?.[1] ?? ''})이 함께 있습니다.`);
     else if (w.code === 'COURT_NONSTANDARD') out.push(`${ch} 한자는 출생신고 전산 입력이 되는지 미리 확인해야 합니다.`);
     else if (w.code === 'DICT_WORD' || w.code === 'DICT_FULLNAME') out.push(`${w.code === 'DICT_FULLNAME' ? `성까지 붙인 '${q}'` : `'${q}'`}${josa(q, '과', '와')} 소리가 같은 단어(${w.message.slice(w.message.indexOf(': ') + 2)}, 국립국어원 우리말샘)가 사전에 있습니다.`);
+    else if (w.code === 'MINE_KEPT') out.push(`생각해 둔 이름이라 남겨 두었습니다. 설정대로라면 빠질 이름입니다: ${w.message.slice(w.message.indexOf('— ') + 2)}.`);
     else if (w.code === 'BAD_CHAR') out.push(`${ch} 한자는 뜻이 좋지 않습니다.`);
   }
   for (const j of c.jawon) {
@@ -75,6 +77,7 @@ export function cautionTags(c: CandidateResult, r: PipelineResult): string[] {
     if (w.code === 'PEER_SIMILAR') tags.push(`'${q}'${josa(q, '과', '와')} 비슷`);
     else if (w.code === 'ELDER_OVERLAP') tags.push('웃어른과 글자 겹침');
     else if (w.code === 'MEANING_NEGATIVE') tags.push('뜻 주의');
+    else if (w.code === 'MINE_KEPT') tags.push('설정상 제외 대상');
     else if (w.code === 'DICT_WORD' || w.code === 'DICT_FULLNAME') tags.push('같은 소리 단어');
     else if (w.code === 'COURT_NONSTANDARD') tags.push('전산 입력 확인');
     else if (w.code === 'BAD_CHAR') tags.push('흉한 뜻');

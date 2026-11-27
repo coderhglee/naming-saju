@@ -7,6 +7,11 @@ export interface AvoidName { hangul: string; hanja?: string; relation: 'elder' |
 export interface CandidateInput { hangul: string; hanja: string; mine?: boolean; source?: string; hanjaNote?: { meaning: string; reason: string } }
 export interface Dolim { pos: 'middle' | 'last'; hangul: string; hanja: string }
 export interface CheckResult { eliminated: boolean; reasons: Note[]; warnings: Note[] }
+/** 돌림자 자리(가운데=이름 첫 글자, 끝=이름 끝 글자)에 그 한글이 있는가 */
+export function dolimFits(given: string, d: Dolim): boolean {
+  const syl = [...given];
+  return syl[d.pos === 'middle' ? 0 : syl.length - 1] === d.hangul;
+}
 export const BAD_CHARS = ['死', '病', '亡', '凶', '殺', '苦', '哭', '惡', '鬼', '喪'];
 
 /** 두음법칙: 지정 음의 첫소리 ㄹ→ㄴ/ㅇ, ㄴ→ㅇ 허용 (인명용 한자표 주 1) */

@@ -33,7 +33,7 @@ const p = (f: string) => join(outDir, f);
 const tsx = (...a: string[]) => execFileSync('npx', ['tsx', ...a], { stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();
 
 // ① 후보
-const list = comboCandidates(sex, { limit: limit || undefined });
+const list = comboCandidates(sex, { limit: limit || undefined, dolim: input.dolim }); // 돌림자가 있으면 그 자리가 맞는 이름만
 const mine = input.candidates.filter(c => c.mine);
 const names = [...new Set(list.map(c => c.name))];
 writeFileSync(p('names.txt'), names.join('\n') + '\n');

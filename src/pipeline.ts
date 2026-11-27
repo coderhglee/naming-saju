@@ -76,31 +76,37 @@ export function runPipeline(input: NamingInput): PipelineResult {
     const meanings = given.map(ch => ({ char: ch, meaning: meaningOf(ch) }));
     const sex = sexOf(input.gender);
     const popularity = sex ? { ...namePopularity(ci.hangul, sex), region: regionPopularity(ci.hangul, sex, input.region) } : undefined;
+    // 사용자 설정에 따른 제외. 생각해 둔 이름(mine)은 부모가 직접 고른 이름이라 빼지 않고 경고로 남긴다.
+    const exclude = (n: { code: string; message: string; source?: string }, kept: string) => {
+      if (ci.mine) check.warnings.push({ code: 'MINE_KEPT', message: `생각해 둔 이름이라 남김 — ${kept}`, ...(n.source ? { source: n.source } : {}) });
+      else { check.eliminated = true; check.reasons.push(n); }
+    };
     const ex = input.options?.excludePopular;
     if (ex && sex && !check.eliminated) {
       const hit = isPopular(ci.hangul, sex, ex.recentYears, ex.maxRank);
-      if (hit.popular) { check.eliminated = true; check.reasons.push({ code: 'POPULAR_EXCLUDED', message: `최근 ${ex.recentYears}년 안에 상위 ${ex.maxRank}위에 든 흔한 이름이라 제외함(${hit.hit!.year}년 ${hit.hit!.rank}위)`, source: '대법원 상위 출생신고 이름 현황, 사용자 설정' }); }
+      if (hit.popular) exclude({ code: 'POPULAR_EXCLUDED', message: `최근 ${ex.recentYears}년 안에 상위 ${ex.maxRank}위에 든 흔한 이름이라 제외함(${hit.hit!.year}년 ${hit.hit!.rank}위)`, source: '대법원 상위 출생신고 이름 현황, 사용자 설정' },
+        `최근 ${ex.recentYears}년 안에 상위 ${ex.maxRank}위에 든 흔한 이름(${hit.hit!.year}년 ${hit.hit!.rank}위)`);
     }
     if (!check.eliminated && input.options?.excludeNames?.includes(ci.hangul)) {
       check.eliminated = true; check.reasons.push({ code: 'USER_EXCLUDED', message: '빼기로 한 이름(사용자 설정)', source: '사용자 설정' });
     }
     if (!check.eliminated && input.options?.excludeSimilar) {
       const sim = check.warnings.filter(w => w.code === 'PEER_SIMILAR');
-      if (sim.length) { check.eliminated = true; check.reasons.push({ code: 'SIMILAR_EXCLUDED', message: `피할 이름과 발음이 비슷해 제외함: ${sim.map(w => w.message.match(/'([^']+)'/)?.[1]).join(', ')}`, source: '사용자 설정' }); }
+      const simNames = sim.map(w => w.message.match(/'([^']+)'/)?.[1]).join(', ');
+      if (sim.length) exclude({ code: 'SIMILAR_EXCLUDED', message: `피할 이름과 발음이 비슷해 제외함: ${simNames}`, source: '사용자 설정' }, `피할 이름(${simNames})과 발음이 비슷함`);
     }
     if (!check.eliminated) {
       const wc = wordCheck(ci.hangul, full);
       check.warnings.push(...wc.warnings.filter(w => w.code !== 'DICT_UNCHECKED' || input.options?.excludeWords));
-      if (wc.exclude && input.options?.excludeWords) { check.eliminated = true; check.reasons.push({ code: 'WORD_EXCLUDED', message: wc.exclude, source: wc.warnings[0].source }); }
+      if (wc.exclude && input.options?.excludeWords) exclude({ code: 'WORD_EXCLUDED', message: wc.exclude, source: wc.warnings[0].source }, wc.exclude);
     }
     const namer = input.namerGrades?.[ci.hangul];
     const nOpt = input.options?.namer;
     if (!check.eliminated && nOpt) {
       if (!namer) check.warnings.push({ code: 'NAMER_UNRATED', message: `'${ci.hangul}'는 작명가 등급이 없음` });
-      else if (nOpt.mode === 'blend' ? namerScore(namer) < nOpt.minScore : namer.grade === '하') {
-        check.eliminated = true;
-        check.reasons.push({ code: 'NAMER_LOW', message: `작명가 평가 ${nOpt.mode === 'blend' ? `${namerScore(namer)}점(기준 ${nOpt.minScore}점 미만)` : "'하'"}: ${namer.reason}`, source: 'AI 판단 (prompts/namer)' });
-      }
+      else if (nOpt.mode === 'blend' ? namerScore(namer) < nOpt.minScore : namer.grade === '하')
+        exclude({ code: 'NAMER_LOW', message: `작명가 평가 ${nOpt.mode === 'blend' ? `${namerScore(namer)}점(기준 ${nOpt.minScore}점 미만)` : "'하'"}: ${namer.reason}`, source: 'AI 판단 (prompts/namer)' },
+          `작명가 평가가 기준보다 낮음(${namerScore(namer)}점)`);
     }
     const scores = check.eliminated ? [] : y.sets.map(s => scoreB(full, sur, given, s, { urgent, goodBranches, eum: eumOpt }));
     return { id, input: ci, check, ...(namer ? { namer } : {}), pronunciation: pronounce(full), jawon, meanings, popularity, eum: eumScore(full, eumOpt), criteriaA: check.eliminated ? null : criteriaA(sur, given, full), scores };
