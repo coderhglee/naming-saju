@@ -119,14 +119,20 @@ export function runPipeline(input: NamingInput): PipelineResult {
   };
   // 원하는 뜻이 있을 때: 작명가가 매긴 맞음 점수가 4점 미만이면 1점 모자랄 때마다 wishPenalty(기본 3)점 감점
   const wishPenalty = input.options?.wishPenalty ?? 3;
+  // 작명가 점수가 softMin 미만(minScore 이상)이면 제외 대신 1점당 softPenalty 감점
+  const namerAdjustOf = (c: CandidateResult) => {
+    if (no?.mode !== 'blend' || no.softMin === undefined || !c.namer) return 0;
+    const sc = namerScore(c.namer);
+    return sc < no.softMin ? -Math.round((no.softMin - sc) * (no.softPenalty ?? 1) * 10) / 10 : 0;
+  };
   const wishAdjustOf = (c: CandidateResult) => {
     const f = c.input.hanjaNote?.wishFit;
     if (!input.wish?.trim() || f === undefined || f >= 4 || !wishPenalty) return 0;
     return -Math.round((4 - f) * wishPenalty * 10) / 10;
   };
-  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length, bonus: bonusOf(c) + wishAdjustOf(c), ...(no?.mode === 'blend' && c.namer ? { blend: { weight: no.weight, score: namerScore(c.namer) } } : {}) }))).forEach((r, i) => {
+  rank(cands.filter(c => c.scores.length).map(c => ({ id: c.id, scores: c.scores, warnCount: c.check.warnings.length + c.jawon.filter(j => j.weight < 0.4).length, bonus: bonusOf(c) + wishAdjustOf(c) + namerAdjustOf(c), ...(no?.mode === 'blend' && c.namer ? { blend: { weight: no.weight, score: namerScore(c.namer) } } : {}) }))).forEach((r, i) => {
     const c = cands.find(x => x.id === r.id)!;
-    c.rank = { position: i + 1, key: r.key, mean: r.mean, followsSet: r.followsSet, ...(bonusOf(c) ? { bonus: bonusOf(c) } : {}), ...(wishAdjustOf(c) ? { wishAdjust: wishAdjustOf(c) } : {}) };
+    c.rank = { position: i + 1, key: r.key, mean: r.mean, followsSet: r.followsSet, ...(bonusOf(c) ? { bonus: bonusOf(c) } : {}), ...(wishAdjustOf(c) ? { wishAdjust: wishAdjustOf(c) } : {}), ...(namerAdjustOf(c) ? { namerAdjust: namerAdjustOf(c) } : {}) };
   });
   cands.sort((a, b) => (a.rank?.position ?? 1e9) - (b.rank?.position ?? 1e9) || (a.id < b.id ? -1 : 1));
   const result: PipelineResult = {

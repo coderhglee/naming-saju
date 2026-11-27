@@ -64,3 +64,17 @@ describe('작명가 점수 혼합(blend)', () => {
     expect(r.candidates.find(c => c.input.hangul === '서린')!.rank!.mean).toBeCloseTo(80, 1);
   });
 });
+
+describe('기준선 근처 감점(softMin)', () => {
+  const g = (s: number) => ({ grade: '상' as const, score: s, reason: 'r' });
+  const inp = { ...base, namerGrades: { 수유: g(60), 서린: g(70), 아슬: g(80) } };
+  const blend = (extra = {}) => runPipeline({ ...inp, options: { namer: { mode: 'blend' as const, weight: 0.6, minScore: 65, ...extra } } });
+  test('minScore(65) 미만만 제외, softMin(72) 미만은 1점 모자랄 때마다 softPenalty(1)점 감점', () => {
+    const off = blend(), on = blend({ softMin: 72, softPenalty: 1 });
+    expect(reasons(on, '수유')[0].code).toBe('NAMER_LOW');
+    const m = (r: typeof on, h: string) => r.candidates.find(c => c.input.hangul === h)!.rank!;
+    expect(m(on, '서린').mean).toBeCloseTo(m(off, '서린').mean - 2, 5);
+    expect(m(on, '아슬').mean).toBe(m(off, '아슬').mean);
+    expect(m(on, '서린').namerAdjust).toBe(-2);
+  });
+});

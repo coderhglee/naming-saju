@@ -37,13 +37,13 @@ export interface NamingInput {
   namerGrades?: Record<string, NamerGrade>;
   options?: { eum?: EumOptions; /** 원하는 뜻 맞음 4점 미만일 때 1점당 감점(기본 3, 0이면 끔) */ wishPenalty?: number; excludePopular?: { recentYears: number; maxRank: number }; excludeSimilar?: boolean; excludeNames?: string[]; excludeWords?: boolean;
     /** filter: '하' 제외 / bonus: '하' 제외 + 등급별 가산점 / blend: minScore 미만 제외 + 순위 점수 = (1-weight)·사주 점수 + weight·작명가 점수 */
-    namer?: { mode: 'filter' | 'bonus'; bonus?: { 상: number; 중: number } } | { mode: 'blend'; weight: number; minScore: number } };
+    namer?: { mode: 'filter' | 'bonus'; bonus?: { 상: number; 중: number } } | { mode: 'blend'; weight: number; minScore: number; /** 이 점수 미만은 제외하지 않고 1점당 softPenalty 감점 */ softMin?: number; softPenalty?: number } };
 }
 export interface NamerGrade { grade: '상' | '중' | '하'; score?: number; reason: string; model?: string; runs?: number }
 export interface CandidateResult {
   id: string; input: CandidateInput; check: CheckResult; pronunciation: string;
   jawon: Jawon[]; eum: Record<Element, number>; criteriaA: CriteriaA | null; scores: BScore[];
-  rank?: { position: number; key: number; mean: number; followsSet: string; bonus?: number; /** 원하는 뜻 맞음 감점 */ wishAdjust?: number }; narrative?: string;
+  rank?: { position: number; key: number; mean: number; followsSet: string; bonus?: number; /** 원하는 뜻 맞음 감점 */ wishAdjust?: number; /** 작명가 점수 기준선 근처 감점 */ namerAdjust?: number }; narrative?: string;
   namer?: NamerGrade;
   meanings: { char: string; meaning: string }[]; meaningNote?: string;
   popularity?: Popularity;
