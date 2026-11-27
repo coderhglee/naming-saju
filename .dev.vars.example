@@ -1,0 +1,11 @@
+# 작명가 LLM 설정 예시. 이 파일을 .dev.vars로 복사해 값을 채운다(.dev.vars는 커밋 제외).
+# 호출처: openai-compatible(OpenAI 호환 API) | claude-cli(로컬 개발용, 기본)
+LLM_PROVIDER=openai-compatible
+# OpenAI 호환 API 주소와 키. 예: Alibaba Model Studio 싱가포르. 키는 만든 리전 주소에서만 쓸 수 있다.
+LLM_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+LLM_API_KEY=
+# 단계별 모델(docs/qwen-eval.md 측정 결과, 2026-11-27)
+LLM_NAMER_MODEL=qwen4-max
+LLM_PAIR_MODEL=qwen3.8-max
+# 업체별 추가 요청 필드(JSON). Qwen 3.x는 추론을 끄지 않으면 응답이 300초를 넘기거나 매우 느리다.
+LLM_OPTIONS={"enable_thinking":false}

@@ -90,3 +90,10 @@ qwen3.7-plus: 기본(추론 켜짐)은 300초 안에 응답하지 않음. `enabl
 - 같은 항목을 다시 심사하면 심사 점수가 ±0.2쯤 흔들린다(앞 표의 Opus 3.70 → 이번 3.50). 0.2 안쪽 차이는 같은 수준으로 본다.
 - 이름다움 심사: 3.8-max는 회차끼리는 안정적이지만 qwen4-max보다 더 후하다(잘못 통과 27개). qwen4-max 유지.
 - 한자 짝: 3.8-max는 원하는 뜻 반영이 Qwen 중 가장 낫고(Opus와 같은 3.0), 뜻 품질은 Opus 수준. qwen4-max는 뜻 품질이 가장 좋지만 원하는 뜻 반영이 약하다.
+
+## 정한 구성 (2026-11-27)
+
+- 이름다움 심사: `qwen4-max`, 이름을 한 번에(`--namer-batch 0`). Opus보다 후하므로 프롬프트 보정은 남은 일.
+- 한자 짝 고르기: `qwen3.8-max`.
+- 공통: `LLM_OPTIONS={"enable_thinking":false}`.
+- 설정은 `.dev.vars`(예시 `.dev.vars.example`)의 `LLM_NAMER_MODEL`, `LLM_PAIR_MODEL`. `make-report`의 `--model`·`--pair-model` 기본값이 된다.

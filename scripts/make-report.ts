@@ -3,7 +3,8 @@
  * usage: tsx scripts/make-report.ts <신청서.json> <출력폴더> [--picks <hanja-picks.json>]
  *          [--limit 0(전체)] [--namer off|filter|bonus|blend] [--bonus-sang 10] [--bonus-jung 0] [--weight 0.6] [--min-score 65] [--soft-min 72] [--soft-penalty 1] [--runs 3] [--pair-runs 3]
  *          [--model opus] [--pair-model (기본: --model)] [--namer-batch 0|40] [--prompt prompts/namer/naturalness-v3.md] [--incognito]
- *   --model은 이름다움 심사, --pair-model은 한자 짝 고르기 모델. 호출처는 LLM_PROVIDER(openai-compatible|claude-cli)로 고른다.
+ *   --model은 이름다움 심사(기본 LLM_NAMER_MODEL, 없으면 opus), --pair-model은 한자 짝 고르기(기본 LLM_PAIR_MODEL, 없으면 --model).
+ *   호출처는 LLM_PROVIDER(openai-compatible|claude-cli)로 고른다. 설정은 환경 변수 또는 .dev.vars(.dev.vars.example 참고).
  * - --incognito: 시크릿 모드. LLM 실행 기록(private/llm-runs)을 읽지도 쓰지도 않고 매번 새로 부른다.
  *   claude 호출은 항상 --no-session-persistence라 대화 기록도 남지 않는다. 결과물은 출력 폴더에만 남는다.
  * - 성별·성·출생 연도는 신청서에서 읽는다. 부모·웃어른 칸은 파이프라인이 피할 이름으로 바꾼다.
@@ -18,6 +19,7 @@ import { join } from 'node:path';
 import { comboCandidates } from '../src/data/syllable-combos.js';
 import { namerScore, sexOf } from '../src/pipeline.js';
 import { mergeRuns } from '../src/llm/namer.js';
+import { llmVar } from '../src/llm/provider.js';
 import type { NamingInput } from '../src/types.js';
 
 const argv = process.argv.slice(2);
@@ -26,7 +28,7 @@ const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 
 const picks = flag('--picks', ''); const limit = Number(flag('--limit', '0')), namer = flag('--namer', 'blend');
 const bonus = { 상: Number(flag('--bonus-sang', '10')), 중: Number(flag('--bonus-jung', '0')) };
 const weight = Number(flag('--weight', '0.6')), minScore = Number(flag('--min-score', '65')), softMin = Number(flag('--soft-min', '72')), softPenalty = Number(flag('--soft-penalty', '1')), runs = Number(flag('--runs', '3')), pairRuns = flag('--pair-runs', '3');
-const model = flag('--model', 'opus'), pairModel = flag('--pair-model', '') || model, namerBatch = flag('--namer-batch', '0'), prompt = flag('--prompt', 'prompts/namer/naturalness-v3.md');
+const model = flag('--model', llmVar('LLM_NAMER_MODEL') ?? 'opus'), pairModel = flag('--pair-model', '') || llmVar('LLM_PAIR_MODEL') || model, namerBatch = flag('--namer-batch', '0'), prompt = flag('--prompt', 'prompts/namer/naturalness-v3.md');
 const [inPath, outDir] = argv;
 if (!inPath || !outDir) throw new Error('usage: <신청서.json> <출력폴더> [--picks <hanja-picks.json>] [...]');
 mkdirSync(outDir, { recursive: true });

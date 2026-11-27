@@ -64,3 +64,10 @@ test('응답 본문이 JSON이 아니면 최대 formatRetries(기본 2)번 다�
   await expect(callOpenAICompatible({ apiKey: 'k', baseUrl: 'https://x', model: 'm', system: 's', input: {}, fetch: bad as any })).rejects.toThrow(/JSON/);
   expect(n).toBe(3);
 });
+
+import { pickVar } from '../src/llm/provider.js';
+test('설정 값은 환경 변수가 먼저, 없으면 .dev.vars', () => {
+  expect(pickVar({ LLM_NAMER_MODEL: 'a' }, { LLM_NAMER_MODEL: 'b' }, 'LLM_NAMER_MODEL')).toBe('a');
+  expect(pickVar({}, { LLM_PAIR_MODEL: 'b' }, 'LLM_PAIR_MODEL')).toBe('b');
+  expect(pickVar({}, {}, 'LLM_PAIR_MODEL')).toBeUndefined();
+});
