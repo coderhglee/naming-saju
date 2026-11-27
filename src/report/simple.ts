@@ -187,7 +187,7 @@ function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no:
   </div>
   <div class="what">
     <ul class="meanings">${c.meanings.map(m => `<li><span class="ch e-${esc(c.jawon.find(j => j.char === m.char)?.el ?? 'none')}">${esc(m.char)}</span> ${esc(m.meaning)}</li>`).join('')}</ul>
-    ${c.input.hanjaNote ? `<p class="pop">두 글자 뜻: ${esc(c.input.hanjaNote.meaning)} — ${esc(c.input.hanjaNote.reason)}${c.input.hanjaNote.wishFit !== undefined ? ` (원하는 뜻과 맞음 ${c.input.hanjaNote.wishFit}/5)` : ''} <span class="src">AI 판단</span></p>` : ''}
+    ${c.input.hanjaNote ? `<p class="pop">두 글자 뜻: ${esc(c.input.hanjaNote.meaning)} — ${esc(c.input.hanjaNote.reason)}${c.input.hanjaNote.wishFit !== undefined ? ` (원하는 뜻과 맞음 ${c.input.hanjaNote.wishFit}/5${c.rank?.wishAdjust ? `, 순위 ${c.rank.wishAdjust}` : ''})` : ''} <span class="src">AI 판단</span></p>` : ''}
     <p class="reason">${esc(reasonParagraph(c, r))}</p>
     ${c.meaningNote ? `<p class="note">${esc(c.meaningNote)} <span class="ai">AI 작성</span></p>` : ''}
     <div class="fit"><span>어울림 점수</span>${meter(c.rank!.key)}<b>${c.rank!.key}</b></div>
