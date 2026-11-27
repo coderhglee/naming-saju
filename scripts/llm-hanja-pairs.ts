@@ -1,9 +1,10 @@
 /*
  * 작명가 LLM 판단 ③: 이름마다 앞뒤 한자 뜻이 이어지는 짝 고르기
- * usage: tsx scripts/llm-hanja-pairs.ts <신청서.json> <names.txt> <out-candidates.json> [--model opus] [--batch 40] [--prompt prompts/namer/hanja-pairs.md] [--tag 반복번호]
+ * usage: tsx scripts/llm-hanja-pairs.ts <신청서.json> <names.txt> <out-candidates.json> [--model opus] [--batch 40] [--runs 2] [--prompt prompts/namer/hanja-pairs.md] [--tag 반복번호]
  * - 로직: 음절마다 쓸 수 있는 한자 전부(인명용·KS X 1001·뜻 경고/흉자 아님·자원오행 있음)를 훈음과 함께 준다.
  *   사주 적합도는 보내지 않고 한자 순서도 코드값 순으로 둔다(1순위는 뜻, 2순위 수리·사주는 채점 단계가 정한다).
  * - LLM: 이름마다 짝 1~5개와 합친 뜻·이유. 검증: 목록 밖 한자, 글자 수, 쌍 수, 반복, 빠진 이름(빠진 것만 최대 2번 재질의).
+ * - runs번 고르고 합친다(합집합, 여러 번 나온 짝 먼저). 실행마다 고르는 짝이 달라 순위가 흔들리는 것을 줄인다.
  * - 기록: private/llm-runs/hanja-pairs-<hash>.json (묶음마다, 같은 프롬프트·입력이면 다시 부르지 않음)
  * 개인정보: 성별, 한글 이름 후보, 한자 목록만 보낸다.
  */
@@ -11,13 +12,13 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runPipeline, sexOf } from '../src/pipeline.js';
 import { offerHanja } from '../src/data/hanja-offer.js';
-import { pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
+import { mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
 import { callClaude } from '../src/llm/claude-cli.js';
 import type { NamingInput } from '../src/types.js';
 
 const argv = process.argv.slice(2);
 const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
-const model = flag('--model', 'opus'), batch = Number(flag('--batch', '40')), promptFile = flag('--prompt', 'prompts/namer/hanja-pairs.md'), tag = flag('--tag', '');
+const model = flag('--model', 'opus'), batch = Number(flag('--batch', '40')), promptFile = flag('--prompt', 'prompts/namer/hanja-pairs.md'), tag = flag('--tag', ''), nRuns = Number(flag('--runs', '2'));
 const [inPath, namesPath, outPath] = argv;
 const prompt = readFileSync(promptFile, 'utf8');
 const nInput = JSON.parse(readFileSync(inPath, 'utf8')) as NamingInput;
@@ -35,35 +36,41 @@ const dropped = allNames.filter(n => !names.includes(n));
 if (dropped.length) console.error(`쓸 한자가 없는 음절이 있어 뺀 이름: ${dropped.join(' ')}`);
 mkdirSync('private/llm-runs', { recursive: true });
 
-const out: HanjaPairsOutput = { names: [] };
 const runs: string[] = [];
-for (let i = 0; i < names.length; i += batch) {
-  const part = names.slice(i, i + batch);
-  const syls = [...new Set(part.flatMap(n => [...n]))].sort();
-  const input = { sex, names: part, hanja: Object.fromEntries(syls.map(s => [s, opts(s)])) };
-  const offered = Object.fromEntries(syls.map(s => [s, opts(s).map(o => o.hanja)]));
-  const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + tag).digest('hex').slice(0, 12);
-  const runPath = `private/llm-runs/hanja-pairs-${hash}.json`;
-  let run: any;
-  if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
-  else {
-    const r = callClaude(prompt, input, model);
-    run = { task: 'hanja-pairs', promptFile, requestedModel: model, tag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPairs(r.output, part, offered) };
-    writeFileSync(runPath, JSON.stringify(run, null, 1));
+const outs: HanjaPairsOutput[] = [];
+for (let rr = 0; rr < nRuns; rr++) {
+  const rtag = rr ? `${tag}r${rr + 1}` : tag;
+  const out: HanjaPairsOutput = { names: [] };
+  for (let i = 0; i < names.length; i += batch) {
+    const part = names.slice(i, i + batch);
+    const syls = [...new Set(part.flatMap(n => [...n]))].sort();
+    const input = { sex, names: part, hanja: Object.fromEntries(syls.map(s => [s, opts(s)])) };
+    const offered = Object.fromEntries(syls.map(s => [s, opts(s).map(o => o.hanja)]));
+    const hash = createHash('sha256').update(prompt + JSON.stringify(input) + model + rtag).digest('hex').slice(0, 12);
+    const runPath = `private/llm-runs/hanja-pairs-${hash}.json`;
+    let run: any;
+    if (existsSync(runPath)) run = JSON.parse(readFileSync(runPath, 'utf8'));
+    else {
+      const r = callClaude(prompt, input, model);
+      run = { task: 'hanja-pairs', promptFile, requestedModel: model, tag: rtag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPairs(r.output, part, offered) };
+      writeFileSync(runPath, JSON.stringify(run, null, 1));
+    }
+    for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); k++) {
+      const missing = run.problems.map((x: string) => x.replace('빠진 이름: ', ''));
+      const r = callClaude(prompt, { ...input, names: missing }, model);
+      const add = (r.output.names ?? []).filter((x: any) => missing.includes(x.name));
+      run.output.names.push(...add);
+      run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: any) => x.name) }];
+      run.problems = validateHanjaPairs(run.output, part, offered);
+      writeFileSync(runPath, JSON.stringify(run, null, 1));
+    }
+    if (run.problems.length) { console.error(`검증 실패(run ${hash}):`, run.problems.slice(0, 10)); process.exit(1); }
+    out.names.push(...run.output.names);
+    runs.push(`${hash}(${run.model})`);
   }
-  for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); k++) {
-    const missing = run.problems.map((x: string) => x.replace('빠진 이름: ', ''));
-    const r = callClaude(prompt, { ...input, names: missing }, model);
-    const add = (r.output.names ?? []).filter((x: any) => missing.includes(x.name));
-    run.output.names.push(...add);
-    run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: any) => x.name) }];
-    run.problems = validateHanjaPairs(run.output, part, offered);
-    writeFileSync(runPath, JSON.stringify(run, null, 1));
-  }
-  if (run.problems.length) { console.error(`검증 실패(run ${hash}):`, run.problems.slice(0, 10)); process.exit(1); }
-  out.names.push(...run.output.names);
-  runs.push(`${hash}(${run.model})`);
+  outs.push(out);
 }
+const out = mergePairRuns(outs);
 const cands = pairsToCandidates(out);
 writeFileSync(outPath, JSON.stringify(cands, null, 1));
-console.log(`${names.length}개 이름 → 한자 짝 ${cands.length}개 (runs ${runs.join(', ')})`);
+console.log(`${names.length}개 이름 → 한자 짝 ${cands.length}개 (${nRuns}회 합침, runs ${runs.join(', ')})`);

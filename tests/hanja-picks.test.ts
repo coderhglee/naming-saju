@@ -68,3 +68,15 @@ test('짝은 이름마다 5개까지 받는다', () => {
   const pairs = ['瑞潾', '瑞璘', '書潾', '書璘', '舒璘'].map(h => ({ hanja: h, meaning: 'm', reason: 'r' }));
   expect(validateHanjaPairs({ names: [{ name: '서린', pairs }] }, ['서린'], offered5)).toEqual([]);
 });
+
+import { mergePairRuns } from '../src/llm/hanja.js';
+test('여러 번 고른 짝을 합친다: 합집합, 여러 번 나온 짝 먼저, 같으면 더 앞 순위 먼저, 뜻·이유는 처음 나온 것', () => {
+  const p = (h: string, m = h) => ({ hanja: h, meaning: m, reason: 'r' });
+  const m = mergePairRuns([
+    { names: [{ name: '서이', pairs: [p('瑞怡', '첫회'), p('舒怡'), p('瑞珥')] }, { name: '해윤', pairs: [p('海潤')] }] },
+    { names: [{ name: '서이', pairs: [p('瑞珥'), p('曙怡'), p('瑞怡', '둘째회')] }, { name: '해윤', pairs: [p('海玧'), p('海潤')] }] },
+  ]);
+  expect(m.names.find(x => x.name === '서이')!.pairs.map(x => x.hanja)).toEqual(['瑞怡', '瑞珥', '舒怡', '曙怡']);
+  expect(m.names.find(x => x.name === '서이')!.pairs[0].meaning).toBe('첫회');
+  expect(m.names.find(x => x.name === '해윤')!.pairs.map(x => x.hanja)).toEqual(['海潤', '海玧']);
+});

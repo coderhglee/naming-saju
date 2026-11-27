@@ -63,3 +63,19 @@ export function validateHanjaPairs(out: any, names: string[], offered: Record<st
 /** 검증된 쌍 → 채점할 후보 목록 */
 export const pairsToCandidates = (out: HanjaPairsOutput) =>
   out.names.flatMap(x => x.pairs.map(pr => ({ hangul: x.name, hanja: pr.hanja, hanjaNote: { meaning: pr.meaning, reason: pr.reason } })));
+
+/** 같은 프롬프트로 여러 번 고른 짝을 합친다(합집합). 순서: 나온 횟수 많은 순 → 가장 앞선 순위 → 처음 나온 순. 뜻·이유는 처음 나온 것. */
+export function mergePairRuns(runs: HanjaPairsOutput[]): HanjaPairsOutput {
+  const by = new Map<string, Map<string, { pair: HanjaPair; count: number; best: number; seen: number }>>();
+  let seen = 0;
+  for (const run of runs) for (const x of run.names) {
+    const m = by.get(x.name) ?? new Map();
+    by.set(x.name, m);
+    x.pairs.forEach((pr, i) => {
+      const e = m.get(pr.hanja);
+      if (e) { e.count++; e.best = Math.min(e.best, i); }
+      else m.set(pr.hanja, { pair: pr, count: 1, best: i, seen: seen++ });
+    });
+  }
+  return { names: [...by].map(([name, m]) => ({ name, pairs: [...m.values()].sort((a, b) => b.count - a.count || a.best - b.best || a.seen - b.seen).map(e => e.pair) })) };
+}
