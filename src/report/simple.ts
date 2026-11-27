@@ -48,7 +48,7 @@ export function plainCons(c: CandidateResult, r: PipelineResult): string[] {
     else if (w.code === 'ELDER_OVERLAP') out.push(`웃어른 '${q}'${josa(q, '과', '와')} 같은 글자가 들어갑니다.`);
     else if (w.code === 'MEANING_NEGATIVE') out.push(`${ch} 한자의 사전 풀이에 좋지 않은 뜻의 표현(${w.message.match(/있음\(([^)]+)\)/)?.[1] ?? ''})이 함께 있습니다.`);
     else if (w.code === 'COURT_NONSTANDARD') out.push(`${ch} 한자는 출생신고 전산 입력이 되는지 미리 확인해야 합니다.`);
-    else if (w.code === 'DICT_WORD' || w.code === 'DICT_FULLNAME') out.push(`같은 소리의 단어${w.code === 'DICT_FULLNAME' ? `(성 포함 '${q}')` : ''}: ${w.message.slice(w.message.indexOf(': ') + 2)} (국립국어원 우리말샘)`);
+    else if (w.code === 'DICT_WORD' || w.code === 'DICT_FULLNAME') out.push(`${w.code === 'DICT_FULLNAME' ? `성까지 붙인 '${q}'` : `'${q}'`}${josa(q, '과', '와')} 소리가 같은 단어(${w.message.slice(w.message.indexOf(': ') + 2)}, 국립국어원 우리말샘)가 사전에 있습니다.`);
     else if (w.code === 'BAD_CHAR') out.push(`${ch} 한자는 뜻이 좋지 않습니다.`);
   }
   for (const j of c.jawon) {

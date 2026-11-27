@@ -97,3 +97,9 @@ test('작명가가 고른 한자 쌍의 합친 뜻과 이유를 카드에 보여
   const h = renderSimple(r2);
   expect(h).toContain('두 글자 뜻: 상서롭고 뛰어난 사람 — 두 글자 뜻이 밝게 이어진다');
 });
+
+test('같은 소리 단어 주의도 문장으로 끝난다', () => {
+  const c = { check: { warnings: [{ code: 'DICT_WORD', message: "'하윤'와 소리가 같은 단어: 河潤 강물이 땅을 윤택하게 한다는 뜻으…", source: 'x' }] }, jawon: [] } as any;
+  const s = plainCons(c, r)[0];
+  expect(s).toBe("'하윤'과 소리가 같은 단어(河潤 강물이 땅을 윤택하게 한다는 뜻으…, 국립국어원 우리말샘)가 사전에 있습니다.");
+});
