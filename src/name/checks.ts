@@ -4,7 +4,7 @@ import { pronounce } from './pronounce.js';
 import { meaningWarnings } from './meaning.js';
 
 export interface AvoidName { hangul: string; hanja?: string; relation: 'elder' | 'peer' }
-export interface CandidateInput { hangul: string; hanja: string; mine?: boolean; source?: string }
+export interface CandidateInput { hangul: string; hanja: string; mine?: boolean; source?: string; hanjaNote?: { meaning: string; reason: string } }
 export interface Dolim { pos: 'middle' | 'last'; hangul: string; hanja: string }
 export interface CheckResult { eliminated: boolean; reasons: Note[]; warnings: Note[] }
 export const BAD_CHARS = ['死', '病', '亡', '凶', '殺', '苦', '哭', '惡', '鬼', '喪'];

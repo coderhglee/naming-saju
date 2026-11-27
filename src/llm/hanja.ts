@@ -29,3 +29,37 @@ export function validateHanjaPicks(out: any, offered: Record<string, string[]>):
 /** 검증된 출력 → picks 파일 형식 {음절: [한자…]} */
 export const toPicks = (out: HanjaPicksOutput): Record<string, string[]> =>
   Object.fromEntries(out.picks.map(x => [x.syllable, [...new Set(x.hanja)]]));
+
+/** 작명가 LLM 판단 ③(쌍): 이름마다 앞뒤 한자 뜻이 이어지는 쌍을 고른다 */
+export interface HanjaPair { hanja: string; meaning: string; reason: string }
+export interface HanjaPairsOutput { names: { name: string; pairs: HanjaPair[] }[] }
+export const MAX_PAIRS = 3;
+
+export function validateHanjaPairs(out: any, names: string[], offered: Record<string, string[]>): string[] {
+  if (!out || !Array.isArray(out.names)) return ['names 배열 없음'];
+  const p: string[] = [];
+  const seen = new Set<string>();
+  for (const x of out.names) {
+    const n = x?.name;
+    if (!names.includes(n)) { p.push(`입력에 없는 이름: ${n}`); continue; }
+    if (seen.has(n)) p.push(`이름 중복: ${n}`);
+    seen.add(n);
+    const pairs: any[] = Array.isArray(x.pairs) ? x.pairs : [];
+    if (pairs.length < 1 || pairs.length > MAX_PAIRS) p.push(`쌍 수 오류: ${n} ${pairs.length}개`);
+    const dup = new Set<string>();
+    for (const pr of pairs) {
+      const h = String(pr?.hanja ?? ''), hs = [...h], ss = [...n];
+      if (hs.length !== ss.length) { p.push(`글자 수 불일치: ${n} ${h}`); continue; }
+      hs.forEach((ch, i) => { if (!(offered[ss[i]] ?? []).includes(ch)) p.push(`목록 밖 한자: ${n} ${h} (${ss[i]} ${ch})`); });
+      if (dup.has(h)) p.push(`같은 쌍 반복: ${n} ${h}`);
+      dup.add(h);
+      if (typeof pr.meaning !== 'string' || !pr.meaning.trim() || typeof pr.reason !== 'string' || !pr.reason.trim()) p.push(`뜻·이유 없음: ${n} ${h}`);
+    }
+  }
+  for (const n of names) if (!seen.has(n)) p.push(`빠진 이름: ${n}`);
+  return [...new Set(p)];
+}
+
+/** 검증된 쌍 → 채점할 후보 목록 */
+export const pairsToCandidates = (out: HanjaPairsOutput) =>
+  out.names.flatMap(x => x.pairs.map(pr => ({ hangul: x.name, hanja: pr.hanja, hanjaNote: { meaning: pr.meaning, reason: pr.reason } })));

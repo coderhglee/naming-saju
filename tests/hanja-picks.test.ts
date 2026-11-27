@@ -31,3 +31,34 @@ test('입력에 없는 음절이나 같은 한자 반복도 잡는다', () => {
   expect(p).toContain('중복 한자: 서 瑞');
   expect(p).toContain('입력에 없는 음절: 하');
 });
+
+import { validateHanjaPairs, pairsToCandidates } from '../src/llm/hanja.js';
+const offered2 = { 서: ['瑞', '書'], 린: ['璘', '潾'], 온: ['溫', '瑥'] };
+
+test('이름마다 제시한 한자로 만든 쌍 1~3개와 합친 뜻·이유가 있으면 통과', () => {
+  const out = { names: [
+    { name: '서린', pairs: [{ hanja: '瑞潾', meaning: '상서로운 맑은 물', reason: '뜻이 이어진다' }, { hanja: '書璘', meaning: '글과 옥빛', reason: '단정하다' }] },
+    { name: '서온', pairs: [{ hanja: '瑞溫', meaning: '상서롭고 따뜻함', reason: '밝다' }] },
+  ] };
+  expect(validateHanjaPairs(out, ['서린', '서온'], offered2)).toEqual([]);
+  expect(pairsToCandidates(out)).toEqual([
+    { hangul: '서린', hanja: '瑞潾', hanjaNote: { meaning: '상서로운 맑은 물', reason: '뜻이 이어진다' } },
+    { hangul: '서린', hanja: '書璘', hanjaNote: { meaning: '글과 옥빛', reason: '단정하다' } },
+    { hangul: '서온', hanja: '瑞溫', hanjaNote: { meaning: '상서롭고 따뜻함', reason: '밝다' } },
+  ]);
+});
+
+test('쌍 검증: 목록 밖 한자, 글자 수 불일치, 4쌍 이상, 같은 쌍 반복, 뜻 없음, 빠진 이름', () => {
+  const p = validateHanjaPairs({ names: [
+    { name: '서린', pairs: [{ hanja: '瑞麟', meaning: 'x', reason: 'x' }, { hanja: '瑞', meaning: 'x', reason: 'x' }] },
+    { name: '서온', pairs: [1, 2, 3, 4].map(() => ({ hanja: '瑞溫', meaning: '', reason: 'x' })) },
+    { name: '하린', pairs: [] },
+  ] }, ['서린', '서온', '수린'], offered2);
+  expect(p).toContain('목록 밖 한자: 서린 瑞麟 (린 麟)');
+  expect(p).toContain('글자 수 불일치: 서린 瑞');
+  expect(p).toContain('쌍 수 오류: 서온 4개');
+  expect(p).toContain('같은 쌍 반복: 서온 瑞溫');
+  expect(p).toContain('뜻·이유 없음: 서온 瑞溫');
+  expect(p).toContain('입력에 없는 이름: 하린');
+  expect(p).toContain('빠진 이름: 수린');
+});
