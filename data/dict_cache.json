@@ -26560,6 +26560,145 @@
    "senses": [],
    "subtitleFreq": 0,
    "from": "local 20260602"
+  },
+  "서아": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "김서아": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "지유": {
+   "senses": [
+    {
+     "word": "지유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "地維",
+     "definition": "대지(大地)를 버티어 받든다고 하는 상상의 밧줄",
+     "link": "http://opendict.korean.go.kr/dictionary/view?sense_no=517174"
+    },
+    {
+     "word": "지유",
+     "pos": "명사",
+     "type": "일반어",
+     "cat": null,
+     "origin": "地維",
+     "definition": "‘대지’를 비유적으로 이르는 말",
+     "link": "http://opendict.korean.go.kr/dictionary/view?sense_no=520629"
+    }
+   ],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "김지유": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박시준": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박은준": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박이우": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박선준": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박연준": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박시호": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박도진": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박도원": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박도운": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박은후": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박도한": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박건후": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박태한": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박선재": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박은찬": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박시완": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박이찬": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박우준": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박윤준": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
+  },
+  "박한준": {
+   "senses": [],
+   "subtitleFreq": 0,
+   "from": "local 20260602"
   }
  },
  "fetchedAt": "2026-11-27T02:16:00.219Z",
