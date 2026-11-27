@@ -52,3 +52,15 @@ test('캐시 키 덧붙임: 추가 옵션이 있을 때만 붙여 기존 기록(
   expect(cacheSuffix({ provider: 'openai-compatible', apiKey: 'k', baseUrl: 'u', options: {} })).toBe('');
   expect(cacheSuffix({ provider: 'openai-compatible', apiKey: 'k', baseUrl: 'u', options: { enable_thinking: false } })).toBe('|{"enable_thinking":false}');
 });
+
+test('응답 본문이 JSON이 아니면 최대 formatRetries(기본 2)번 다시 요청한다', async () => {
+  let n = 0;
+  const f = async () => new Response(JSON.stringify(completion(n++ === 0 ? '{"ratings": [ {"name" "서린"}' : '{"ok":true}')), { status: 200, headers: { 'content-type': 'application/json' } });
+  const r = await callOpenAICompatible({ apiKey: 'k', baseUrl: 'https://x', model: 'm', system: 's', input: {}, fetch: f as any });
+  expect(r.output).toEqual({ ok: true });
+  expect(n).toBe(2);
+  n = 0;
+  const bad = async () => { n++; return new Response(JSON.stringify(completion('not json')), { status: 200, headers: { 'content-type': 'application/json' } }); };
+  await expect(callOpenAICompatible({ apiKey: 'k', baseUrl: 'https://x', model: 'm', system: 's', input: {}, fetch: bad as any })).rejects.toThrow(/JSON/);
+  expect(n).toBe(3);
+});
