@@ -8,8 +8,8 @@
  * 개인정보: 성·성별·출생 연도만 보낸다.
  */
 import { createHash } from 'node:crypto';
+import { callLLM } from '../src/llm/provider.js';
 import { firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gradeOf } from '../src/llm/namer.js';
 
@@ -40,24 +40,18 @@ function validate(out: any): string[] {
   return p;
 }
 
-function call(inp: typeof input) {
-  const raw = execFileSync('claude', ['-p', JSON.stringify(inp), '--system-prompt', prompt, '--model', model, '--output-format', 'json', '--max-turns', '1', '--no-session-persistence'],
-    { env: { ...process.env, ANTHROPIC_API_KEY: '' }, maxBuffer: 64 << 20, timeout: 600_000 }).toString('utf8');
-  const res = JSON.parse(raw);
-  const text = String(res.result).replace(/^```(?:json)?\s*|\s*```$/g, '');
-  return { output: JSON.parse(text), model: Object.keys(res.modelUsage ?? {}) };
-}
+const call = (inp: typeof input) => callLLM(prompt, inp, model); // qwen* → Model Studio, 그 밖 → claude CLI
 let run: any;
 run = loadRun(runPath);
 if (!run) {
-  const r = call(input);
+  const r = await call(input);
   run = { task: 'naturalness', promptFile, requestedModel: model, tag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validate(r.output) };
   run = firstWrite(runPath, run);
 }
 // 이름을 빠뜨리기만 한 경우: 빠진 이름만 같은 프롬프트로 다시 물어 합친다(최대 2번, 기록에 남김)
 for (let i = 0; i < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); i++) {
   const missing = run.problems.map((x: string) => x.replace('빠진 이름: ', ''));
-  const r = call({ ...input, names: missing });
+  const r = await call({ ...input, names: missing });
   const add = (r.output.ratings ?? []).filter((x: Rating) => missing.includes(x.name));
   run.output.ratings.push(...add);
   run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: Rating) => x.name) }];

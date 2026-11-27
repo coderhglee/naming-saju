@@ -16,7 +16,8 @@ import { runPipeline, sexOf } from '../src/pipeline.js';
 import { offerHanja } from '../src/data/hanja-offer.js';
 import { meaningOf } from '../src/name/meaning.js';
 import { dropInvalidPairs, filterByWish, mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
-import { callClaude, firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
+import { firstWrite, loadRun, saveRun, incognito } from '../src/llm/claude-cli.js';
+import { callLLM } from '../src/llm/provider.js';
 import type { NamingInput } from '../src/types.js';
 
 const argv = process.argv.slice(2);
@@ -57,7 +58,7 @@ for (let rr = 0; rr < nRuns; rr++) {
     let run: any;
     run = loadRun(runPath);
     if (!run) {
-      const r = callClaude(prompt, input, model);
+      const r = await callLLM(prompt, input, model);
       run = { task: 'hanja-pairs', promptFile, requestedModel: model, tag: rtag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPairs(r.output, part, offered, { wish: !!input.wish }) };
       run = firstWrite(runPath, run);
     }
@@ -72,7 +73,7 @@ for (let rr = 0; rr < nRuns; rr++) {
     }
     for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); k++) {
       const missing = run.problems.map((x: string) => x.replace('빠진 이름: ', ''));
-      const r = callClaude(prompt, { ...input, names: missing }, model);
+      const r = await callLLM(prompt, { ...input, names: missing }, model);
       const add = (r.output.names ?? []).filter((x: any) => missing.includes(x.name));
       run.output.names.push(...add);
       run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: any) => x.name) }];
