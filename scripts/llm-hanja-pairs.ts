@@ -74,8 +74,11 @@ for (let rr = 0; rr < nRuns; rr++) {
     for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); k++) {
       const missing = run.problems.map((x: string) => x.replace('빠진 이름: ', ''));
       const r = await callLLM(prompt, { ...input, names: missing }, model);
-      const add = (r.output.names ?? []).filter((x: any) => missing.includes(x.name));
+      // 다시 받은 짝도 같은 검증으로 걸러 잘못된 짝은 버린다
+      const d2 = dropInvalidPairs({ names: (r.output.names ?? []).filter((x: any) => missing.includes(x.name)) }, missing, offered, { wish: !!input.wish });
+      const add = d2.out.names;
       run.output.names.push(...add);
+      if (d2.dropped.length) { run.dropped = [...(run.dropped ?? []), ...d2.dropped]; console.error(`버린 짝(재질의, run ${hash}): ${d2.dropped.join(', ')}`); }
       run.repairs = [...(run.repairs ?? []), { at: new Date().toISOString(), asked: missing, got: add.map((x: any) => x.name) }];
       run.problems = validateHanjaPairs(run.output, part, offered, { wish: !!input.wish });
       saveRun(runPath, run);
