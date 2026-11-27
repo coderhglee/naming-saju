@@ -35,7 +35,7 @@ export interface NamingInput {
   meaningNotes?: { candidateId: string; text: string }[];
   /** 작명가 LLM 이름다움 등급(scripts/llm-naturalness.ts 결과). 키는 성을 뺀 한글 이름 */
   namerGrades?: Record<string, NamerGrade>;
-  options?: { eum?: EumOptions; /** 원하는 뜻 맞음 4점 미만일 때 1점당 감점(기본 3, 0이면 끔) */ wishPenalty?: number; excludePopular?: { recentYears: number; maxRank: number }; excludeSimilar?: boolean; excludeNames?: string[]; excludeWords?: boolean;
+  options?: { eum?: EumOptions; /** 원하는 뜻 맞음 4점 미만일 때 1점당 감점(기본 8, 0이면 끔) */ wishPenalty?: number; excludePopular?: { recentYears: number; maxRank: number }; excludeSimilar?: boolean; excludeNames?: string[]; excludeWords?: boolean;
     /** filter: '하' 제외 / bonus: '하' 제외 + 등급별 가산점 / blend: minScore 미만 제외 + 순위 점수 = (1-weight)·사주 점수 + weight·작명가 점수 */
     namer?: { mode: 'filter' | 'bonus'; bonus?: { 상: number; 중: number } } | { mode: 'blend'; weight: number; minScore: number; /** 이 점수 미만은 제외하지 않고 1점당 softPenalty 감점 */ softMin?: number; softPenalty?: number } };
 }

@@ -21,12 +21,12 @@ test('작명가 의견 줄에 원하는 뜻 맞음 점수를 함께 보여 준�
 
 const note = (f: number) => ({ meaning: 'm', reason: 'r', wishFit: f });
 const wc = [{ hangul: '서준', hanja: '瑞俊', hanjaNote: note(2) }, { hangul: '세은', hanja: '世銀', hanjaNote: note(5) }];
-test('원하는 뜻 맞음 4점 미만이면 1점 모자랄 때마다 순위 점수 3점 감점(4 이상은 그대로)', () => {
+test('원하는 뜻 맞음 4점 미만이면 1점 모자랄 때마다 순위 점수 8점 감점(4 이상은 그대로)', () => {
   const off = runPipeline({ ...sample, candidates: wc });
   const on = runPipeline({ ...sample, wish: '지혜', candidates: wc });
   const m = (r: typeof on, id: string) => r.candidates.find(c => c.id === id)!.rank!;
-  expect(m(on, '서준/瑞俊').wishAdjust).toBe(-6);
-  expect(m(on, '서준/瑞俊').mean).toBeCloseTo(m(off, '서준/瑞俊').mean - 6, 5);
+  expect(m(on, '서준/瑞俊').wishAdjust).toBe(-16);
+  expect(m(on, '서준/瑞俊').mean).toBeCloseTo(m(off, '서준/瑞俊').mean - 16, 5);
   expect(m(on, '세은/世銀').wishAdjust).toBeUndefined();
   expect(m(on, '세은/世銀').mean).toBe(m(off, '세은/世銀').mean);
 });

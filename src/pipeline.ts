@@ -117,8 +117,8 @@ export function runPipeline(input: NamingInput): PipelineResult {
     if (no.mode === 'bonus' && c.namer.grade !== '하') return (no.bonus ?? { 상: 10, 중: 0 })[c.namer.grade];
     return 0;
   };
-  // 원하는 뜻이 있을 때: 작명가가 매긴 맞음 점수가 4점 미만이면 1점 모자랄 때마다 wishPenalty(기본 3)점 감점
-  const wishPenalty = input.options?.wishPenalty ?? 3;
+  // 원하는 뜻이 있을 때: 작명가가 매긴 맞음 점수가 4점 미만이면 1점 모자랄 때마다 wishPenalty(기본 8)점 감점
+  const wishPenalty = input.options?.wishPenalty ?? 8;
   // 작명가 점수가 softMin 미만(minScore 이상)이면 제외 대신 1점당 softPenalty 감점
   const namerAdjustOf = (c: CandidateResult) => {
     if (no?.mode !== 'blend' || no.softMin === undefined || !c.namer) return 0;
