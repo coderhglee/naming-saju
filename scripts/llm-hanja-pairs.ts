@@ -1,6 +1,6 @@
 /*
  * 작명가 LLM 판단 ③: 이름마다 앞뒤 한자 뜻이 이어지는 짝 고르기
- * usage: tsx scripts/llm-hanja-pairs.ts <신청서.json> <names.txt> <out-candidates.json> [--model opus] [--batch 40] [--runs 2] [--prompt prompts/namer/hanja-pairs.md] [--tag 반복번호]
+ * usage: tsx scripts/llm-hanja-pairs.ts <신청서.json> <names.txt> <out-candidates.json> [--model opus] [--batch 40] [--runs 3] [--prompt prompts/namer/hanja-pairs.md] [--tag 반복번호]
  * - 로직: 음절마다 쓸 수 있는 한자 전부(인명용·KS X 1001·뜻 경고/흉자 아님·자원오행 있음)를 훈음과 함께 준다.
  *   사주 적합도는 보내지 않고 한자 순서도 코드값 순으로 둔다(1순위는 뜻, 2순위 수리·사주는 채점 단계가 정한다).
  * - LLM: 이름마다 짝 1~5개와 합친 뜻·이유. 검증: 목록 밖 한자, 글자 수, 쌍 수, 반복, 빠진 이름(빠진 것만 최대 2번 재질의).
@@ -18,7 +18,7 @@ import type { NamingInput } from '../src/types.js';
 
 const argv = process.argv.slice(2);
 const flag = (k: string, d: string) => { const i = argv.indexOf(k); return i >= 0 ? argv.splice(i, 2)[1] : d; };
-const model = flag('--model', 'opus'), batch = Number(flag('--batch', '40')), promptFile = flag('--prompt', 'prompts/namer/hanja-pairs.md'), tag = flag('--tag', ''), nRuns = Number(flag('--runs', '2'));
+const model = flag('--model', 'opus'), batch = Number(flag('--batch', '40')), promptFile = flag('--prompt', 'prompts/namer/hanja-pairs.md'), tag = flag('--tag', ''), nRuns = Number(flag('--runs', '3'));
 const [inPath, namesPath, outPath] = argv;
 const prompt = readFileSync(promptFile, 'utf8');
 const nInput = JSON.parse(readFileSync(inPath, 'utf8')) as NamingInput;
