@@ -89,3 +89,17 @@ export function mergePairRuns(runs: HanjaPairsOutput[]): HanjaPairsOutput {
   return { names: [...by].map(([name, m]) => ({ name, pairs: [...m.values()].sort((a, b) => b.count - a.count || a.best - b.best || a.seen - b.seen)
     .map(e => (e.fits.length ? { ...e.pair, wishFit: Math.round(e.fits.reduce((x, y) => x + y, 0) / e.fits.length * 10) / 10 } : e.pair)) })) };
 }
+
+/** 검증에 걸린 짝만 버린다. 짝이 하나도 남지 않은 이름은 목록에서 빼서 '빠진 이름'으로 다시 묻게 한다. */
+export function dropInvalidPairs(out: HanjaPairsOutput, names: string[], offered: Record<string, string[]>, opt: { wish?: boolean } = {}): { out: HanjaPairsOutput; dropped: string[] } {
+  const dropped: string[] = [];
+  const keep = out.names.filter(x => names.includes(x.name)).map(x => ({
+    ...x,
+    pairs: x.pairs.filter(p => {
+      const ok = validateHanjaPairs({ names: [{ name: x.name, pairs: [p] }] }, [x.name], offered, opt).length === 0;
+      if (!ok) dropped.push(`${x.name} ${p.hanja}`);
+      return ok;
+    }),
+  })).filter(x => x.pairs.length);
+  return { out: { names: keep }, dropped };
+}

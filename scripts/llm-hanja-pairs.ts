@@ -3,7 +3,8 @@
  * usage: tsx scripts/llm-hanja-pairs.ts <신청서.json> <names.txt> <out-candidates.json> [--model opus] [--batch 40] [--runs 3] [--prompt prompts/namer/hanja-pairs.md] [--tag 반복번호]
  * - 로직: 음절마다 쓸 수 있는 한자 전부(인명용·KS X 1001·뜻 경고/흉자 아님·자원오행 있음)를 훈음과 함께 준다.
  *   사주 적합도는 보내지 않고 한자 순서도 코드값 순으로 둔다(1순위는 뜻, 2순위 수리·사주는 채점 단계가 정한다).
- * - LLM: 이름마다 짝 1~5개와 합친 뜻·이유. 검증: 목록 밖 한자, 글자 수, 쌍 수, 반복, 빠진 이름(빠진 것만 최대 2번 재질의).
+ * - LLM: 이름마다 짝 1~5개와 합친 뜻·이유. 검증: 목록 밖 한자, 글자 수, 쌍 수, 반복, 빠진 이름.
+ *   잘못된 짝은 버리고(기록에 dropped), 짝이 없어진 이름과 빠진 이름만 최대 2번 다시 묻는다.
  * - 원하는 뜻(wish)이 있으면 짝마다 맞음 점수(1~5)를 받고, 4점 이상 짝이 있는 이름은 그 짝만 남긴다.
  * - runs번 고르고 합친다(합집합, 여러 번 나온 짝 먼저). 실행마다 고르는 짝이 달라 순위가 흔들리는 것을 줄인다.
  * - 기록: private/llm-runs/hanja-pairs-<hash>.json (묶음마다, 같은 프롬프트·입력이면 다시 부르지 않음)
@@ -14,7 +15,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { runPipeline, sexOf } from '../src/pipeline.js';
 import { offerHanja } from '../src/data/hanja-offer.js';
 import { meaningOf } from '../src/name/meaning.js';
-import { filterByWish, mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
+import { dropInvalidPairs, filterByWish, mergePairRuns, pairsToCandidates, validateHanjaPairs, type HanjaPairsOutput } from '../src/llm/hanja.js';
 import { callClaude, firstWrite } from '../src/llm/claude-cli.js';
 import type { NamingInput } from '../src/types.js';
 
@@ -59,6 +60,15 @@ for (let rr = 0; rr < nRuns; rr++) {
       const r = callClaude(prompt, input, model);
       run = { task: 'hanja-pairs', promptFile, requestedModel: model, tag: rtag, hash, at: new Date().toISOString(), model: r.model, input, output: r.output, problems: validateHanjaPairs(r.output, part, offered, { wish: !!input.wish }) };
       run = firstWrite(runPath, run);
+    }
+    // 잘못된 짝(목록 밖 한자 등)만 버린다. 짝이 다 버려진 이름은 아래에서 빠진 이름으로 다시 묻는다.
+    if (run.problems.length && !run.problems.every((x: string) => x.startsWith('빠진 이름'))) {
+      const d = dropInvalidPairs(run.output, part, offered, { wish: !!input.wish });
+      run.output = d.out;
+      run.dropped = [...(run.dropped ?? []), ...d.dropped];
+      run.problems = validateHanjaPairs(run.output, part, offered, { wish: !!input.wish });
+      writeFileSync(runPath, JSON.stringify(run, null, 1));
+      if (d.dropped.length) console.error(`버린 짝(run ${hash}): ${d.dropped.join(', ')}`);
     }
     for (let k = 0; k < 2 && run.problems.length && run.problems.every((x: string) => x.startsWith('빠진 이름')); k++) {
       const missing = run.problems.map((x: string) => x.replace('빠진 이름: ', ''));

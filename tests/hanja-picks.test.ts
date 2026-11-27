@@ -101,3 +101,16 @@ test('잘 맞는 짝(4 이상)이 있는 이름은 그 짝만 남기고, 없으�
   expect(f.names[1].pairs.map(x => x.hanja)).toEqual(['瑞溫', '書溫']);
   expect(pairsToCandidates(f)[0].hanjaNote).toMatchObject({ wishFit: 5 });
 });
+
+import { dropInvalidPairs } from '../src/llm/hanja.js';
+test('잘못된 짝(목록 밖 한자·글자 수·뜻 없음)만 버리고, 짝이 하나도 안 남은 이름은 빠진 이름으로 돌린다', () => {
+  const out = { names: [
+    { name: '서린', pairs: [{ hanja: '秀璘', meaning: 'm', reason: 'r' }, { hanja: '瑞潾', meaning: 'm', reason: 'r' }] },
+    { name: '서온', pairs: [{ hanja: '瑞', meaning: 'm', reason: 'r' }] },
+  ] };
+  const { out: clean, dropped } = dropInvalidPairs(out, ['서린', '서온'], offered2);
+  expect(clean.names.find(x => x.name === '서린')!.pairs.map(p => p.hanja)).toEqual(['瑞潾']);
+  expect(clean.names.some(x => x.name === '서온')).toBe(false);
+  expect(dropped).toEqual(['서린 秀璘', '서온 瑞']);
+  expect(validateHanjaPairs(clean, ['서린', '서온'], offered2)).toEqual(['빠진 이름: 서온']);
+});
