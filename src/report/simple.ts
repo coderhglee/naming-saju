@@ -90,7 +90,6 @@ export function cautionTags(c: CandidateResult, r: PipelineResult): string[] {
     const [a, b] = [els[i], els[i + 1]];
     if (a && b && relation(a, b) === 'ctl') tags.push(i === sur.length - 1 ? '성과 부딪침' : '글자끼리 부딪침');
   }
-  if (c.criteriaA && !c.criteriaA.allGil) tags.push('획수(참고)');
   return [...new Set(tags)];
 }
 
@@ -115,7 +114,7 @@ function dictHtml(c: CandidateResult): string {
 function popularityHtml(c: CandidateResult): string {
   const p = c.popularity;
   if (!p) return '';
-  if (!p.inTop20) return `<p class="pop">전국 순위: 2008년 이후 상위 20위에 든 적 없음 <span class="src">(대법원 통계는 연도별 상위 20개만 공개)</span></p>${regionHtml(c)}`;
+  if (!p.inTop20) return p.region?.hits ? regionHtml(c) : ''; // 한 번도 상위 20위에 든 적 없으면 '추천 이름' 머리에 한 번만 적는다
   const yrs = p.recent.map(x => `${x.year} ${x.rank ? `${x.rank}위(${x.count!.toLocaleString('ko-KR')}건)` : '20위 밖'}`).join(', ');
   const share = p.genderShare ? ` 남녀 비율(상위 20위 기록 기준): 여 ${Math.round(p.genderShare.F * 100)}%, 남 ${Math.round(p.genderShare.M * 100)}%.` : '';
   return `<p class="pop">전국 순위: ${esc(yrs)}.${esc(share)} <span class="src">대법원 출생신고 통계</span></p>${regionHtml(c)}`;
@@ -141,7 +140,7 @@ export function reasonParagraph(c: CandidateResult, r: PipelineResult): string {
   const n = neededElements(r);
   const goodEls = n.common.length ? n.common : n.some;
   const full = r.input.surname.hangul + c.input.hangul;
-  const s: string[] = [`이름 글자의 뜻은 ${c.meanings.map(m => `${m.char} ${shortMeaning(m.meaning)}`).join(', ')}입니다.`];
+  const s: string[] = [];
   const total = ELEMENTS.reduce((a, e) => a + c.eum[e], 0);
   const share = total ? Math.round(goodEls.reduce((a, e) => a + c.eum[e], 0) / total * 100) : 0;
   const parts: string[] = [];
@@ -152,7 +151,7 @@ export function reasonParagraph(c: CandidateResult, r: PipelineResult): string {
   }
   s.push(parts.length ? `${full}${josa(full, '은', '는')} ${parts.join('이고, ')}이라 이 아이에게 필요한 기운을 채웁니다.` : `${full}${josa(full, '은', '는')} 필요한 기운과 직접 겹치는 부분이 적습니다.`);
   if (c.criteriaA?.good) s.push('획수 풀이(81수리)에서도 좋게 나옵니다.');
-  const cons = plainCons(c, r).filter(x => !x.startsWith('획수 풀이'));
+  const cons = plainCons(c, r).filter(x => !x.startsWith('획수 풀이') && !x.includes('소리가 같은 단어'));
   if (cons.length) s.push(`다만 ${cons[0]}`);
   return s.join(' ');
 }
@@ -171,34 +170,53 @@ const bar = (vals: Record<Element, number>, max: number, cls = 'bar') => {
   const sum = ELEMENTS.reduce((a, e) => a + vals[e], 0) || 1;
   return `<div class="${cls}" role="img" aria-label="${ELEMENTS.map(e => `${KO[e]} ${vals[e]}`).join(', ')}">${ELEMENTS.filter(e => vals[e] > 0).map(e => `<span class="seg e-${e}" style="width:${(vals[e] / (max || sum) * 100).toFixed(2)}%"></span>`).join('')}</div>`;
 };
-const meter = (v: number) => `<div class="meter"><span style="width:${Math.max(0, Math.min(100, v))}%"></span></div>`;
+const meter = (v: number) => `<div class="meter"><span style="width:${Math.round(Math.max(0, Math.min(100, v)) * 10) / 10}%"></span></div>`;
+
+/** 작명가(AI) 의견 한 줄: 이름다움 이유, 두 글자 합친 뜻, 원하는 뜻 맞음 */
+function aiLine(c: CandidateResult): string {
+  const n = c.input.hanjaNote, parts: string[] = [];
+  if (c.namer) parts.push(`${c.namer.reason.replace(/[.\s]+$/, '')}.`);
+  if (n) parts.push(`두 글자를 합치면 '${n.meaning}'${n.wishFit !== undefined ? `, 원하는 뜻과 맞음 ${n.wishFit}/5` : ''}.`);
+  return parts.length ? `<p class="pop">작명가 의견: ${esc(parts.join(' '))} <span class="src">AI 판단</span></p>` : '';
+}
+/** '항목: 해결 방법' 가운데 해결 방법이 같은 것은 한 줄로 묶는다 */
+function groupFixes(xs: string[]): string[] {
+  const by = new Map<string, string[]>(), plain: string[] = [];
+  for (const x of xs) {
+    const i = x.indexOf(': ');
+    if (i < 0) { plain.push(x); continue; }
+    const k = x.slice(i + 2); by.set(k, [...(by.get(k) ?? []), x.slice(0, i)]);
+  }
+  return [...[...by].map(([fix, items]) => `${items.join(', ')}: ${fix}`), ...plain];
+}
 
 function nameRow(pick: { best: CandidateResult; others: CandidateResult[] }, no: number, r: PipelineResult): string {
   const c = pick.best, s = r.input.surname;
   const full = s.hangul + c.input.hangul;
   const tags = cautionTags(c, r);
+  const fixes = groupFixes(fixSuggestions(c, r));
   return `<li class="name">
   <div class="rank">${no}</div>
   <div class="who">
     <p class="hanja">${esc(s.hanja + c.input.hanja)}</p>
     <p class="hangul">${esc(full)}${c.pronunciation !== full ? ` <span class="say">[${esc(c.pronunciation)}]</span>` : ''}</p>
     <p class="overall">전체 ${c.rank!.position}위</p>
-    ${c.input.mine ? '<p class="overall">생각해 둔 이름</p>' : c.input.source ? `<p class="overall">${esc(c.input.source)}</p>` : ''}
+    ${c.input.mine ? '<p class="overall">생각해 둔 이름</p>' : c.input.source && !c.input.source.startsWith('음절 조합') ? `<p class="overall">${esc(c.input.source)}</p>` : ''}
   </div>
   <div class="what">
     <ul class="meanings">${c.meanings.map(m => `<li><span class="ch e-${esc(c.jawon.find(j => j.char === m.char)?.el ?? 'none')}">${esc(m.char)}</span> ${esc(m.meaning)}</li>`).join('')}</ul>
-    ${c.input.hanjaNote ? `<p class="pop">두 글자 뜻: ${esc(c.input.hanjaNote.meaning)} — ${esc(c.input.hanjaNote.reason)}${c.input.hanjaNote.wishFit !== undefined ? ` (원하는 뜻과 맞음 ${c.input.hanjaNote.wishFit}/5${c.rank?.wishAdjust ? `, 순위 ${c.rank.wishAdjust}` : ''})` : ''} <span class="src">AI 판단</span></p>` : ''}
+    ${aiLine(c)}
     <p class="reason">${esc(reasonParagraph(c, r))}</p>
     ${c.meaningNote ? `<p class="note">${esc(c.meaningNote)} <span class="ai">AI 작성</span></p>` : ''}
-    <div class="fit"><span>어울림 점수</span>${meter(c.rank!.key)}<b>${c.rank!.key}</b></div>
+    <div class="fit"><span>어울림 점수</span>${meter(c.rank!.key)}<b>${c.rank!.key.toFixed(1)}</b></div>
     <div class="sound"><span>부를 때 소리</span>${bar(c.eum, 0, 'bar thin')}<b></b></div>
     ${popularityHtml(c)}
     ${dictHtml(c)}
-    ${c.namer ? `<p class="pop">작명가 평가: ${c.namer.score !== undefined ? `${c.namer.score}점` : esc(c.namer.grade)} — ${esc(c.namer.reason)}${c.rank?.bonus ? ` (순위 가산 +${c.rank.bonus})` : ''} <span class="src">AI 판단</span></p>` : ''}
     ${overlayHtml(c, r)}
     <p class="h">항목별 평가</p>
     <table class="grades"><tbody>${axisGrades(c, r).map(g => `<tr><th>${esc(g.axis)}</th><td class="g g-${g.grade === '좋음' ? 'good' : g.grade === '보통' ? 'mid' : 'low'}">${esc(g.grade)}</td><td>${esc(g.note)}</td></tr>`).join('')}</tbody></table>
-    ${tags.length ? `<p class="tags"><span>살펴볼 점</span>${tags.map(x => `<em>${esc(x)}</em>`).join('')}</p><p class="h">고치려면</p><ul class="fix">${fixSuggestions(c, r).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${tags.length ? `<p class="tags"><span>살펴볼 점</span>${tags.map(x => `<em>${esc(x)}</em>`).join('')}</p>` : ''}
+    ${fixes.length ? `<p class="h">고치려면</p><ul class="fix">${fixes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${pick.others.length ? `<p class="others">같은 이름의 다른 한자: ${pick.others.map(o => `${esc(o.input.hanja)}(${o.rank!.position}위)`).join(', ')}</p>` : ''}
   </div>
 </li>`;
@@ -327,7 +345,7 @@ ${bar(q.byElement, 120)}
 ${multi ? `<p class="small">이 사주는 풀이 방법에 따라 필요한 기운이 조금 다르게 나옵니다. 어느 풀이로 봐도 무리가 없는 이름을 위에 두었습니다.</p>` : ''}</div>
 
 <h2>추천 이름</h2>
-${picks.length ? `<p class="small">넣어 본 이름 ${ranked.length}개 중에서 한글 이름마다 가장 좋은 한자 조합을 골라 ${picks.length}개를 추렸습니다. 점수는 100점 만점이 아니라 후보끼리 비교하는 값입니다.</p><ul class="legend small-legend">${ELEMENTS.map(e => `<li><i class="e-${e}"></i>${lab(e)}</li>`).join('')}</ul><ol class="names">${picks.map((p, k) => nameRow(p, k + 1, r)).join('')}</ol>` : '<p>검사를 통과한 이름이 없습니다. 아래 탈락 이유를 보고 한자나 이름을 바꿔 다시 넣어 주세요.</p>'}
+${picks.length ? `<p class="small">넣어 본 이름 ${ranked.length}개 중에서 한글 이름마다 가장 좋은 한자 조합을 골라 ${picks.length}개를 추렸습니다. 점수는 100점 만점이 아니라 후보끼리 비교하는 값입니다.${picks.every(p => p.best.popularity && !p.best.popularity.inTop20 && !p.best.popularity.region?.hits) ? ' 추천 이름은 모두 2008년 이후 전국·시도별 상위 20위에 든 적 없는 이름입니다(대법원 출생신고 통계).' : ''}</p><ul class="legend small-legend">${ELEMENTS.map(e => `<li><i class="e-${e}"></i>${lab(e)}</li>`).join('')}</ul><ol class="names">${picks.map((p, k) => nameRow(p, k + 1, r)).join('')}</ol>` : '<p>검사를 통과한 이름이 없습니다. 아래 탈락 이유를 보고 한자나 이름을 바꿔 다시 넣어 주세요.</p>'}
 
 ${mine.length ? `<h2>생각해 두신 이름</h2><ul>${mineHtml}</ul>` : ''}
 

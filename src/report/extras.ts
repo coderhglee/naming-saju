@@ -42,7 +42,7 @@ export function fixSuggestions(c: CandidateResult, r: PipelineResult): string[] 
     const alt = others.filter(o => !cautionTags(o, r).includes(t)).sort((a, b) => a.rank!.position - b.rank!.position)[0];
     out.push(alt
       ? `${t}: 한자만 바꾸면 됩니다. 같은 이름의 ${alt.input.hanja}(${alt.rank!.position}위)는 이 문제가 없습니다.`
-      : `${t}: 한자만 바꾸면 됩니다. 넣어 본 조합 중에는 대안이 없어 같은 음의 다른 한자를 넣어 봐야 합니다.`);
+      : `${t}: 같은 음의 다른 한자로 바꾸면 됩니다.`);
   }
   const g = axisGrades(c, r).find(x => x.axis === '소리');
   if (g?.grade === '아쉬움') out.push('소리의 기운이 약한 점은 소리를 바꿔야 나아집니다.');

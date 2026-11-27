@@ -14,7 +14,7 @@ test('리포트 머리에 원하는 뜻을 보여 준다(입력한 경우만)', 
   expect(renderSimple(runPipeline({ ...sample, wish: '지혜롭고 따뜻한 사람' }))).toContain('원하는 이름 뜻: 지혜롭고 따뜻한 사람');
   expect(renderSimple(runPipeline(sample))).not.toContain('원하는 이름 뜻');
 });
-test('두 글자 뜻 줄에 원하는 뜻 맞음 점수를 함께 보여 준다', () => {
+test('작명가 의견 줄에 원하는 뜻 맞음 점수를 함께 보여 준다', () => {
   const h = renderSimple(runPipeline({ ...sample, wish: '지혜', candidates: [{ hangul: '서준', hanja: '瑞俊', hanjaNote: { meaning: '상서롭고 뛰어난 사람', reason: '이유', wishFit: 4.5 } }] }));
   expect(h).toContain('원하는 뜻과 맞음 4.5/5');
 });
@@ -34,6 +34,8 @@ test('감점 폭은 options.wishPenalty로 바꾼다(0이면 끔)', () => {
   const r = runPipeline({ ...sample, wish: '지혜', options: { wishPenalty: 0 }, candidates: wc });
   expect(r.candidates.find(c => c.id === '서준/瑞俊')!.rank!.wishAdjust).toBeUndefined();
 });
-test('리포트에 원하는 뜻 감점을 적는다', () => {
-  expect(renderSimple(runPipeline({ ...sample, wish: '지혜', candidates: wc }))).toContain('원하는 뜻과 맞음 2/5, 순위 -6');
+test('리포트에는 원하는 뜻 맞음 점수만 적는다(감점 계산은 싣지 않음)', () => {
+  const h = renderSimple(runPipeline({ ...sample, wish: '지혜', candidates: wc }));
+  expect(h).toContain('원하는 뜻과 맞음 2/5');
+  expect(h).not.toContain('순위 -6');
 });

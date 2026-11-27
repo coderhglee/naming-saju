@@ -32,9 +32,9 @@ describe('작명가 등급', () => {
     expect(order(r)).toHaveLength(3);
     expect(r.candidates[0].check.warnings.some(w => w.code === 'NAMER_UNRATED')).toBe(true);
   });
-  test('리포트에 작명가 평가를 AI 판단으로 표시', () => {
+  test('리포트에 작명가 의견을 AI 판단으로 표시', () => {
     const html = renderSimple(runPipeline({ ...base, options: { namer: { mode: 'bonus', bonus: { 상: 10, 중: 0 } } } }));
-    expect(html).toContain('작명가 평가');
+    expect(html).toContain('작명가 의견');
     expect(html).toContain('부르기 편하다');
     expect(html).toContain('AI 판단');
   });

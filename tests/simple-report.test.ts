@@ -92,10 +92,11 @@ test('시도별 순위 근거를 인기도에 표시', () => {
   expect(html).toContain('서울특별시');
 });
 
-test('작명가가 고른 한자 쌍의 합친 뜻과 이유를 카드에 보여 준다', () => {
+test('작명가가 고른 한자 쌍의 합친 뜻을 카드에 보여 준다(고른 이유는 싣지 않음)', () => {
   const r2 = runPipeline({ ...sample, candidates: [{ hangul: '서준', hanja: '瑞俊', hanjaNote: { meaning: '상서롭고 뛰어난 사람', reason: '두 글자 뜻이 밝게 이어진다' } }] });
   const h = renderSimple(r2);
-  expect(h).toContain('두 글자 뜻: 상서롭고 뛰어난 사람 — 두 글자 뜻이 밝게 이어진다');
+  expect(h).toContain('두 글자를 합치면 &#39;상서롭고 뛰어난 사람&#39;');
+  expect(h).not.toContain('두 글자 뜻이 밝게 이어진다');
 });
 
 test('같은 소리 단어 주의도 문장으로 끝난다', () => {
