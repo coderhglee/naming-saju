@@ -48,12 +48,12 @@ test('개선 제안: 발음 유사는 소리를 바꿔야 함', () => {
   const s = fixSuggestions(get('세은/世銀'), r);
   expect(s.some(x => x.includes('소리'))).toBe(true);
 });
-test('리포트에 인기도·기운 보완·등급·개선 제안', () => {
+test('리포트에 인기도·기운 보완·등급(개선 제안은 생각해 둔 이름에만)', () => {
   const h = renderSimple(r);
   expect(h).toContain('전국 순위');
   expect(h).toContain('이름을 더하면');
   expect(h).toContain('항목별 평가');
-  expect(h).toContain('고치려면');
+  expect(h).not.toContain('고치려면');
 });
 
 test('흔한 이름 제외 설정: 최근 3년 상위 20위 이름은 제외', () => {

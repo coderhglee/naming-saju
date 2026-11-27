@@ -53,7 +53,7 @@ describe('단어 검사', () => {
   });
   test('리포트에 같은 소리 단어와 출처를 표시', () => {
     const html = renderSimple(runPipeline({ ...base, options: { excludeWords: true } }));
-    expect(html).toContain('같은 소리의 단어');
+    expect(html).toContain('소리가 같은 단어');
     expect(html).toContain('우리말샘');
   });
 });

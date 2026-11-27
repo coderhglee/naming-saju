@@ -29,3 +29,23 @@ test('획수(참고)는 순위에 넣지 않으니 살펴볼 점·고치려면�
   expect(text).toContain('항목별 평가');
 });
 test('고치려면 문장은 짧게', () => expect(text).not.toContain('넣어 본 조합 중에는 대안이 없어'));
+
+// 사용자에게 의미 있는 것만: 살펴볼 점은 구체적인 문장, 고치려면은 생각해 둔 이름에만, 다른 한자는 뜻과 함께
+const r2 = runPipeline({ ...sample, gender: '여', avoid: [{ hangul: '시은', relation: 'peer' }], candidates: [
+  { hangul: '서이', hanja: '書理', hanjaNote: { meaning: '글과 이치에 밝음', reason: 'r' } },
+  { hangul: '서이', hanja: '瑞理', hanjaNote: { meaning: '상서롭고 이치에 밝음', reason: 'r' } },
+  { hangul: '세은', hanja: '世銀', mine: true }] });
+const t2 = renderSimple(r2).replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
+test('살펴볼 점은 태그가 아니라 무엇이 문제인지 적은 문장', () => {
+  expect(t2).toMatch(/살펴볼 점: '서이'와 소리가 같은 단어\(西夷/);
+  expect(t2).not.toContain('성과 부딪침');
+  expect(t2).not.toContain('기운 불분명');
+});
+test('고치려면은 생각해 둔 이름에만', () => {
+  const blocks = t2.split(/전체 \d+위/);
+  expect(blocks.filter(b => b.includes('고치려면')).every(b => b.includes('생각해 둔 이름'))).toBe(true);
+});
+test('같은 이름의 다른 한자는 순위 대신 두 글자 뜻과 함께', () => {
+  expect(t2).toMatch(/다른 한자: (書理\(글과 이치에 밝음\)|瑞理\(상서롭고 이치에 밝음\))/);
+  expect(t2).not.toMatch(/(書理|瑞理)\(\d+위\)/);
+});
