@@ -38,3 +38,14 @@ test('LLM 페이로드에 글자 뜻 포함(개인정보 없음)', () => {
   const p = buildPayload(runPipeline({ ...sample, candidates: [{ hangul: '서준', hanja: '瑞俊' }] }));
   expect(p.candidates[0].meanings[0]).toEqual({ char: '瑞', meaning: meaningOf('瑞') });
 });
+
+// 시뮬레이션 블라인드 심사(2026-11-27)에서 이름으로 부적합(1~2점)이었는데 경고를 통과한 글자
+test('부정적인 뜻(어느 풀이에 있든): 썩을·굶주릴·오염·진흙·짓밟을·멸할·절뚝발·속될·도깨비불, 대표 뜻이 빼앗을·빚', () => {
+  for (const ch of ['朽', '餓', '汚', '泥', '躪', '簒', '泯', '蹇', '俚', '債', '燐']) expect(meaningWarnings(ch).map(x => x.code), ch).toEqual(['MEANING_NEGATIVE']);
+});
+test('사물·동작이 먼저 떠오르는 뜻은 대표 뜻(첫 풀이)일 때만: 씻을·일·땀·아귀·감·기름·이끼·힘줄·숫돌·진터·나팔·새집·토란', () => {
+  for (const ch of ['洗', '浣', '淘', '汗', '鮟', '枾', '油', '蘚', '腱', '砥', '砦', '喇', '巢', '芋']) expect(meaningWarnings(ch).map(x => x.code), ch).toEqual(['MEANING_NEGATIVE']);
+});
+test('좋은 이름 글자는 그대로: 雪(눈 흴 씻을), 濬·浚(깊을 빼앗을), 振(떨칠), 律·恩·潾·河·始·溫·一', () => {
+  for (const ch of ['雪', '濬', '浚', '振', '律', '恩', '潾', '河', '始', '溫', '一']) expect(meaningWarnings(ch), ch).toEqual([]);
+});
