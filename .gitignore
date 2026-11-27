@@ -5,3 +5,4 @@ out/
 private/
 .claude/
 .playwright-mcp/
+data/opendict_everyday.json

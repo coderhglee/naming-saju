@@ -33,7 +33,7 @@ export const toPicks = (out: HanjaPicksOutput): Record<string, string[]> =>
 /** 작명가 LLM 판단 ③(쌍): 이름마다 앞뒤 한자 뜻이 이어지는 쌍을 고른다 */
 export interface HanjaPair { hanja: string; meaning: string; reason: string }
 export interface HanjaPairsOutput { names: { name: string; pairs: HanjaPair[] }[] }
-export const MAX_PAIRS = 3;
+export const MAX_PAIRS = 5;
 
 export function validateHanjaPairs(out: any, names: string[], offered: Record<string, string[]>): string[] {
   if (!out || !Array.isArray(out.names)) return ['names 배열 없음'];

@@ -1,12 +1,12 @@
 /*
- * 신청서 하나로 이름 후보 생성 → 사전 조회 → 작명가 심사 → 한자 짝 고르기 → 채점·리포트를 한 번에 실행한다.
+ * 신청서 하나로 이름 후보 생성 → 작명가 심사 → 사전 조회 → 한자 짝 고르기 → 채점·리포트를 한 번에 실행한다.
  * usage: tsx scripts/make-report.ts <신청서.json> <출력폴더> [--picks <hanja-picks.json>]
  *          [--limit 0(전체)] [--namer off|filter|bonus|blend] [--bonus-sang 10] [--bonus-jung 0] [--weight 0.6] [--min-score 72] [--runs 2]
  *          [--model opus] [--prompt prompts/namer/naturalness-v3.md]
  * - 성별·성·출생 연도는 신청서에서 읽는다. 부모·웃어른 칸은 파이프라인이 피할 이름으로 바꾼다.
  * - 생각해 둔 이름은 신청서 candidates에 mine: true로 넣어 두면 그대로 함께 채점한다.
- * - 순서: ① 후보 → ② 사전 → ⑤ 이름다움 심사 → (통과한 이름만) ③ 한자 → ④⑥ 채점·리포트
- * - 한자(③): 기본은 작명가가 이름마다 뜻이 이어지는 짝 1~3개를 고르고(scripts/llm-hanja-pairs.ts), 그 가운데 순위는 수리·사주 채점이 정한다.
+ * - 순서: ① 후보 → ⑤ 이름다움 심사 → (통과한 이름만) ② 사전 조회 → ③ 한자 → ④⑥ 채점·리포트
+ * - 한자(③): 기본은 작명가가 이름마다 뜻이 이어지는 짝 1~5개를 고르고(scripts/llm-hanja-pairs.ts), 그 가운데 순위는 수리·사주 채점이 정한다.
  *   --picks를 주면 음절별 한자 목록으로 조합한다(없는 음절이 있으면 멈춤).
  */
 import { execFileSync } from 'node:child_process';
@@ -41,9 +41,6 @@ writeFileSync(p('sources.json'), JSON.stringify(Object.fromEntries(list.map(c =>
   `음절 조합: '${c.first}'(이름 첫 글자 ${c.firstCount.toLocaleString('ko-KR')}건) + '${c.last}'(끝 글자 ${c.lastCount.toLocaleString('ko-KR')}건). 전국·시도별 상위 20위 기록 없음`])), null, 1));
 console.log(`① 후보 ${names.length}개 (+ 생각해 둔 이름 ${mine.length}개)`);
 
-// ② 사전
-if (input.options?.excludeWords) console.log('② ' + tsx('scripts/fetch-dict.ts', p('names.txt'), input.surname.hangul));
-
 // ⑤ 작명가 심사(이름다움): 한자를 붙이기 전에 한글 이름만 심사한다
 let grades: NamingInput['namerGrades'];
 if (namer !== 'off') {
@@ -61,6 +58,12 @@ const pass = (n: string) => !grades || !grades[n] || (namer === 'blend' ? namerS
 const kept = names.filter(pass);
 writeFileSync(p('names-kept.txt'), kept.join('\n') + '\n');
 const sources = JSON.parse(readFileSync(p('sources.json'), 'utf8')) as Record<string, string>;
+
+// ② 사전: 심사를 통과한 이름(과 생각해 둔 이름)만 조회한다. 떨어진 이름은 어차피 리포트에서 빠진다.
+if (input.options?.excludeWords) {
+  writeFileSync(p('names-dict.txt'), [...new Set([...kept, ...mine.map(c => c.hangul)])].join('\n') + '\n');
+  console.log('② ' + tsx('scripts/fetch-dict.ts', p('names-dict.txt'), input.surname.hangul));
+}
 
 // ③ 한자: 기본은 작명가가 이름마다 뜻이 이어지는 짝을 고른다. --picks를 주면 음절별 목록으로 조합한다(예전 방식).
 const base = { ...input, candidates: [] };

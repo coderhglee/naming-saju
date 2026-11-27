@@ -3,7 +3,7 @@
  * usage: tsx scripts/llm-hanja-pairs.ts <신청서.json> <names.txt> <out-candidates.json> [--model opus] [--batch 40] [--prompt prompts/namer/hanja-pairs.md] [--tag 반복번호]
  * - 로직: 음절마다 쓸 수 있는 한자 전부(인명용·KS X 1001·뜻 경고/흉자 아님·자원오행 있음)를 훈음과 함께 준다.
  *   사주 적합도는 보내지 않고 한자 순서도 코드값 순으로 둔다(1순위는 뜻, 2순위 수리·사주는 채점 단계가 정한다).
- * - LLM: 이름마다 짝 1~3개와 합친 뜻·이유. 검증: 목록 밖 한자, 글자 수, 쌍 수, 반복, 빠진 이름(빠진 것만 최대 2번 재질의).
+ * - LLM: 이름마다 짝 1~5개와 합친 뜻·이유. 검증: 목록 밖 한자, 글자 수, 쌍 수, 반복, 빠진 이름(빠진 것만 최대 2번 재질의).
  * - 기록: private/llm-runs/hanja-pairs-<hash>.json (묶음마다, 같은 프롬프트·입력이면 다시 부르지 않음)
  * 개인정보: 성별, 한글 이름 후보, 한자 목록만 보낸다.
  */
