@@ -197,3 +197,12 @@ dist
 !.env.example
 .dev.vars*
 !.dev.vars.example
+
+# 작명 리포트(naming-poc에서 옮김): 개인정보·원본 데이터·작업 기록은 커밋하지 않는다
+private/
+data/raw/
+data/opendict_everyday.json
+out/
+.superpowers/
+.playwright-mcp/
+.claude/
